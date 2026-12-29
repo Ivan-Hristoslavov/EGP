@@ -7,7 +7,7 @@ describe("config/typography", () => {
     it("headingPage has responsive classes", () => {
       expect(typography.headingPage).toContain("text-2xl");
       expect(typography.headingPage).toContain("sm:text-3xl");
-      expect(typography.headingPage).toContain("font-bold");
+      expect(typography.headingPage).toContain("font-light");
     });
 
     it("headingHero includes xl breakpoint", () => {

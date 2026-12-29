@@ -31,6 +31,7 @@ const ABOUT_SANITIZE: sanitizeHtml.IOptions = {
     "li",
     "a",
     "span",
+    "hr",
     "div",
   ],
   allowedAttributes: {

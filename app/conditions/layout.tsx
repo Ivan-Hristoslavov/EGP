@@ -3,14 +3,14 @@ import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: `Treatments by Condition | ${siteConfig.name}`,
-  description: `Explore our aesthetic treatments by condition. Find the right treatment for your specific concerns at ${siteConfig.name}.`,
+  title: "Conditions",
+  description: siteConfig.seo.defaultDescription,
   alternates: {
     canonical: `${siteConfig.url}/conditions`,
   },
   openGraph: {
-    title: `Treatments by Condition | ${siteConfig.name}`,
-    description: `Find treatments for your specific concerns.`,
+    title: `Conditions | ${siteConfig.name}`,
+    description: siteConfig.seo.defaultDescription,
     url: `${siteConfig.url}/conditions`,
   },
 };

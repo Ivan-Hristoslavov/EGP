@@ -18,10 +18,7 @@ export async function GET(request: NextRequest) {
     const token = authHeader.substring(7);
 
     // Verify JWT token
-    const decoded = jwt.verify(
-      token,
-      getJwtSecret(),
-    ) as any;
+    const decoded = jwt.verify(token, getJwtSecret()) as any;
 
     if (decoded.type !== "customer") {
       return NextResponse.json(

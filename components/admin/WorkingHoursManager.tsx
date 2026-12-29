@@ -88,7 +88,9 @@ function newBlackoutRuleClientId(): string {
   return `b-${Date.now()}-${Math.random().toString(36).slice(2, 11)}`;
 }
 
-function withStableBlackoutIds(rules: BookingBlackoutRule[]): BookingBlackoutRule[] {
+function withStableBlackoutIds(
+  rules: BookingBlackoutRule[],
+): BookingBlackoutRule[] {
   return rules.map((r) => ({
     ...r,
     id: r.id && r.id.length > 0 ? r.id : newBlackoutRuleClientId(),
@@ -246,9 +248,7 @@ const WorkingHoursManager = forwardRef<
 
   const setBlackoutRuleAllDays = (index: number) => {
     setBookingBlackoutRules((prev) =>
-      prev.map((r, i) =>
-        i === index ? { ...r, weekdays: undefined } : r,
-      ),
+      prev.map((r, i) => (i === index ? { ...r, weekdays: undefined } : r)),
     );
   };
 
@@ -397,7 +397,7 @@ const WorkingHoursManager = forwardRef<
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center p-8">
+      <div className="flex items-center justify-center p-5 sm:p-8">
         <RefreshCw className="w-6 h-6 animate-spin" />
         <span className="ml-2">Loading working hours...</span>
       </div>
@@ -408,13 +408,14 @@ const WorkingHoursManager = forwardRef<
   const gap = embedded ? "gap-3" : "gap-4";
   const outerSpace = embedded ? "space-y-3" : "space-y-8";
   const inputFieldClass = embedded
-    ? "w-full rounded-lg border-2 border-[#e4d9c8] dark:border-gray-700 bg-white dark:bg-gray-900 px-3 py-2 text-sm font-semibold text-gray-900 dark:text-white focus:border-[#c9c1b0] focus:ring-2 focus:ring-[#c9c1b0]/40 transition-all h-10"
+    ? "w-full rounded-xl border-2 border-[#e4d9c8] dark:border-gray-700 bg-white dark:bg-gray-900 px-3 py-2 text-sm font-semibold text-gray-900 dark:text-white focus:border-[#c9c1b0] focus:ring-2 focus:ring-[#c9c1b0]/40 transition-all h-10"
     : "w-full rounded-xl border-2 border-[#e4d9c8] dark:border-gray-700 bg-white dark:bg-gray-900 px-4 py-3 text-base font-semibold text-gray-900 dark:text-white focus:border-[#c9c1b0] focus:ring-2 focus:ring-[#c9c1b0]/40 transition-all h-12";
 
   const actionButtons = (
     <div className="flex flex-wrap items-center gap-2">
       <Button
-        className="bg-gradient-to-r from-[#D4C9BC] to-[#E6DDD1] text-[#3f3a31] hover:from-[#CFC4B6] hover:to-[#DDD5CA] font-semibold"
+        radius="full"
+        className="bg-egp-beige hover:bg-sand text-[#3f3a31] font-semibold"
         isLoading={generatingSlots}
         size={embedded ? "sm" : "md"}
         startContent={<Calendar className="h-4 w-4" />}
@@ -423,7 +424,8 @@ const WorkingHoursManager = forwardRef<
         Generate slots
       </Button>
       <Button
-        className="bg-gradient-to-r from-[#CFC4B6] to-[#E6DDD1] text-[#3f3a31] hover:from-[#B8A99A] hover:to-[#D4C9BC] font-semibold"
+        radius="full"
+        className="bg-egp-beige hover:bg-sand text-[#3f3a31] font-semibold"
         isLoading={saving}
         size={embedded ? "sm" : "md"}
         startContent={<Save className="h-4 w-4" />}
@@ -443,11 +445,11 @@ const WorkingHoursManager = forwardRef<
       ) : !embedded ? (
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-3">
-            <div className="rounded-lg bg-[#f5f1e9] p-2 dark:bg-gray-900/50">
+            <div className="rounded-2xl bg-[#f5f1e9] p-2 dark:bg-gray-900/50">
               <Clock className="h-6 w-6 text-[#9d9585] dark:text-[#c9c1b0]" />
             </div>
             <div>
-              <h2 className="text-2xl font-bold text-gray-900 dark:text-white">
+              <h2 className="text-2xl font-light tracking-[-0.02em] text-gray-900 dark:text-white">
                 Working hours
               </h2>
               <p className="text-gray-600 dark:text-gray-400">
@@ -459,16 +461,16 @@ const WorkingHoursManager = forwardRef<
         </div>
       ) : null}
 
-      <Card className="border border-divider shadow-sm">
+      <Card shadow="none" className="shadow-sm">
         <CardHeader className="flex flex-col items-stretch gap-2 pb-2 pt-4">
-          <h3 className="text-sm font-semibold text-foreground">
+          <h3 className="text-sm font-medium text-foreground">
             Online booking — closed weekdays
           </h3>
           <div className="space-y-2 text-xs leading-relaxed text-default-600 dark:text-default-400">
             <p>
               Tap a day to turn <strong>online booking</strong> off for that
-              weekday <strong>every week</strong> (not just once). Each marked day
-              is one weekday closed until you turn it back on.
+              weekday <strong>every week</strong> (not just once). Each marked
+              day is one weekday closed until you turn it back on.
             </p>
             <ul className="list-inside list-disc space-y-1 pl-0.5 marker:text-emerald-600 dark:marker:text-emerald-400">
               <li>
@@ -481,11 +483,11 @@ const WorkingHoursManager = forwardRef<
               </li>
             </ul>
             <p className="text-default-500">
-              For a <strong>single week</strong> or <strong>specific dates</strong>{" "}
-              (e.g. only the Monday three weeks from now), use{" "}
-              <strong>Scheduled blackouts</strong> below. After changing these
-              toggles, tap <strong>Generate slots</strong> again if you use
-              generated availability.
+              For a <strong>single week</strong> or{" "}
+              <strong>specific dates</strong> (e.g. only the Monday three weeks
+              from now), use <strong>Scheduled blackouts</strong> below. After
+              changing these toggles, tap <strong>Generate slots</strong> again
+              if you use generated availability.
             </p>
           </div>
         </CardHeader>
@@ -496,6 +498,7 @@ const WorkingHoursManager = forwardRef<
 
               return (
                 <Button
+                  radius="full"
                   key={day.value}
                   color={isClosed ? "danger" : "default"}
                   size="sm"
@@ -511,16 +514,16 @@ const WorkingHoursManager = forwardRef<
         </CardBody>
       </Card>
 
-      <Card className="border border-divider shadow-sm">
+      <Card shadow="none" className="shadow-sm">
         <CardHeader className="flex flex-col items-stretch gap-2 pb-2 pt-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="min-w-0">
-            <h3 className="text-sm font-semibold text-foreground">
+            <h3 className="text-sm font-medium text-foreground">
               Scheduled blackouts
             </h3>
             <div className="space-y-1.5 text-xs leading-relaxed text-default-600 dark:text-default-400">
               <p>
-                Pick a <strong>start</strong> and <strong>end date</strong>, then
-                either every day in that range or only certain weekdays.
+                Pick a <strong>start</strong> and <strong>end date</strong>,
+                then either every day in that range or only certain weekdays.
               </p>
               <ul className="list-inside list-disc space-y-1 pl-0.5 marker:text-emerald-600 dark:marker:text-emerald-400">
                 <li>
@@ -536,6 +539,7 @@ const WorkingHoursManager = forwardRef<
             </div>
           </div>
           <Button
+            radius="full"
             className="shrink-0 font-semibold"
             size="sm"
             startContent={<Plus className="h-4 w-4" />}
@@ -547,7 +551,7 @@ const WorkingHoursManager = forwardRef<
         </CardHeader>
         <CardBody className="gap-3 pt-0">
           {bookingBlackoutRules.length === 0 ? (
-            <p className="rounded-md border border-dashed border-default-200 bg-default-50 px-3 py-2 text-center text-xs text-default-500 dark:border-default-100/20 dark:bg-default-50/5">
+            <p className="rounded-2xl border border-dashed border-default-200 bg-default-50 px-3 py-2 text-center text-xs text-default-500 dark:border-default-100/20 dark:bg-default-50/5">
               No scheduled blackouts. Public booking follows weekly hours and
               recurring closed weekdays only.
             </p>
@@ -561,13 +565,14 @@ const WorkingHoursManager = forwardRef<
                 return (
                   <li
                     key={key}
-                    className="rounded-lg border border-divider bg-content1/40 p-3 dark:bg-content1/20"
+                    className="rounded-2xl border border-divider bg-content1/40 p-3 dark:bg-content1/20"
                   >
                     <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
                       <span className="text-[10px] font-bold uppercase tracking-wide text-default-500">
                         Blackout {index + 1}
                       </span>
                       <Button
+                        radius="full"
                         aria-label="Remove blackout rule"
                         color="danger"
                         size="sm"
@@ -626,8 +631,8 @@ const WorkingHoursManager = forwardRef<
                           type="button"
                           className={
                             isAllDays
-                              ? "min-h-8 min-w-0 rounded-lg border-2 border-emerald-600 bg-emerald-600 px-3 py-1.5 text-sm font-semibold text-white shadow-sm outline-none ring-2 ring-emerald-400/80 transition-colors hover:bg-emerald-700 dark:border-emerald-500 dark:bg-emerald-600 dark:ring-emerald-400/50"
-                              : "min-h-8 min-w-0 rounded-lg border-2 border-default-200 bg-transparent px-3 py-1.5 text-sm font-medium text-foreground outline-none transition-colors hover:border-default-300 hover:bg-default-50 focus-visible:ring-2 focus-visible:ring-emerald-500/60 dark:border-default-100 dark:hover:bg-default-50/10"
+                              ? "min-h-8 min-w-0 rounded-xl border-2 border-emerald-600 bg-emerald-600 px-3 py-1.5 text-sm font-semibold text-white shadow-sm outline-none ring-2 ring-emerald-400/80 transition-colors hover:bg-emerald-700 dark:border-emerald-500 dark:bg-emerald-600 dark:ring-emerald-400/50"
+                              : "min-h-8 min-w-0 rounded-xl border-2 border-default-200 bg-transparent px-3 py-1.5 text-sm font-medium text-foreground outline-none transition-colors hover:border-default-300 hover:bg-default-50 focus-visible:ring-2 focus-visible:ring-emerald-500/60 dark:border-default-100 dark:hover:bg-default-50/10"
                           }
                           onClick={() => setBlackoutRuleAllDays(index)}
                         >
@@ -646,9 +651,9 @@ const WorkingHoursManager = forwardRef<
                               className={
                                 active
                                   ? isTodayWeekday
-                                    ? "min-h-8 min-w-0 rounded-lg border-[3px] border-emerald-600 bg-emerald-50 px-3 py-1.5 text-sm font-semibold text-emerald-950 shadow-sm outline-none ring-2 ring-emerald-500 dark:border-emerald-400 dark:bg-emerald-950/60 dark:text-emerald-50 dark:ring-emerald-400/80"
-                                    : "min-h-8 min-w-0 rounded-lg border-2 border-emerald-600 bg-emerald-50 px-3 py-1.5 text-sm font-semibold text-emerald-900 outline-none ring-2 ring-emerald-500/90 dark:border-emerald-500 dark:bg-emerald-950/50 dark:text-emerald-100 dark:ring-emerald-400/70"
-                                  : "min-h-8 min-w-0 rounded-lg border-2 border-default-200 bg-transparent px-3 py-1.5 text-sm font-medium text-foreground outline-none transition-colors hover:border-default-300 hover:bg-default-50 focus-visible:border-emerald-400 focus-visible:ring-2 focus-visible:ring-emerald-500/50 dark:border-default-100 dark:hover:bg-default-50/10"
+                                    ? "min-h-8 min-w-0 rounded-xl border-[3px] border-emerald-600 bg-emerald-50 px-3 py-1.5 text-sm font-semibold text-emerald-950 shadow-sm outline-none ring-2 ring-emerald-500 dark:border-emerald-400 dark:bg-emerald-950/60 dark:text-emerald-50 dark:ring-emerald-400/80"
+                                    : "min-h-8 min-w-0 rounded-xl border-2 border-emerald-600 bg-emerald-50 px-3 py-1.5 text-sm font-semibold text-emerald-900 outline-none ring-2 ring-emerald-500/90 dark:border-emerald-500 dark:bg-emerald-950/50 dark:text-emerald-100 dark:ring-emerald-400/70"
+                                  : "min-h-8 min-w-0 rounded-xl border-2 border-default-200 bg-transparent px-3 py-1.5 text-sm font-medium text-foreground outline-none transition-colors hover:border-default-300 hover:bg-default-50 focus-visible:border-emerald-400 focus-visible:ring-2 focus-visible:ring-emerald-500/50 dark:border-default-100 dark:hover:bg-default-50/10"
                               }
                               onClick={() =>
                                 toggleBlackoutRuleWeekday(index, day.value)
@@ -681,6 +686,7 @@ const WorkingHoursManager = forwardRef<
 
           return (
             <Card
+              shadow="none"
               key={hour.day_of_week}
               className={
                 isToday
@@ -703,7 +709,7 @@ const WorkingHoursManager = forwardRef<
                   <h4
                     className={
                       embedded
-                        ? "text-base font-bold text-foreground"
+                        ? "text-base font-medium text-foreground"
                         : "text-lg font-bold text-foreground"
                     }
                   >
@@ -714,7 +720,7 @@ const WorkingHoursManager = forwardRef<
                   </p>
                 </div>
                 <label
-                  className="inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-md border border-divider bg-default-100 px-2 py-1.5 dark:bg-default-50/10"
+                  className="inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-2xl border border-divider bg-default-100 px-2 py-1.5 dark:bg-default-50/10"
                   htmlFor={`wh-open-${hour.day_of_week}`}
                 >
                   <input
@@ -737,7 +743,7 @@ const WorkingHoursManager = forwardRef<
               </CardHeader>
               <CardBody className="gap-3 pt-0">
                 {isClosed ? (
-                  <p className="rounded-md border border-dashed border-default-200 bg-default-50 px-3 py-2 text-center text-xs text-default-500 dark:border-default-100/20 dark:bg-default-50/5">
+                  <p className="rounded-2xl border border-dashed border-default-200 bg-default-50 px-3 py-2 text-center text-xs text-default-500 dark:border-default-100/20 dark:bg-default-50/5">
                     Toggle Open to set hours and capacity.
                   </p>
                 ) : (

@@ -321,7 +321,7 @@ export default function ProfilePage() {
 
   if (loading) {
     return (
-      <div className="flex min-h-[320px] flex-col items-center justify-center gap-4 bg-gradient-to-br from-rose-50/50 via-pink-50/50 to-purple-50/50 dark:from-gray-900 dark:via-purple-900/20 dark:to-gray-800">
+      <div className="flex min-h-[320px] flex-col items-center justify-center gap-4 bg-gray-100 dark:bg-gray-800/60">
         <Spinner color="danger" size="lg" />
         <p className="text-sm text-default-600">Loading profile…</p>
       </div>
@@ -330,9 +330,9 @@ export default function ProfilePage() {
 
   if (profileError) {
     return (
-      <div className="w-full p-6">
-        <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg p-6">
-          <h3 className="text-lg font-semibold text-red-800 dark:text-red-300 mb-2">
+      <div className="w-full p-4 sm:p-6">
+        <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-3xl p-4 sm:p-6">
+          <h3 className="text-lg font-medium text-red-800 dark:text-red-300 mb-2">
             Error Loading Profile
           </h3>
           <p className="text-red-600 dark:text-red-400">{profileError}</p>
@@ -348,14 +348,14 @@ export default function ProfilePage() {
   return (
     <div className="w-full">
       {/* Profile Header - compact for mobile */}
-      <div className="mb-4 sm:mb-6 p-4 sm:p-6 bg-gradient-to-r from-rose-600 via-pink-600 to-purple-600 rounded-lg">
+      <div className="mb-4 sm:mb-6 p-4 sm:p-6 bg-egp-green dark:bg-brand-600 rounded-3xl">
         <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
           <div className="flex items-center gap-4 sm:gap-6">
-            <div className="w-12 h-12 sm:w-14 sm:h-14 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center border border-white/30 flex-shrink-0">
+            <div className="w-12 h-12 sm:w-14 sm:h-14 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center border border-white/30 flex-shrink-0">
               <User className="w-6 h-6 sm:w-7 sm:h-7 text-white" />
             </div>
             <div className="flex-1 min-w-0">
-              <h2 className="text-base sm:text-lg font-bold text-white font-montserrat truncate">
+              <h2 className="text-base sm:text-lg font-medium text-white font-montserrat truncate">
                 {dbProfile?.name || profileData.companyName}
               </h2>
               <p className="text-white/90 text-xs sm:text-sm truncate">
@@ -387,14 +387,15 @@ export default function ProfilePage() {
         </div>
       </div>
 
-      <div className="-mx-1 mb-4 border-b border-gray-200 dark:border-gray-700 sm:mb-6">
+      <div className="mb-3 min-w-0 overflow-hidden border-b border-gray-200 dark:border-gray-700 sm:mb-6">
         <Tabs
           aria-label="Profile sections"
           classNames={{
             tabList: "w-full overflow-x-auto scrollbar-hide gap-0 px-1",
-            cursor: "bg-rose-500",
+            cursor: "bg-egp-green dark:bg-sand",
+            base: "w-full",
           }}
-          color="danger"
+          color="primary"
           selectedKey={activeTab}
           variant="underlined"
           onSelectionChange={(key) =>
@@ -420,12 +421,12 @@ export default function ProfilePage() {
       </div>
 
       {/* Tab Content */}
-      <div className="p-4 sm:p-0 space-y-4 sm:space-y-6">
+      <div className="space-y-4 rounded-4xl bg-white p-4 dark:bg-gray-800 sm:space-y-6 sm:p-7">
         {activeTab === "company" && (
           <div className="space-y-4 sm:space-y-6">
             {/* Business Information Section */}
             <div>
-              <h3 className="text-base sm:text-lg font-semibold text-gray-900 dark:text-white mb-3 sm:mb-4">
+              <h3 className="text-base sm:text-lg font-medium text-gray-900 dark:text-white mb-3 sm:mb-4">
                 Business Information
               </h3>
               <div className="grid grid-cols-1 gap-4 sm:gap-6 xl:grid-cols-2">
@@ -493,7 +494,7 @@ export default function ProfilePage() {
                   Full Address / Location
                 </label>
                 <textarea
-                  className="w-full min-h-[88px] px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xl bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-rose-500 focus:border-transparent transition-all resize-none"
+                  className="w-full min-h-[88px] px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-2xl bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-brand-500 focus:border-transparent transition-all resize-none"
                   placeholder="Enter full company address including city and postcode (e.g., 809 Wandsworth Road, SW8 3JH, London, UK)"
                   rows={3}
                   value={profileData.companyAddress}
@@ -513,7 +514,7 @@ export default function ProfilePage() {
                 {profileData.companyAddress.trim() !==
                   savedLocation.companyAddress.trim() && (
                   <p
-                    className="mt-2 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-xs text-amber-800 dark:border-amber-700 dark:bg-amber-900/20 dark:text-amber-200"
+                    className="mt-2 rounded-2xl border border-amber-300 bg-amber-50 px-3 py-2 text-xs text-amber-800 dark:border-amber-700 dark:bg-amber-900/20 dark:text-amber-200"
                     role="status"
                   >
                     You changed the address. Also update{" "}
@@ -530,7 +531,7 @@ export default function ProfilePage() {
                   How to Find Us
                 </label>
                 <textarea
-                  className="w-full min-h-[88px] px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xl bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-rose-500 focus:border-transparent transition-all resize-none"
+                  className="w-full min-h-[88px] px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-2xl bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-brand-500 focus:border-transparent transition-all resize-none"
                   placeholder="Describe how to find your clinic location (e.g., Our clinic is located in the heart of London's medical district, easily accessible by public transport and car.)"
                   rows={4}
                   value={profileData.howToFindUs}
@@ -548,7 +549,7 @@ export default function ProfilePage() {
                   How to Reach Us
                 </label>
                 <textarea
-                  className="w-full min-h-[88px] px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xl bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-rose-500 focus:border-transparent transition-all resize-none"
+                  className="w-full min-h-[88px] px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-2xl bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-brand-500 focus:border-transparent transition-all resize-none"
                   placeholder="Describe how to reach your clinic (e.g., We are conveniently located near major transport links and landmarks.)"
                   rows={4}
                   value={profileData.howToReachUs}
@@ -571,7 +572,7 @@ export default function ProfilePage() {
                   Country
                 </p>
                 <input
-                  className="w-full min-h-[44px] px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xl bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-rose-500 focus:border-transparent transition-all"
+                  className="w-full min-h-[44px] px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-2xl bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-brand-500 focus:border-transparent transition-all"
                   placeholder="809 Wandsworth Road, SW8 3JH, London, UK"
                   type="text"
                   value={profileData.googleMapsAddress}
@@ -585,15 +586,15 @@ export default function ProfilePage() {
               </div>
 
               {/* Transport Options */}
-              <div className="border-t border-gray-200 dark:border-gray-700 pt-6">
-                <h4 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">
+              <div className="border-t border-gray-200 dark:border-gray-700 pt-4 sm:pt-6">
+                <h4 className="text-lg font-medium text-gray-900 dark:text-white mb-4">
                   Transport Options
                 </h4>
 
                 {/* Tube/Underground */}
-                <div className="mb-6">
+                <div className="mb-4 sm:mb-6">
                   <div className="flex items-center gap-2 mb-3">
-                    <Train className="w-5 h-5 text-rose-500" />
+                    <Train className="w-5 h-5 text-brand-500" />
                     <h5 className="font-semibold text-gray-800 dark:text-white">
                       Tube/Underground
                     </h5>
@@ -610,7 +611,7 @@ export default function ProfilePage() {
                               Station Name
                             </label>
                             <input
-                              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white text-sm"
+                              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-2xl bg-white dark:bg-gray-700 text-gray-900 dark:text-white text-sm"
                               placeholder="Bond Street Station"
                               type="text"
                               value={item.station || ""}
@@ -638,7 +639,7 @@ export default function ProfilePage() {
                               Lines
                             </label>
                             <input
-                              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white text-sm"
+                              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-2xl bg-white dark:bg-gray-700 text-gray-900 dark:text-white text-sm"
                               placeholder="Central & Jubilee lines"
                               type="text"
                               value={item.lines || ""}
@@ -667,7 +668,7 @@ export default function ProfilePage() {
                                 Distance
                               </label>
                               <input
-                                className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white text-sm"
+                                className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-2xl bg-white dark:bg-gray-700 text-gray-900 dark:text-white text-sm"
                                 placeholder="5 min walk"
                                 type="text"
                                 value={item.distance || ""}
@@ -718,7 +719,7 @@ export default function ProfilePage() {
                       ),
                     )}
                     <button
-                      className="flex items-center gap-2 px-4 py-2 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors text-sm"
+                      className="flex items-center gap-2 px-4 py-2 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-full hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors text-sm"
                       type="button"
                       onClick={() => {
                         const updated = [
@@ -742,9 +743,9 @@ export default function ProfilePage() {
                 </div>
 
                 {/* Bus */}
-                <div className="mb-6">
+                <div className="mb-4 sm:mb-6">
                   <div className="flex items-center gap-2 mb-3">
-                    <Bus className="w-5 h-5 text-rose-500" />
+                    <Bus className="w-5 h-5 text-brand-500" />
                     <h5 className="font-semibold text-gray-800 dark:text-white">
                       Bus
                     </h5>
@@ -761,7 +762,7 @@ export default function ProfilePage() {
                               Route Numbers
                             </label>
                             <input
-                              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white text-sm"
+                              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-2xl bg-white dark:bg-gray-700 text-gray-900 dark:text-white text-sm"
                               placeholder="2, 13, 74, 113"
                               type="text"
                               value={item.route || ""}
@@ -789,7 +790,7 @@ export default function ProfilePage() {
                               Stop Name
                             </label>
                             <input
-                              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white text-sm"
+                              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-2xl bg-white dark:bg-gray-700 text-gray-900 dark:text-white text-sm"
                               placeholder="Harley Street stop"
                               type="text"
                               value={item.stop || ""}
@@ -818,7 +819,7 @@ export default function ProfilePage() {
                                 Distance
                               </label>
                               <input
-                                className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white text-sm"
+                                className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-2xl bg-white dark:bg-gray-700 text-gray-900 dark:text-white text-sm"
                                 placeholder="Optional"
                                 type="text"
                                 value={item.distance || ""}
@@ -869,7 +870,7 @@ export default function ProfilePage() {
                       ),
                     )}
                     <button
-                      className="flex items-center gap-2 px-4 py-2 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors text-sm"
+                      className="flex items-center gap-2 px-4 py-2 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-full hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors text-sm"
                       type="button"
                       onClick={() => {
                         const updated = [
@@ -893,9 +894,9 @@ export default function ProfilePage() {
                 </div>
 
                 {/* Car/Parking */}
-                <div className="mb-6">
+                <div className="mb-4 sm:mb-6">
                   <div className="flex items-center gap-2 mb-3">
-                    <Car className="w-5 h-5 text-rose-500" />
+                    <Car className="w-5 h-5 text-brand-500" />
                     <h5 className="font-semibold text-gray-800 dark:text-white">
                       Car/Parking
                     </h5>
@@ -912,7 +913,7 @@ export default function ProfilePage() {
                               Parking Name
                             </label>
                             <input
-                              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white text-sm"
+                              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-2xl bg-white dark:bg-gray-700 text-gray-900 dark:text-white text-sm"
                               placeholder="Q-Park Oxford Street"
                               type="text"
                               value={item.parking || ""}
@@ -940,7 +941,7 @@ export default function ProfilePage() {
                               Distance
                             </label>
                             <input
-                              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white text-sm"
+                              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-2xl bg-white dark:bg-gray-700 text-gray-900 dark:text-white text-sm"
                               placeholder="5 min walk"
                               type="text"
                               value={item.distance || ""}
@@ -969,7 +970,7 @@ export default function ProfilePage() {
                                 Notes
                               </label>
                               <input
-                                className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white text-sm"
+                                className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-2xl bg-white dark:bg-gray-700 text-gray-900 dark:text-white text-sm"
                                 placeholder="Optional notes"
                                 type="text"
                                 value={item.notes || ""}
@@ -1020,7 +1021,7 @@ export default function ProfilePage() {
                       ),
                     )}
                     <button
-                      className="flex items-center gap-2 px-4 py-2 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors text-sm"
+                      className="flex items-center gap-2 px-4 py-2 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-full hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors text-sm"
                       type="button"
                       onClick={() => {
                         const updated = [
@@ -1044,9 +1045,9 @@ export default function ProfilePage() {
                 </div>
 
                 {/* Walking */}
-                <div className="mb-6">
+                <div className="mb-4 sm:mb-6">
                   <div className="flex items-center gap-2 mb-3">
-                    <Navigation className="w-5 h-5 text-rose-500" />
+                    <Navigation className="w-5 h-5 text-brand-500" />
                     <h5 className="font-semibold text-gray-800 dark:text-white">
                       Walking
                     </h5>
@@ -1063,7 +1064,7 @@ export default function ProfilePage() {
                               From Location
                             </label>
                             <input
-                              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white text-sm"
+                              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-2xl bg-white dark:bg-gray-700 text-gray-900 dark:text-white text-sm"
                               placeholder="Oxford Street"
                               type="text"
                               value={item.from || ""}
@@ -1093,7 +1094,7 @@ export default function ProfilePage() {
                                 Distance
                               </label>
                               <input
-                                className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white text-sm"
+                                className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-2xl bg-white dark:bg-gray-700 text-gray-900 dark:text-white text-sm"
                                 placeholder="5 minutes"
                                 type="text"
                                 value={item.distance || ""}
@@ -1144,7 +1145,7 @@ export default function ProfilePage() {
                       ),
                     )}
                     <button
-                      className="flex items-center gap-2 px-4 py-2 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors text-sm"
+                      className="flex items-center gap-2 px-4 py-2 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-full hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors text-sm"
                       type="button"
                       onClick={() => {
                         const updated = [
@@ -1169,8 +1170,8 @@ export default function ProfilePage() {
               </div>
 
               {/* Nearby Landmarks */}
-              <div className="border-t border-gray-200 dark:border-gray-700 pt-6">
-                <h4 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">
+              <div className="border-t border-gray-200 dark:border-gray-700 pt-4 sm:pt-6">
+                <h4 className="text-lg font-medium text-gray-900 dark:text-white mb-4">
                   Nearby Landmarks
                 </h4>
                 <div className="space-y-3">
@@ -1184,7 +1185,7 @@ export default function ProfilePage() {
                           Landmark Name
                         </label>
                         <input
-                          className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white text-sm"
+                          className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-2xl bg-white dark:bg-gray-700 text-gray-900 dark:text-white text-sm"
                           placeholder="Vauxhall Bridge"
                           type="text"
                           value={landmark.name || ""}
@@ -1207,7 +1208,7 @@ export default function ProfilePage() {
                           Type
                         </label>
                         <input
-                          className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white text-sm"
+                          className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-2xl bg-white dark:bg-gray-700 text-gray-900 dark:text-white text-sm"
                           placeholder="Landmark"
                           type="text"
                           value={landmark.type || ""}
@@ -1231,7 +1232,7 @@ export default function ProfilePage() {
                             Distance
                           </label>
                           <input
-                            className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white text-sm"
+                            className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-2xl bg-white dark:bg-gray-700 text-gray-900 dark:text-white text-sm"
                             placeholder="~5 min walk"
                             type="text"
                             value={landmark.distance || ""}
@@ -1273,7 +1274,7 @@ export default function ProfilePage() {
                     </div>
                   ))}
                   <button
-                    className="flex items-center gap-2 px-4 py-2 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors text-sm"
+                    className="flex items-center gap-2 px-4 py-2 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-full hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors text-sm"
                     type="button"
                     onClick={() => {
                       setProfileData((prev) => ({
@@ -1294,14 +1295,14 @@ export default function ProfilePage() {
 
             <div className="flex flex-col gap-3 pt-4 sm:flex-row sm:items-center sm:gap-5">
               <button
-                className="inline-flex items-center justify-center px-8 py-3 bg-gradient-to-r from-rose-500 via-pink-500 to-purple-600 text-white font-semibold rounded-xl hover:from-rose-600 hover:via-pink-600 hover:to-purple-700 transition-all shadow-lg hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed"
+                className="inline-flex items-center justify-center px-5 sm:px-8 py-3 bg-egp-green hover:bg-egp-green-darker dark:bg-brand-600 text-white font-semibold rounded-full transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                 disabled={isSaving}
                 onClick={handleSave}
               >
                 {isSaving ? "Saving..." : "Save Changes"}
               </button>
               <a
-                className="inline-flex min-h-[44px] items-center gap-2 text-sm font-medium text-rose-700 hover:underline dark:text-rose-300"
+                className="inline-flex min-h-[44px] items-center gap-2 text-sm font-medium text-brand-700 hover:underline dark:text-brand-300"
                 href="/find-us"
                 rel="noopener noreferrer"
                 target="_blank"
@@ -1315,9 +1316,9 @@ export default function ProfilePage() {
         )}
 
         {activeTab === "business" && (
-          <div className="space-y-8">
-            <div className="rounded-xl border border-gray-200 bg-gray-50 p-4 sm:p-6 dark:border-gray-700 dark:bg-gray-800/40">
-              <h3 className="mb-2 text-base font-semibold text-gray-900 dark:text-white">
+          <div className="space-y-5 sm:space-y-8">
+            <div className="rounded-3xl border border-gray-200 bg-gray-50 p-4 sm:p-6 dark:border-gray-700 dark:bg-gray-800/40">
+              <h3 className="mb-2 text-base font-medium text-gray-900 dark:text-white">
                 Address, city &amp; postcode
               </h3>
               <p className="mb-4 text-sm text-gray-600 dark:text-gray-400">
@@ -1327,7 +1328,7 @@ export default function ProfilePage() {
                 <strong>Save Changes</strong>.
               </p>
               <button
-                className="inline-flex items-center gap-2 text-sm font-medium text-rose-600 hover:underline dark:text-rose-400"
+                className="inline-flex items-center gap-2 text-sm font-medium text-brand-600 hover:underline dark:text-brand-400"
                 type="button"
                 onClick={() => setActiveTab("company")}
               >
@@ -1336,9 +1337,9 @@ export default function ProfilePage() {
               </button>
             </div>
 
-            <div className="border-t border-gray-200 pt-8 dark:border-gray-700">
-              <div className="rounded-xl border border-gray-200 bg-gray-50 p-4 sm:p-6 dark:border-gray-700 dark:bg-gray-800/40">
-                <h3 className="mb-2 text-base font-semibold text-gray-900 dark:text-white">
+            <div className="border-t border-gray-200 pt-5 sm:pt-8 dark:border-gray-700">
+              <div className="rounded-3xl border border-gray-200 bg-gray-50 p-4 sm:p-6 dark:border-gray-700 dark:bg-gray-800/40">
+                <h3 className="mb-2 text-base font-medium text-gray-900 dark:text-white">
                   Weekly hours &amp; online booking
                 </h3>
                 <p className="mb-4 text-sm text-gray-600 dark:text-gray-400">
@@ -1347,7 +1348,7 @@ export default function ProfilePage() {
                   next to bookings and availability.
                 </p>
                 <Link
-                  className="inline-flex items-center gap-2 text-sm font-medium text-rose-600 hover:underline dark:text-rose-400"
+                  className="inline-flex items-center gap-2 text-sm font-medium text-brand-600 hover:underline dark:text-brand-400"
                   href="/admin/calendar"
                 >
                   Open Calendar
@@ -1359,24 +1360,24 @@ export default function ProfilePage() {
         )}
 
         {activeTab === "faq" && (
-          <div className="space-y-6">
+          <div className="space-y-4 sm:space-y-6">
             <AdminFAQManager />
           </div>
         )}
 
         {activeTab === "security" && (
-          <div className="space-y-6">
+          <div className="space-y-4 sm:space-y-6">
             {!showPasswordForm ? (
-              <div className="text-center py-10">
+              <div className="text-center py-6 sm:py-10">
                 <Shield className="w-16 h-16 text-gray-400 mx-auto mb-4" />
-                <h4 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
+                <h4 className="text-xl font-light tracking-[-0.02em] text-gray-900 dark:text-white mb-2">
                   Change Password
                 </h4>
-                <p className="text-gray-600 dark:text-gray-400 mb-6">
+                <p className="text-gray-600 dark:text-gray-400 mb-4 sm:mb-6">
                   Keep your account secure by updating your password regularly
                 </p>
                 <button
-                  className="inline-flex items-center px-8 py-3 bg-gradient-to-r from-rose-500 via-pink-500 to-purple-600 text-white font-semibold rounded-xl hover:from-rose-600 hover:via-pink-600 hover:to-purple-700 transition-all shadow-lg hover:shadow-xl"
+                  className="inline-flex items-center px-5 sm:px-8 py-3 bg-egp-green hover:bg-egp-green-darker dark:bg-brand-600 text-white font-semibold rounded-full transition-all"
                   onClick={() => setShowPasswordForm(true)}
                 >
                   <Shield className="w-4 h-4 mr-2" />
@@ -1385,7 +1386,7 @@ export default function ProfilePage() {
               </div>
             ) : (
               <form
-                className="space-y-6 max-w-3xl"
+                className="space-y-4 sm:space-y-6 max-w-3xl"
                 onSubmit={handlePasswordChange}
               >
                 <div>
@@ -1394,7 +1395,7 @@ export default function ProfilePage() {
                   </label>
                   <div className="relative">
                     <input
-                      className="w-full px-4 py-3 pr-12 border border-gray-300 dark:border-gray-600 rounded-xl bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-rose-500 focus:border-transparent transition-all"
+                      className="w-full px-4 py-3 pr-12 border border-gray-300 dark:border-gray-600 rounded-2xl bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-brand-500 focus:border-transparent transition-all"
                       placeholder="Enter current password"
                       type={showPassword ? "text" : "password"}
                       value={passwordData.currentPassword}
@@ -1406,7 +1407,7 @@ export default function ProfilePage() {
                       }
                     />
                     <button
-                      className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
                     >
@@ -1419,13 +1420,13 @@ export default function ProfilePage() {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
+                <div className="grid grid-cols-1 xl:grid-cols-2 gap-4 sm:gap-6">
                   <div>
                     <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
                       New Password *
                     </label>
                     <input
-                      className="w-full min-h-[44px] px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xl bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-rose-500 focus:border-transparent transition-all"
+                      className="w-full min-h-[44px] px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-2xl bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-brand-500 focus:border-transparent transition-all"
                       placeholder="Enter new password"
                       type={showPassword ? "text" : "password"}
                       value={passwordData.newPassword}
@@ -1443,7 +1444,7 @@ export default function ProfilePage() {
                       Confirm New Password *
                     </label>
                     <input
-                      className="w-full min-h-[44px] px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xl bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-rose-500 focus:border-transparent transition-all"
+                      className="w-full min-h-[44px] px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-2xl bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-brand-500 focus:border-transparent transition-all"
                       placeholder="Confirm new password"
                       type={showPassword ? "text" : "password"}
                       value={passwordData.confirmPassword}
@@ -1459,14 +1460,14 @@ export default function ProfilePage() {
 
                 <div className="flex space-x-4 pt-4">
                   <button
-                    className="flex-1 px-8 py-3 bg-gradient-to-r from-rose-500 via-pink-500 to-purple-600 text-white font-semibold rounded-xl hover:from-rose-600 hover:via-pink-600 hover:to-purple-700 transition-all shadow-lg hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="flex-1 px-5 sm:px-8 py-3 bg-egp-green hover:bg-egp-green-darker dark:bg-brand-600 text-white font-semibold rounded-full transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                     disabled={isSaving}
                     type="submit"
                   >
                     {isSaving ? "Updating..." : "Update Password"}
                   </button>
                   <button
-                    className="px-8 py-3 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 font-semibold rounded-xl hover:bg-gray-50 dark:hover:bg-gray-700 transition-all"
+                    className="px-5 sm:px-8 py-3 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 font-semibold rounded-full hover:bg-gray-50 dark:hover:bg-gray-700 transition-all"
                     type="button"
                     onClick={() => {
                       setShowPasswordForm(false);

@@ -19,7 +19,6 @@ import {
 import { useState, useEffect } from "react";
 import {
   Plus,
-  Filter,
   Search,
   Edit,
   Trash2,
@@ -363,21 +362,6 @@ export default function PaymentsPage() {
   };
 
   /** Card / row border accent by payment_status */
-  const getPaymentStatusBorderClass = (status: string) => {
-    switch (status) {
-      case "paid":
-        return "border-2 border-emerald-500/75 dark:border-emerald-400/65";
-      case "pending":
-        return "border-2 border-amber-500/75 dark:border-amber-400/65";
-      case "refunded":
-        return "border-2 border-sky-500/75 dark:border-sky-400/65";
-      case "failed":
-        return "border-2 border-red-500/75 dark:border-red-400/65";
-      default:
-        return "border border-divider";
-    }
-  };
-
   const getPaymentStatusRowAccentClass = (status: string) => {
     switch (status) {
       case "paid":
@@ -394,20 +378,6 @@ export default function PaymentsPage() {
   };
 
   /** Very subtle inner background gradient by status (cards + table rows) */
-  const getPaymentStatusGradientClass = (status: string) => {
-    switch (status) {
-      case "paid":
-        return "bg-gradient-to-br from-emerald-500/[0.06] via-transparent to-transparent dark:from-emerald-400/[0.07]";
-      case "pending":
-        return "bg-gradient-to-br from-amber-500/[0.06] via-transparent to-transparent dark:from-amber-400/[0.07]";
-      case "refunded":
-        return "bg-gradient-to-br from-sky-500/[0.06] via-transparent to-transparent dark:from-sky-400/[0.07]";
-      case "failed":
-        return "bg-gradient-to-br from-red-500/[0.06] via-transparent to-transparent dark:from-red-400/[0.07]";
-      default:
-        return "";
-    }
-  };
 
   const getStatusIcon = (status: string) => {
     switch (status) {
@@ -697,11 +667,12 @@ export default function PaymentsPage() {
   }
 
   return (
-    <div className="w-full max-w-full min-w-0 overflow-hidden space-y-6">
+    <div className="w-full max-w-full min-w-0 overflow-hidden space-y-4 sm:space-y-6">
       {/* Header with view toggle (desktop only) and Record Payment */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="hidden md:flex bg-default-100 rounded-lg p-1">
+        <div className="hidden md:flex bg-default-100 rounded-2xl p-1">
           <Button
+            radius="full"
             className="min-w-0 min-h-[44px]"
             color={viewMode === "table" ? "primary" : "default"}
             size="sm"
@@ -712,6 +683,7 @@ export default function PaymentsPage() {
             Table
           </Button>
           <Button
+            radius="full"
             className="min-w-0 min-h-[44px]"
             color={viewMode === "cards" ? "primary" : "default"}
             size="sm"
@@ -723,6 +695,7 @@ export default function PaymentsPage() {
           </Button>
         </div>
         <Button
+          radius="full"
           className="min-h-[44px]"
           color="primary"
           startContent={<Plus className="w-4 h-4" />}
@@ -734,14 +707,17 @@ export default function PaymentsPage() {
 
       {/* Summary Cards - compact for mobile */}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
-        <Card className="col-span-2 border border-divider bg-emerald-50/50 dark:bg-emerald-950/20 sm:col-span-1">
+        <Card
+          shadow="none"
+          className="col-span-2  bg-emerald-50/50 dark:bg-emerald-950/20 sm:col-span-1"
+        >
           <CardBody className="p-4 sm:p-5">
             <div className="flex items-center justify-between gap-2">
               <div className="min-w-0">
                 <p className="text-xs sm:text-sm font-medium text-default-500">
                   Total Received
                 </p>
-                <p className="text-lg sm:text-xl font-bold text-emerald-700 dark:text-emerald-400">
+                <p className="text-lg sm:text-xl font-medium text-emerald-700 dark:text-emerald-400">
                   £{getTotalAmount().toFixed(2)}
                 </p>
               </div>
@@ -752,14 +728,14 @@ export default function PaymentsPage() {
           </CardBody>
         </Card>
 
-        <Card className="border border-divider bg-amber-50/50 dark:bg-amber-950/20">
+        <Card shadow="none" className="bg-amber-50/50 dark:bg-amber-950/20">
           <CardBody className="p-4 sm:p-5">
             <div className="flex items-center justify-between gap-2">
               <div className="min-w-0">
                 <p className="text-xs sm:text-sm font-medium text-default-500">
                   Pending
                 </p>
-                <p className="text-lg sm:text-xl font-bold text-amber-700 dark:text-amber-400">
+                <p className="text-lg sm:text-xl font-medium text-amber-700 dark:text-amber-400">
                   £{getPendingAmount().toFixed(2)}
                 </p>
               </div>
@@ -770,14 +746,14 @@ export default function PaymentsPage() {
           </CardBody>
         </Card>
 
-        <Card className="border border-divider bg-[#464C45]/5 dark:bg-[#464C45]/20">
+        <Card shadow="none" className="bg-[#464C45]/5 dark:bg-[#464C45]/20">
           <CardBody className="p-4 sm:p-5">
             <div className="flex items-center justify-between gap-2">
               <div className="min-w-0">
                 <p className="text-xs sm:text-sm font-medium text-default-500">
                   Transactions
                 </p>
-                <p className="text-lg sm:text-xl font-bold text-[#464C45] dark:text-egp-beige">
+                <p className="text-lg sm:text-xl font-medium text-[#464C45] dark:text-egp-beige">
                   {filteredPayments.length}
                 </p>
               </div>
@@ -789,7 +765,7 @@ export default function PaymentsPage() {
         </Card>
       </div>
 
-      <details className="group rounded-xl border border-divider bg-content1 shadow-sm">
+      <details className="group rounded-3xl bg-content1">
         <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-2 px-4 py-2 text-sm font-semibold text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary [&::-webkit-details-marker]:hidden">
           <span>Deposit settings for online booking</span>
           <span
@@ -801,10 +777,10 @@ export default function PaymentsPage() {
         </summary>
         <div className="border-t border-divider p-2">
           {/* Deposit options — single compact row (wraps only on very narrow screens) */}
-          <Card className="border border-divider">
+          <Card shadow="none">
             <CardBody className="p-2 sm:p-3">
               <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5 sm:gap-x-3">
-                <h3 className="text-xs font-semibold text-foreground shrink-0">
+                <h3 className="text-xs font-medium text-foreground shrink-0">
                   Deposit options
                 </h3>
                 <Checkbox
@@ -900,6 +876,7 @@ export default function PaymentsPage() {
                   </>
                 )}
                 <Button
+                  radius="full"
                   className="min-h-8 h-8 px-2.5 text-xs shrink-0 ml-auto"
                   color="primary"
                   isLoading={isSavingDeposit}
@@ -919,11 +896,13 @@ export default function PaymentsPage() {
       </details>
 
       {/* Filters */}
-      <Card className="border border-divider">
+      <Card shadow="none">
         <CardBody className="p-4">
-          <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
+          <div className="grid grid-cols-2 gap-2 md:grid-cols-4 md:gap-4">
             <Input
               isClearable
+              aria-label="Search payments"
+              className="col-span-2 md:col-span-1"
               placeholder="Search payments..."
               startContent={<Search className="w-4 h-4 text-default-400" />}
               type="text"
@@ -931,6 +910,7 @@ export default function PaymentsPage() {
               onChange={(e) => setSearchTerm(e.target.value)}
             />
             <Select
+              className="col-span-2 md:col-span-1"
               label="Status"
               placeholder="All Status"
               selectedKeys={statusFilter !== "all" ? [statusFilter] : []}
@@ -977,27 +957,22 @@ export default function PaymentsPage() {
               <SelectItem key="this_week">This Week</SelectItem>
               <SelectItem key="this_month">This Month</SelectItem>
             </Select>
-            <Button
-              startContent={<Filter className="w-4 h-4" />}
-              variant="bordered"
-            >
-              More Filters
-            </Button>
           </div>
         </CardBody>
       </Card>
 
       {/* Payments */}
-      <Card className="border border-divider min-w-0 overflow-hidden">
+      <Card shadow="none" className="min-w-0 overflow-hidden">
         <CardBody className="p-0 min-w-0">
           {filteredPayments.length === 0 ? (
-            <div className="text-center py-12">
+            <div className="text-center py-8 sm:py-12">
               <CreditCard className="w-12 h-12 text-default-300 mx-auto mb-4" />
-              <h3 className="text-lg font-semibold mb-2">No payments found</h3>
+              <h3 className="text-lg font-medium mb-2">No payments found</h3>
               <p className="text-default-500 mb-4">
                 Get started by recording your first payment.
               </p>
               <Button
+                radius="full"
                 color="primary"
                 startContent={<Plus className="w-4 h-4" />}
                 onPress={() => setShowAddModal(true)}
@@ -1011,44 +986,47 @@ export default function PaymentsPage() {
               <div
                 className={
                   (isMdOrLarger ? viewMode === "cards" : true)
-                    ? "p-3 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3"
+                    ? "grid grid-cols-1 gap-2 p-2 sm:grid-cols-2 sm:gap-3 sm:p-3 xl:grid-cols-3"
                     : "hidden"
                 }
               >
                 {filteredPayments.map((payment) => (
                   <Card
+                    shadow="none"
                     key={payment.id}
-                    className={`shadow-sm overflow-visible h-full flex flex-col min-h-0 rounded-xl ${getPaymentStatusBorderClass(payment.payment_status)}`}
+                    className={`flex h-full min-h-0 flex-col overflow-visible bg-paper dark:bg-gray-700/60`}
                   >
                     <CardBody
-                      className={`p-3 flex flex-col flex-1 gap-2 min-h-0 ${getPaymentStatusGradientClass(payment.payment_status)}`}
+                      className={`flex min-h-0 flex-1 flex-col gap-1.5 p-3.5`}
                     >
                       <div className="flex items-start justify-between gap-2">
                         <div className="min-w-0 flex-1">
-                          <h4 className="text-sm font-semibold text-foreground truncate leading-tight">
+                          <h4 className="truncate font-medium leading-tight text-foreground">
                             {payment.customers?.name ||
                               payment.bookings?.customer_name ||
                               "Unknown Customer"}
                           </h4>
                           {payment.customers?.email && (
-                            <p className="text-xs text-default-500 truncate mt-0.5">
+                            <p className="mt-0.5 truncate text-sm text-default-600">
                               {payment.customers.email}
                             </p>
                           )}
                         </div>
                         <div className="flex items-center gap-0.5 flex-shrink-0">
                           <Button
+                            radius="full"
                             isIconOnly
-                            className="min-w-8 min-h-8"
+                            className="-my-1 h-11 w-11 min-w-11"
                             size="sm"
                             variant="light"
                             onPress={() => setSelectedPayment(payment)}
                           >
-                            <Eye className="w-3.5 h-3.5" />
+                            <Eye className="h-4 w-4" />
                           </Button>
                           <Button
+                            radius="full"
                             isIconOnly
-                            className="min-w-8 min-h-8"
+                            className="-my-1 h-11 w-11 min-w-11"
                             color="primary"
                             size="sm"
                             variant="light"
@@ -1057,11 +1035,12 @@ export default function PaymentsPage() {
                               setShowEditModal(true);
                             }}
                           >
-                            <Edit className="w-3.5 h-3.5" />
+                            <Edit className="h-4 w-4" />
                           </Button>
                           <Button
+                            radius="full"
                             isIconOnly
-                            className="min-w-8 min-h-8"
+                            className="-my-1 h-11 w-11 min-w-11"
                             color="danger"
                             size="sm"
                             variant="light"
@@ -1070,21 +1049,21 @@ export default function PaymentsPage() {
                               setShowDeleteModal(true);
                             }}
                           >
-                            <Trash2 className="w-3.5 h-3.5" />
+                            <Trash2 className="h-4 w-4" />
                           </Button>
                         </div>
                       </div>
-                      <p className="text-xs text-foreground line-clamp-2 leading-snug min-h-[2rem]">
+                      <p className="line-clamp-2 text-sm leading-snug text-foreground">
                         {payment.bookings?.service || "Manual Payment"}
                       </p>
                       <div className="pt-2 border-t border-divider space-y-1.5 shrink-0">
-                        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
+                        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
                           <span className="font-semibold text-foreground tabular-nums">
                             £{payment.amount.toFixed(2)}
                           </span>
                           {payment.payment_type === "deposit" && (
                             <Chip
-                              className="h-5 text-[10px]"
+                              className="h-6 text-xs"
                               color="secondary"
                               size="sm"
                               variant="flat"
@@ -1099,7 +1078,7 @@ export default function PaymentsPage() {
                             </span>
                           </span>
                           <Chip
-                            className="h-5 text-[10px]"
+                            className="h-6 text-xs"
                             color={getStatusColor(payment.payment_status)}
                             size="sm"
                             startContent={getStatusIcon(payment.payment_status)}
@@ -1108,7 +1087,7 @@ export default function PaymentsPage() {
                             {payment.payment_status}
                           </Chip>
                         </div>
-                        <div className="flex items-center justify-between gap-2 text-[11px] text-default-500">
+                        <div className="flex items-center justify-between gap-2 text-[13px] text-default-600">
                           <span>
                             {new Date(payment.payment_date).toLocaleDateString(
                               "en-GB",
@@ -1185,7 +1164,7 @@ export default function PaymentsPage() {
                     {filteredPayments.map((payment) => (
                       <tr
                         key={payment.id}
-                        className={`hover:bg-default-50 transition-colors border-b border-divider ${getPaymentStatusRowAccentClass(payment.payment_status)} ${getPaymentStatusGradientClass(payment.payment_status)}`}
+                        className={`hover:bg-default-50 transition-colors border-b border-divider ${getPaymentStatusRowAccentClass(payment.payment_status)}`}
                       >
                         <td className="px-3 py-2.5 min-w-0">
                           <div className="min-w-0 overflow-hidden">
@@ -1222,7 +1201,7 @@ export default function PaymentsPage() {
                                 <Calendar className="w-3 h-3 shrink-0" />
                                 {new Date(
                                   payment.bookings.date,
-                                ).toLocaleDateString()}
+                                ).toLocaleDateString("en-GB")}
                               </div>
                             )}
                           </div>
@@ -1266,7 +1245,9 @@ export default function PaymentsPage() {
                           </Chip>
                         </td>
                         <td className="px-3 py-2.5 min-w-0 text-sm text-foreground">
-                          {new Date(payment.payment_date).toLocaleDateString()}
+                          {new Date(payment.payment_date).toLocaleDateString(
+                            "en-GB",
+                          )}
                         </td>
                         <td className="px-3 py-2.5 min-w-0">
                           <div
@@ -1285,6 +1266,7 @@ export default function PaymentsPage() {
                         <td className="px-3 py-2.5 min-w-0 text-right text-sm font-medium">
                           <div className="flex items-center justify-end gap-1">
                             <Button
+                              radius="full"
                               isIconOnly
                               className="min-h-[44px] min-w-[44px]"
                               size="md"
@@ -1294,6 +1276,7 @@ export default function PaymentsPage() {
                               <Eye className="w-4 h-4" />
                             </Button>
                             <Button
+                              radius="full"
                               isIconOnly
                               className="min-h-[44px] min-w-[44px]"
                               color="primary"
@@ -1307,6 +1290,7 @@ export default function PaymentsPage() {
                               <Edit className="w-4 h-4" />
                             </Button>
                             <Button
+                              radius="full"
                               isIconOnly
                               className="min-h-[44px] min-w-[44px]"
                               color="danger"
@@ -1340,7 +1324,7 @@ export default function PaymentsPage() {
           </div>
           <div className="flex items-center gap-2">
             <button
-              className="px-3 py-1 border border-gray-300 dark:border-gray-600 rounded-md text-sm bg-white dark:bg-gray-700 text-gray-900 dark:text-white disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50 dark:hover:bg-gray-600"
+              className="px-3 py-1 border border-gray-300 dark:border-gray-600 rounded-full text-sm bg-white dark:bg-gray-700 text-gray-900 dark:text-white disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50 dark:hover:bg-gray-600"
               disabled={currentPage === 1}
               onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
             >
@@ -1349,9 +1333,9 @@ export default function PaymentsPage() {
             {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
               <button
                 key={page}
-                className={`px-3 py-1 border rounded-md text-sm ${
+                className={`px-3 py-1 border rounded-full text-sm ${
                   currentPage === page
-                    ? "bg-blue-600 dark:bg-blue-500 text-white border-blue-600 dark:border-blue-500"
+                    ? "bg-brand-600 dark:bg-brand-500 text-white border-brand-600 dark:border-brand-500"
                     : "border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white hover:bg-gray-50 dark:hover:bg-gray-600"
                 }`}
                 onClick={() => setCurrentPage(page)}
@@ -1360,7 +1344,7 @@ export default function PaymentsPage() {
               </button>
             ))}
             <button
-              className="px-3 py-1 border border-gray-300 dark:border-gray-600 rounded-md text-sm bg-white dark:bg-gray-700 text-gray-900 dark:text-white disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50 dark:hover:bg-gray-600"
+              className="px-3 py-1 border border-gray-300 dark:border-gray-600 rounded-full text-sm bg-white dark:bg-gray-700 text-gray-900 dark:text-white disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50 dark:hover:bg-gray-600"
               disabled={currentPage === totalPages}
               onClick={() =>
                 setCurrentPage((prev) => Math.min(prev + 1, totalPages))
@@ -1385,10 +1369,10 @@ export default function PaymentsPage() {
           {(onClose) => (
             <>
               <ModalHeader className="flex items-center gap-3">
-                <div className="p-2 bg-danger-100 dark:bg-danger-900/30 rounded-full">
-                  <Trash2 className="w-6 h-6 text-danger-600 dark:text-danger-400" />
+                <div className="p-2 bg-danger-100 dark:bg-danger-100 rounded-full">
+                  <Trash2 className="w-6 h-6 text-danger-600 dark:text-danger-600" />
                 </div>
-                <h3 className="text-lg font-semibold">Delete Payment</h3>
+                <h3 className="text-lg font-medium">Delete Payment</h3>
               </ModalHeader>
               <ModalBody>
                 <p className="text-default-600">
@@ -1401,10 +1385,11 @@ export default function PaymentsPage() {
                 </p>
               </ModalBody>
               <ModalFooter>
-                <Button variant="light" onPress={onClose}>
+                <Button radius="full" variant="light" onPress={onClose}>
                   Cancel
                 </Button>
                 <Button
+                  radius="full"
                   color="danger"
                   onPress={() => {
                     if (paymentToDelete) {
@@ -1439,7 +1424,7 @@ export default function PaymentsPage() {
           {(onClose) => (
             <>
               <ModalHeader className="px-4 sm:px-6 pt-4 sm:pt-6 pb-0">
-                <h3 className="text-lg sm:text-xl font-bold">
+                <h3 className="text-lg sm:text-xl font-light tracking-[-0.02em]">
                   {editingPayment ? "Edit Payment" : "Record Payment"}
                 </h3>
               </ModalHeader>
@@ -1494,7 +1479,7 @@ export default function PaymentsPage() {
                         if (!c) return null;
 
                         return (
-                          <div className="md:col-span-2 flex items-center gap-4 p-3 rounded-lg bg-default-100 dark:bg-default-50">
+                          <div className="md:col-span-2 flex items-center gap-4 p-3 rounded-2xl bg-default-100 dark:bg-default-50">
                             <User className="w-5 h-5 text-default-500 flex-shrink-0" />
                             <div>
                               <div className="font-semibold text-foreground">
@@ -1544,7 +1529,8 @@ export default function PaymentsPage() {
                         : bookingsForPayment
                       ).map((b) => (
                         <SelectItem key={b.id} textValue={b.service}>
-                          {b.service} — {new Date(b.date).toLocaleDateString()}
+                          {b.service} —{" "}
+                          {new Date(b.date).toLocaleDateString("en-GB")}
                         </SelectItem>
                       ))}
                     </Select>
@@ -1657,6 +1643,7 @@ export default function PaymentsPage() {
               </ModalBody>
               <ModalFooter className="px-4 sm:px-6 pb-4 sm:pb-6 pt-4 gap-2 flex-col-reverse sm:flex-row">
                 <Button
+                  radius="full"
                   isDisabled={isSavingPayment}
                   variant="light"
                   onPress={onClose}
@@ -1664,6 +1651,7 @@ export default function PaymentsPage() {
                   Cancel
                 </Button>
                 <Button
+                  radius="full"
                   color="primary"
                   isDisabled={isSavingPayment}
                   isLoading={isSavingPayment}
@@ -1690,7 +1678,9 @@ export default function PaymentsPage() {
           {(onClose) => (
             <>
               <ModalHeader>
-                <h3 className="text-xl font-bold">Payment Details</h3>
+                <h3 className="text-xl font-light tracking-[-0.02em]">
+                  Payment Details
+                </h3>
               </ModalHeader>
               <ModalBody>
                 {selectedPayment && (
@@ -1717,7 +1707,7 @@ export default function PaymentsPage() {
                         <p className="text-sm text-default-500">
                           {new Date(
                             selectedPayment.bookings.date,
-                          ).toLocaleDateString()}
+                          ).toLocaleDateString("en-GB")}
                         </p>
                       )}
                     </div>
@@ -1725,7 +1715,7 @@ export default function PaymentsPage() {
                       <label className="text-sm font-medium text-default-500">
                         Amount
                       </label>
-                      <p className="text-xl sm:text-2xl font-bold text-success">
+                      <p className="text-xl sm:text-2xl font-light tracking-[-0.02em] text-success">
                         £{selectedPayment.amount.toFixed(2)}
                       </p>
                       {selectedPayment.payment_type === "deposit" && (
@@ -1777,7 +1767,7 @@ export default function PaymentsPage() {
                       <p className="text-base">
                         {new Date(
                           selectedPayment.payment_date,
-                        ).toLocaleDateString()}
+                        ).toLocaleDateString("en-GB")}
                       </p>
                     </div>
                     {(selectedPayment.bookings?.booking_number ||
@@ -1848,7 +1838,7 @@ export default function PaymentsPage() {
                 )}
               </ModalBody>
               <ModalFooter>
-                <Button variant="light" onPress={onClose}>
+                <Button radius="full" variant="light" onPress={onClose}>
                   Close
                 </Button>
               </ModalFooter>

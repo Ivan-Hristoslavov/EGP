@@ -32,6 +32,8 @@ export interface Service {
   /** Discount percentage from discount group (e.g. 20 for 20% off) */
   discount_percentage?: number | null;
   is_featured: boolean;
+  /** Only the admin list carries this; the public list has active ones. */
+  is_active?: boolean;
   image_url: string | null;
   requires_consultation: boolean;
   downtime_days: number;

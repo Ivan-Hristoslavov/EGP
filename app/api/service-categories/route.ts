@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 
 import { requireAdmin } from "@/lib/admin-auth";
+import { supabaseAdmin } from "@/lib/supabase";
 
 export async function GET() {
   try {
@@ -65,15 +66,10 @@ export async function POST(request: Request) {
   if (denied) return denied;
 
   try {
-    const supabase = createClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
-    );
-
     const body = await request.json();
     const { main_tab_id, slug, name, description, display_order } = body;
 
-    const { data: category, error } = await supabase
+    const { data: category, error } = await supabaseAdmin
       .from("service_categories")
       .insert([
         {

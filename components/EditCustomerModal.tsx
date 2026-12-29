@@ -2,7 +2,17 @@
 
 import { useState, useEffect } from "react";
 
-import { Button, Chip, Input, Modal, ModalBody, ModalContent, ModalFooter, ModalHeader, Textarea } from "@heroui/react";
+import {
+  Button,
+  Chip,
+  Input,
+  Modal,
+  ModalBody,
+  ModalContent,
+  ModalFooter,
+  ModalHeader,
+  Textarea,
+} from "@heroui/react";
 import { inputClassNames, formLayout } from "@/config/design-system";
 import { Customer } from "@/types";
 
@@ -208,10 +218,16 @@ export function EditCustomerModal({
               </div>
             </ModalBody>
             <ModalFooter className="px-4 sm:px-6 pb-4 sm:pb-6 pt-4 gap-2 flex-col-reverse sm:flex-row">
-              <Button isDisabled={isLoading} variant="light" onPress={onClose}>
+              <Button
+                radius="full"
+                isDisabled={isLoading}
+                variant="light"
+                onPress={onClose}
+              >
                 Cancel
               </Button>
               <Button
+                radius="full"
                 color="primary"
                 isLoading={isLoading}
                 onPress={handleSubmit}

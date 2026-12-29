@@ -4,7 +4,7 @@ import { AdminReviewsManager } from "@/components/AdminReviewsManager";
 
 export default function AdminReviewsPage() {
   return (
-    <div className="p-6">
+    <div className="w-full">
       <AdminReviewsManager />
     </div>
   );

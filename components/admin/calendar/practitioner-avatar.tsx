@@ -44,7 +44,7 @@ export function PractitionerAvatar({
       <span
         aria-hidden="true"
         className={clsx(
-          "inline-flex shrink-0 items-center justify-center rounded-full border border-dashed border-slate-400 font-bold text-slate-600 dark:text-slate-300",
+          "inline-flex shrink-0 items-center justify-center rounded-full border border-dashed border-gray-400 font-bold text-gray-600 dark:text-gray-300",
           SIZES[size],
           className,
         )}

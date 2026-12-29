@@ -413,7 +413,8 @@ export default function CustomersPage() {
       }
     } catch (error) {
       console.error("Error generating discount code:", error);
-      alert(
+      showError(
+        "Discount code",
         error instanceof Error
           ? error.message
           : "Failed to generate discount code",
@@ -450,7 +451,8 @@ export default function CustomersPage() {
       await loadCustomers(currentPage);
     } catch (error) {
       console.error("Error updating discount code:", error);
-      alert(
+      showError(
+        "Discount code",
         error instanceof Error
           ? error.message
           : "Failed to update discount code",
@@ -474,7 +476,8 @@ export default function CustomersPage() {
       await loadCustomers(currentPage);
     } catch (error) {
       console.error("Error deleting discount code:", error);
-      alert(
+      showError(
+        "Discount code",
         error instanceof Error
           ? error.message
           : "Failed to delete discount code",
@@ -483,13 +486,14 @@ export default function CustomersPage() {
   };
 
   return (
-    <div className="w-full space-y-6">
+    <div className="w-full space-y-4 sm:space-y-6">
       {/* Header: view toggle left, primary CTA right */}
       <div className="flex w-full flex-wrap items-center justify-between gap-3">
         <div className="flex min-h-10 items-center gap-3">
           {/* View Toggle - desktop only */}
-          <div className="hidden md:flex rounded-lg bg-default-100 p-1">
+          <div className="hidden md:flex rounded-2xl bg-default-100 p-1">
             <Button
+              radius="full"
               className="min-w-0"
               color={viewMode === "table" ? "primary" : "default"}
               size="sm"
@@ -500,6 +504,7 @@ export default function CustomersPage() {
               Table
             </Button>
             <Button
+              radius="full"
               className="min-w-0"
               color={viewMode === "cards" ? "primary" : "default"}
               size="sm"
@@ -512,6 +517,7 @@ export default function CustomersPage() {
           </div>
         </div>
         <Button
+          radius="full"
           className="shrink-0"
           color="primary"
           startContent={<Plus className="w-4 h-4" />}
@@ -523,8 +529,8 @@ export default function CustomersPage() {
 
       {/* Loading state */}
       {loading ? (
-        <Card className="border border-divider">
-          <CardBody className="p-12">
+        <Card shadow="none">
+          <CardBody className="p-8 sm:p-12">
             <div className="flex flex-col items-center">
               <Spinner size="lg" />
               <p className="text-default-500 mt-4">Loading customers...</p>
@@ -534,15 +540,15 @@ export default function CustomersPage() {
       ) : (
         <>
           {/* Combined: Total Customers + Search & filters (close to table) */}
-          <Card className="border border-divider">
+          <Card shadow="none">
             <CardBody className="p-4">
               <div className="flex flex-col gap-3 lg:flex-row lg:flex-wrap lg:items-center">
                 <div className="flex items-center gap-4 flex-shrink-0">
-                  <div className="p-3 bg-primary-100 dark:bg-primary-900/20 rounded-lg">
-                    <Users className="w-6 h-6 text-primary-600 dark:text-primary-400" />
+                  <div className="p-3 bg-primary-100 dark:bg-primary-100 rounded-2xl">
+                    <Users className="w-6 h-6 text-primary-600 dark:text-primary-600" />
                   </div>
                   <div>
-                    <p className="text-2xl sm:text-3xl font-bold">
+                    <p className="text-2xl sm:text-3xl font-light tracking-[-0.02em]">
                       {totalCount}
                     </p>
                     <p className="text-sm text-default-500">Total Customers</p>
@@ -603,19 +609,20 @@ export default function CustomersPage() {
 
           {/* Empty state: no data from API */}
           {customers.length === 0 ? (
-            <Card className="border border-divider">
-              <CardBody className="p-12 text-center">
-                <div className="w-20 h-20 bg-primary-100 dark:bg-primary-900/20 rounded-full flex items-center justify-center mx-auto mb-6">
-                  <Users className="w-10 h-10 text-primary-600 dark:text-primary-400" />
+            <Card shadow="none">
+              <CardBody className="p-8 sm:p-12 text-center">
+                <div className="w-20 h-20 bg-primary-100 dark:bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-4 sm:mb-6">
+                  <Users className="w-10 h-10 text-primary-600 dark:text-primary-600" />
                 </div>
-                <h3 className="text-lg sm:text-xl md:text-2xl font-bold mb-2">
+                <h3 className="text-lg sm:text-xl md:text-2xl font-light tracking-[-0.02em] mb-2">
                   No Customers Yet
                 </h3>
-                <p className="text-default-500 mb-6">
+                <p className="text-default-500 mb-4 sm:mb-6">
                   Add your first customer using the button above or try
                   different filters.
                 </p>
                 <Button
+                  radius="full"
                   color="primary"
                   startContent={<Plus className="w-4 h-4" />}
                   onPress={() => setShowAddModal(true)}
@@ -625,8 +632,8 @@ export default function CustomersPage() {
               </CardBody>
             </Card>
           ) : filteredCustomers.length === 0 ? (
-            <Card className="border border-divider">
-              <CardBody className="p-8 text-center">
+            <Card shadow="none">
+              <CardBody className="p-5 sm:p-8 text-center">
                 <p className="text-default-500">
                   No customers match your search. Try a different name, email,
                   or phone.
@@ -637,43 +644,43 @@ export default function CustomersPage() {
             <>
               {/* Table View - desktop only when table selected */}
               {isMdOrLarger && viewMode === "table" && (
-                <Card className="border border-divider">
+                <Card shadow="none">
                   <CardBody className="p-0">
                     <div className="overflow-x-auto">
                       <table className="min-w-full">
                         <thead className="sticky top-0 z-10 bg-default-100 border-b border-divider">
                           <tr>
-                            <th className="px-6 py-4 text-left text-xs font-semibold text-default-600 uppercase tracking-wider">
+                            <th className="px-4 sm:px-6 py-4 text-left text-xs font-semibold text-default-600 uppercase tracking-wider">
                               <div className="flex items-center gap-2">
                                 <Users className="w-4 h-4" />
                                 Customer
                               </div>
                             </th>
-                            <th className="px-6 py-4 text-left text-xs font-semibold text-default-600 uppercase tracking-wider">
+                            <th className="px-4 sm:px-6 py-4 text-left text-xs font-semibold text-default-600 uppercase tracking-wider">
                               <div className="flex items-center gap-2">
                                 <Mail className="w-4 h-4" />
                                 Email
                               </div>
                             </th>
-                            <th className="px-6 py-4 text-left text-xs font-semibold text-default-600 uppercase tracking-wider">
+                            <th className="px-4 sm:px-6 py-4 text-left text-xs font-semibold text-default-600 uppercase tracking-wider">
                               <div className="flex items-center gap-2">
                                 <Phone className="w-4 h-4" />
                                 Phone
                               </div>
                             </th>
-                            <th className="px-6 py-4 text-left text-xs font-semibold text-default-600 uppercase tracking-wider">
+                            <th className="px-4 sm:px-6 py-4 text-left text-xs font-semibold text-default-600 uppercase tracking-wider">
                               <div className="flex items-center gap-2">
                                 <MapPin className="w-4 h-4" />
                                 Address
                               </div>
                             </th>
-                            <th className="px-6 py-4 text-left text-xs font-semibold text-default-600 uppercase tracking-wider">
+                            <th className="px-4 sm:px-6 py-4 text-left text-xs font-semibold text-default-600 uppercase tracking-wider">
                               <div className="flex items-center gap-2">
                                 <Ticket className="w-4 h-4" />
                                 Discount
                               </div>
                             </th>
-                            <th className="px-6 py-4 text-right text-xs font-semibold text-default-600 uppercase tracking-wider">
+                            <th className="px-4 sm:px-6 py-4 text-right text-xs font-semibold text-default-600 uppercase tracking-wider">
                               Actions
                             </th>
                           </tr>
@@ -684,10 +691,10 @@ export default function CustomersPage() {
                               key={customer.id}
                               className="hover:bg-default-50 transition-colors"
                             >
-                              <td className="px-6 py-5">
+                              <td className="px-4 sm:px-6 py-4 sm:py-5">
                                 <div className="flex items-center gap-3">
                                   <div className="relative">
-                                    <div className="w-12 h-12 bg-gradient-to-br from-primary-500 to-secondary-500 rounded-xl flex items-center justify-center shadow-md">
+                                    <div className="w-12 h-12 bg-egp-green dark:bg-brand-600 rounded-full flex items-center justify-center">
                                       <span className="text-white font-bold">
                                         {customer.name.charAt(0).toUpperCase()}
                                       </span>
@@ -709,22 +716,22 @@ export default function CustomersPage() {
                                   </div>
                                 </div>
                               </td>
-                              <td className="px-6 py-5">
+                              <td className="px-4 sm:px-6 py-4 sm:py-5">
                                 <div className="text-sm font-medium text-foreground truncate max-w-xs">
                                   {customer.email}
                                 </div>
                               </td>
-                              <td className="px-6 py-5">
+                              <td className="px-4 sm:px-6 py-4 sm:py-5">
                                 <div className="text-sm text-default-600">
                                   {customer.phone}
                                 </div>
                               </td>
-                              <td className="px-6 py-5">
+                              <td className="px-4 sm:px-6 py-4 sm:py-5">
                                 <div className="text-sm text-default-600 max-w-xs line-clamp-2">
                                   {customer.address}
                                 </div>
                               </td>
-                              <td className="px-6 py-5">
+                              <td className="px-4 sm:px-6 py-4 sm:py-5">
                                 {(() => {
                                   const dc = getActiveDiscount(customer);
 
@@ -754,9 +761,10 @@ export default function CustomersPage() {
                                   );
                                 })()}
                               </td>
-                              <td className="px-6 py-5 text-right">
+                              <td className="px-4 sm:px-6 py-4 sm:py-5 text-right">
                                 <div className="flex justify-end gap-2">
                                   <Button
+                                    radius="full"
                                     isIconOnly
                                     size="sm"
                                     title="View Details"
@@ -768,6 +776,7 @@ export default function CustomersPage() {
                                     <Eye className="w-4 h-4" />
                                   </Button>
                                   <Button
+                                    radius="full"
                                     isIconOnly
                                     color="primary"
                                     size="sm"
@@ -781,6 +790,7 @@ export default function CustomersPage() {
                                     <Edit className="w-4 h-4" />
                                   </Button>
                                   <Button
+                                    radius="full"
                                     isIconOnly
                                     color="danger"
                                     size="sm"
@@ -806,6 +816,7 @@ export default function CustomersPage() {
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 items-stretch">
                   {filteredCustomers.map((customer) => (
                     <Card
+                      shadow="none"
                       key={customer.id}
                       className="border border-divider hover:shadow-lg transition-shadow h-full flex flex-col min-h-0"
                     >
@@ -814,7 +825,7 @@ export default function CustomersPage() {
                           <div className="min-h-0 space-y-2">
                             <div className="flex items-start gap-2.5">
                               <div className="relative shrink-0">
-                                <div className="w-10 h-10 bg-gradient-to-br from-primary-500 to-secondary-500 rounded-xl flex items-center justify-center shadow-md">
+                                <div className="w-10 h-10 bg-egp-green dark:bg-brand-600 rounded-full flex items-center justify-center">
                                   <span className="text-white font-bold text-sm">
                                     {customer.name.charAt(0).toUpperCase()}
                                   </span>
@@ -822,7 +833,7 @@ export default function CustomersPage() {
                                 <div className="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 bg-success-500 rounded-full border-2 border-background" />
                               </div>
                               <div className="min-w-0 flex-1 pt-0.5">
-                                <h3 className="text-sm sm:text-base font-semibold leading-tight truncate">
+                                <h3 className="text-sm sm:text-base font-medium leading-tight truncate">
                                   {customer.name}
                                 </h3>
                               </div>
@@ -876,6 +887,7 @@ export default function CustomersPage() {
 
                           <div className="flex gap-1.5 pt-2.5 border-t border-divider shrink-0">
                             <Button
+                              radius="full"
                               className="flex-1"
                               size="sm"
                               startContent={<Eye className="w-4 h-4" />}
@@ -885,6 +897,7 @@ export default function CustomersPage() {
                               View
                             </Button>
                             <Button
+                              radius="full"
                               className="flex-1"
                               color="primary"
                               size="sm"
@@ -898,6 +911,7 @@ export default function CustomersPage() {
                               Edit
                             </Button>
                             <Button
+                              radius="full"
                               isIconOnly
                               color="danger"
                               size="sm"
@@ -917,7 +931,7 @@ export default function CustomersPage() {
 
               {/* Pagination */}
               <Pagination
-                className="mt-8"
+                className="mt-5 sm:mt-8"
                 currentPage={currentPage}
                 limit={limit}
                 totalCount={totalCount}
@@ -945,7 +959,9 @@ export default function CustomersPage() {
           {(onClose) => (
             <>
               <ModalHeader className="px-4 sm:px-6 pt-4 sm:pt-6 pb-0">
-                <h3 className="text-lg sm:text-xl font-bold">Add Customer</h3>
+                <h3 className="text-lg sm:text-xl font-light tracking-[-0.02em]">
+                  Add Customer
+                </h3>
               </ModalHeader>
               <ModalBody className={formLayout.modalBody}>
                 <div className={formLayout.sectionGap}>
@@ -1028,10 +1044,14 @@ export default function CustomersPage() {
                 </div>
               </ModalBody>
               <ModalFooter className="px-4 sm:px-6 pb-4 sm:pb-6 pt-4 gap-2 flex-col-reverse sm:flex-row">
-                <Button variant="light" onPress={onClose}>
+                <Button radius="full" variant="light" onPress={onClose}>
                   Cancel
                 </Button>
-                <Button color="primary" onPress={handleAddCustomer}>
+                <Button
+                  radius="full"
+                  color="primary"
+                  onPress={handleAddCustomer}
+                >
                   Add Customer
                 </Button>
               </ModalFooter>
@@ -1066,25 +1086,27 @@ export default function CustomersPage() {
           {(onClose) => (
             <>
               <ModalHeader className="shrink-0">
-                <h3 className="text-xl font-bold">Customer Details</h3>
+                <h3 className="text-xl font-light tracking-[-0.02em]">
+                  Customer Details
+                </h3>
               </ModalHeader>
               <ModalBody className="overflow-y-auto max-h-[min(70vh,500px)] sm:max-h-[min(75vh,600px)]">
                 {selectedCustomer && (
-                  <div className="space-y-6">
+                  <div className="space-y-4 sm:space-y-6">
                     {/* Customer Header */}
-                    <Card className="border border-divider">
-                      <CardBody className="p-6">
+                    <Card shadow="none">
+                      <CardBody className="p-4 sm:p-6">
                         <div className="flex items-center gap-4">
                           <div className="relative">
-                            <div className="w-20 h-20 bg-gradient-to-br from-primary-500 to-secondary-500 rounded-2xl flex items-center justify-center shadow-lg">
-                              <span className="text-white font-bold text-lg sm:text-xl md:text-2xl">
+                            <div className="w-20 h-20 bg-egp-green dark:bg-brand-600 rounded-full flex items-center justify-center">
+                              <span className="text-white font-light tracking-[-0.02em] text-lg sm:text-xl md:text-2xl">
                                 {selectedCustomer.name.charAt(0).toUpperCase()}
                               </span>
                             </div>
                             <div className="absolute -bottom-1 -right-1 w-6 h-6 bg-success-500 rounded-full border-2 border-background" />
                           </div>
                           <div>
-                            <h3 className="text-lg sm:text-xl md:text-2xl font-bold mb-1">
+                            <h3 className="text-lg sm:text-xl md:text-2xl font-light tracking-[-0.02em] mb-1">
                               {selectedCustomer.name}
                             </h3>
                             <p className="text-sm text-default-500">
@@ -1103,9 +1125,9 @@ export default function CustomersPage() {
                     </Card>
 
                     {/* Contact Information */}
-                    <Card className="border border-divider">
+                    <Card shadow="none">
                       <CardHeader>
-                        <h4 className="text-lg font-semibold">
+                        <h4 className="text-lg font-medium">
                           Contact Information
                         </h4>
                       </CardHeader>
@@ -1150,9 +1172,9 @@ export default function CustomersPage() {
 
                     {/* Notes */}
                     {selectedCustomer.notes && (
-                      <Card className="border border-divider">
+                      <Card shadow="none">
                         <CardHeader>
-                          <h4 className="text-lg font-semibold">Notes</h4>
+                          <h4 className="text-lg font-medium">Notes</h4>
                         </CardHeader>
                         <CardBody>
                           <p className="text-base text-default-700 whitespace-pre-wrap">
@@ -1163,16 +1185,17 @@ export default function CustomersPage() {
                     )}
 
                     {/* Discount Codes */}
-                    <Card className="border border-divider">
+                    <Card shadow="none">
                       <CardHeader className="flex flex-row items-center justify-between">
                         <div className="flex items-center gap-2">
                           <Ticket className="w-5 h-5 text-primary" />
-                          <h4 className="text-lg font-semibold">
+                          <h4 className="text-lg font-medium">
                             Discount Codes
                           </h4>
                         </div>
                         <div className="flex gap-2">
                           <Button
+                            radius="full"
                             color="primary"
                             isLoading={generatingCode}
                             size="sm"
@@ -1189,6 +1212,7 @@ export default function CustomersPage() {
                           </Button>
                           {selectedCustomer.email && (
                             <Button
+                              radius="full"
                               color="success"
                               isLoading={generatingCode}
                               size="sm"
@@ -1221,7 +1245,7 @@ export default function CustomersPage() {
                               return (
                                 <div
                                   key={dc.id}
-                                  className="flex items-center justify-between p-3 rounded-lg bg-default-50 border border-default-200"
+                                  className="flex items-center justify-between p-3 rounded-2xl bg-default-50 border border-default-200"
                                 >
                                   <div className="flex-1 min-w-0">
                                     <div className="flex items-center gap-2 mb-1">
@@ -1266,6 +1290,7 @@ export default function CustomersPage() {
                                     {!dc.used_at && dc.is_active ? (
                                       <>
                                         <Button
+                                          radius="full"
                                           isIconOnly
                                           color="success"
                                           size="sm"
@@ -1281,6 +1306,7 @@ export default function CustomersPage() {
                                           <CheckCircle className="w-4 h-4" />
                                         </Button>
                                         <Button
+                                          radius="full"
                                           isIconOnly
                                           color="warning"
                                           size="sm"
@@ -1298,6 +1324,7 @@ export default function CustomersPage() {
                                       </>
                                     ) : dc.used_at ? (
                                       <Button
+                                        radius="full"
                                         isIconOnly
                                         color="primary"
                                         size="sm"
@@ -1314,6 +1341,7 @@ export default function CustomersPage() {
                                       </Button>
                                     ) : (
                                       <Button
+                                        radius="full"
                                         isIconOnly
                                         color="success"
                                         size="sm"
@@ -1330,6 +1358,7 @@ export default function CustomersPage() {
                                       </Button>
                                     )}
                                     <Button
+                                      radius="full"
                                       isIconOnly
                                       color="danger"
                                       size="sm"
@@ -1351,9 +1380,9 @@ export default function CustomersPage() {
                     </Card>
 
                     {/* Additional Info */}
-                    <Card className="border border-divider">
+                    <Card shadow="none">
                       <CardHeader>
-                        <h4 className="text-lg font-semibold">
+                        <h4 className="text-lg font-medium">
                           Additional Information
                         </h4>
                       </CardHeader>
@@ -1402,10 +1431,11 @@ export default function CustomersPage() {
                 )}
               </ModalBody>
               <ModalFooter>
-                <Button variant="light" onPress={onClose}>
+                <Button radius="full" variant="light" onPress={onClose}>
                   Close
                 </Button>
                 <Button
+                  radius="full"
                   color="primary"
                   onPress={() => {
                     onClose();
@@ -1431,7 +1461,9 @@ export default function CustomersPage() {
           {() => (
             <>
               <ModalHeader>
-                <h3 className="text-xl font-bold">Delete discount code</h3>
+                <h3 className="text-xl font-light tracking-[-0.02em]">
+                  Delete discount code
+                </h3>
               </ModalHeader>
               <ModalBody>
                 <p className="text-default-600">
@@ -1444,12 +1476,14 @@ export default function CustomersPage() {
               </ModalBody>
               <ModalFooter>
                 <Button
+                  radius="full"
                   variant="light"
                   onPress={() => setDiscountCodeToDelete(null)}
                 >
                   Cancel
                 </Button>
                 <Button
+                  radius="full"
                   color="danger"
                   onPress={() =>
                     discountCodeToDelete &&

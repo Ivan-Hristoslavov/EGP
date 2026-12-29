@@ -3,6 +3,10 @@ import { NextResponse } from "next/server";
 import { isDayOffFeatureEnabled } from "@/config/feature-flags";
 import { supabaseAdmin } from "@/lib/supabase";
 
+/** Staff email addresses and phone numbers stay out of this public response. */
+const PUBLIC_TEAM_COLUMNS =
+  "id, name, role, specializations, experience_years, certifications, image_url, service_ids, is_active, created_at";
+
 /**
  * Public API for booking flow - returns active team members with day-off periods.
  * Used by /book page. Do NOT protect with admin auth.
@@ -11,7 +15,7 @@ export async function GET() {
   try {
     const { data: team, error } = await supabaseAdmin
       .from("team")
-      .select("*")
+      .select(PUBLIC_TEAM_COLUMNS)
       .eq("is_active", true)
       .order("created_at", { ascending: false });
 

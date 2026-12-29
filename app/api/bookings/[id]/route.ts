@@ -6,93 +6,64 @@ import { requireAdmin } from "@/lib/admin-auth";
 import { slotNeedsRecheck } from "@/lib/booking-availability";
 import { assertSlotFree } from "@/lib/booking-conflicts";
 
-// GET - Fetch single booking by ID (UUID) or booking_number
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/** What the confirmation page shows; nothing that identifies the client. */
+const PUBLIC_FIELDS =
+  "id, booking_number, service, date, time, status, amount, total_amount, amount_paid, remaining_amount, payment_type, notes, team_member_id, service_duration_minutes";
+
+/**
+ * GET - one booking. Public because clients land on the confirmation page
+ * without an account, so it answers only to the unguessable id (booking numbers
+ * run in sequence) and leaves personal details to signed-in admins.
+ */
 export async function GET(
-  request: NextRequest,
+  _request: NextRequest,
   { params }: { params: Promise<{ id: string }> },
 ) {
   const { id } = await params;
 
-  try {
-    // Use admin client to bypass RLS and ensure we can fetch any booking
-    // Try to fetch by UUID first
-    let { data: booking, error } = await supabaseAdmin
-      .from("bookings")
-      .select("*")
-      .eq("id", id)
-      .single();
+  if (!UUID.test(id)) {
+    return NextResponse.json({ error: "Booking not found" }, { status: 404 });
+  }
 
-    // Fetch team member if team_member_id exists
-    if (booking && booking.team_member_id) {
-      const { data: teamMember } = await supabaseAdmin
-        .from("team")
-        .select("id, name, role")
-        .eq("id", booking.team_member_id)
-        .single();
+  const isAdmin = (await requireAdmin()) === null;
+  const { data, error } = await supabaseAdmin
+    .from("bookings")
+    .select(isAdmin ? "*" : PUBLIC_FIELDS)
+    .eq("id", id)
+    .maybeSingle();
 
-      if (teamMember) {
-        booking.team = teamMember;
-      }
-    }
-
-    // If not found by UUID, try booking_number
-    if (error && error.code === "PGRST116") {
-      const { data: bookingByNumber, error: bookingNumberError } =
-        await supabaseAdmin
-          .from("bookings")
-          .select("*")
-          .eq("booking_number", id)
-          .single();
-
-      if (bookingByNumber) {
-        booking = bookingByNumber;
-        error = null;
-
-        // Fetch team member if team_member_id exists
-        if (booking.team_member_id) {
-          const { data: teamMember } = await supabaseAdmin
-            .from("team")
-            .select("id, name, role")
-            .eq("id", booking.team_member_id)
-            .single();
-
-          if (teamMember) {
-            booking.team = teamMember;
-          }
-        }
-      } else if (bookingNumberError && bookingNumberError.code === "PGRST116") {
-        // Both lookups failed - booking not found
-        return NextResponse.json(
-          { error: "Booking not found" },
-          { status: 404 },
-        );
-      } else if (bookingNumberError) {
-        error = bookingNumberError;
-      }
-    }
-
-    if (error) {
-      console.error("Error fetching booking:", error);
-
-      return NextResponse.json(
-        { error: "Failed to fetch booking", details: error.message },
-        { status: 500 },
-      );
-    }
-
-    if (!booking) {
-      return NextResponse.json({ error: "Booking not found" }, { status: 404 });
-    }
-
-    return NextResponse.json({ booking });
-  } catch (error) {
-    console.error("Unexpected error:", error);
+  if (error) {
+    console.error("Error fetching booking:", error);
 
     return NextResponse.json(
-      { error: "Internal server error" },
+      { error: "Failed to fetch booking" },
       { status: 500 },
     );
   }
+
+  if (!data) {
+    return NextResponse.json({ error: "Booking not found" }, { status: 404 });
+  }
+
+  const { notes, ...booking } = data as unknown as Record<string, unknown>;
+  const { data: team } = booking.team_member_id
+    ? await supabaseAdmin
+        .from("team")
+        .select("id, name, role")
+        .eq("id", booking.team_member_id)
+        .maybeSingle()
+    : { data: null };
+
+  return NextResponse.json({
+    booking: {
+      ...booking,
+      ...(isAdmin ? { notes } : {}),
+      team,
+      has_conflict: String(notes ?? "").includes("CONFLICT"),
+    },
+  });
 }
 
 // PATCH - Update booking by ID (admin only)

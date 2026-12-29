@@ -41,3 +41,6 @@ export const COOKIE_NAMES = {
   USER_PREFERENCES: "egp_user_preferences",
   ANALYTICS_CONSENT: "egp_analytics_consent",
 } as const;
+
+/** localStorage key holding the visitor's cookie choices. */
+export const COOKIE_CONSENT_KEY = "egp_cookie_consent";

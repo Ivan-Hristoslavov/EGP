@@ -1,141 +1,98 @@
-import { describe, it, expect, vi, beforeEach } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 
 import AboutPage, { generateMetadata } from "./page";
 
-import { siteConfig } from "@/config/site";
+import copy from "@/content/about.json";
 
 const orderMock = vi.fn();
 
 vi.mock("@/lib/supabase/server", () => ({
-  createClient: vi.fn(() => ({
-    from: vi.fn(() => ({
-      select: vi.fn(() => ({
-        eq: vi.fn(() => ({
-          order: orderMock,
-        })),
-      })),
-    })),
-  })),
+  createClient: () => ({
+    from: () => ({
+      select: () => ({ eq: () => ({ order: orderMock }) }),
+    }),
+  }),
+}));
+vi.mock("next/image", () => ({
+  default: ({ src, alt }: { src: string; alt: string }) => (
+    <img alt={alt} src={src} />
+  ),
+}));
+vi.mock("@/components/site/ConsultationPanel", () => ({
+  ConsultationPanel: () => null,
 }));
 
-vi.mock("next/image", () => ({
-  default: function MockImage({ src, alt }: { src: string; alt: string }) {
-    return <img alt={alt} src={src} />;
-  },
-}));
+const edited = { updated_at: "2027-02-01T00:00:00Z" };
+
+beforeEach(() => orderMock.mockResolvedValue({ data: [], error: null }));
 
 describe("AboutPage", () => {
-  beforeEach(() => {
-    vi.clearAllMocks();
-    orderMock.mockResolvedValue({ data: [], error: null });
+  it("shows every paragraph of the clinic's copy", async () => {
+    // The previous site's text is still in the database, but out of date.
+    orderMock.mockResolvedValue({
+      data: [{ id: "old", heading: "Old text", updated_at: "2026-01-01" }],
+      error: null,
+    });
+    render(await AboutPage());
+
+    for (const section of copy.sections) {
+      expect(
+        screen.getByRole("heading", { name: section.heading }),
+      ).toBeInTheDocument();
+      for (const text of section.text) {
+        expect(screen.getByText(text)).toBeInTheDocument();
+      }
+    }
+    expect(screen.queryByText("Old text")).not.toBeInTheDocument();
   });
 
-  it("shows fallback copy when there is no CMS content", async () => {
-    const ui = await AboutPage();
-
-    render(ui);
-    expect(
-      screen.getByText(/about page content is being updated/i),
-    ).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /back/i })).toHaveAttribute(
-      "href",
-      "/",
-    );
-  });
-
-  it("renders hero layout when first hero/story section has an image", async () => {
+  it("uses sections edited in the admin panel", async () => {
     orderMock.mockResolvedValue({
       data: [
         {
-          id: "hero-1",
-          section_type: "hero",
+          ...edited,
+          id: "1",
           heading: "Our London clinic",
           content: "First block.\n\nSecond block.",
           image_url: "https://example.com/hero.jpg",
         },
-      ],
-      error: null,
-    });
-    const ui = await AboutPage();
-
-    render(ui);
-    expect(
-      screen.getByRole("heading", { name: /our london clinic/i }),
-    ).toBeInTheDocument();
-    expect(screen.getByText("First block.")).toBeInTheDocument();
-    expect(screen.getByText("Second block.")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /our services/i })).toHaveAttribute(
-      "href",
-      "/#services",
-    );
-    const img = screen.getByRole("img", { name: /our london clinic/i });
-
-    expect(img).toHaveAttribute("src", "https://example.com/hero.jpg");
-  });
-
-  it("renders stacked sections with bullets for non-hero content", async () => {
-    orderMock.mockResolvedValue({
-      data: [
         {
-          id: "hero-1",
-          section_type: "hero",
-          heading: "Hero",
-          content: "Hero text",
-          image_url: "https://example.com/h.jpg",
-        },
-        {
-          id: "why-1",
-          section_type: "why_choose_us",
+          ...edited,
+          id: "2",
           heading: "Why us",
-          content: "Because we care.",
-          bullet_points: ["Point one", "Point two"],
+          content: "<p>Because we care.</p><script>alert(1)</script>",
+          bullet_points: ["Point one"],
         },
       ],
       error: null,
     });
-    const ui = await AboutPage();
+    const { container } = render(await AboutPage());
 
-    render(ui);
     expect(
-      screen.getByRole("heading", { name: /why us/i }),
+      screen.getByRole("heading", { level: 1, name: "Our London clinic" }),
     ).toBeInTheDocument();
+    expect(screen.getByText("Second block.")).toBeInTheDocument();
+    expect(screen.getByAltText("Our London clinic")).toHaveAttribute(
+      "src",
+      "https://example.com/hero.jpg",
+    );
+    expect(screen.getByText("Because we care.")).toBeInTheDocument();
     expect(screen.getByText("Point one")).toBeInTheDocument();
-    expect(screen.getByText("Point two")).toBeInTheDocument();
+    expect(container.querySelector("script")).toBeNull();
   });
 });
 
-describe("generateMetadata (about)", () => {
-  beforeEach(() => {
-    vi.clearAllMocks();
-    orderMock.mockResolvedValue({ data: [], error: null });
-  });
-
-  it("uses default description when there is no content", async () => {
-    const meta = await generateMetadata();
-
-    expect(meta.title).toContain("About Us");
-    expect(meta.title).toContain(siteConfig.name);
-    expect(meta.description).toContain("EGP Aesthetics London");
-    expect(meta.alternates?.canonical).toBe(`${siteConfig.url}/about`);
-  });
-
-  it("truncates long first-section content for description", async () => {
-    const long = `${"a".repeat(170)}`;
-
+describe("generateMetadata", () => {
+  it("keeps the description short enough for search results", async () => {
     orderMock.mockResolvedValue({
-      data: [
-        {
-          id: "1",
-          section_type: "story",
-          content: long,
-        },
-      ],
+      data: [{ ...edited, id: "1", content: "a".repeat(400) }],
       error: null,
     });
     const meta = await generateMetadata();
 
-    expect(meta.description?.length).toBeLessThanOrEqual(162);
-    expect(meta.description?.endsWith("…")).toBe(true);
+    expect(meta.title).toContain("About Us");
+    expect(meta.description!.length).toBeLessThanOrEqual(160);
+    expect(meta.description!.endsWith("…")).toBe(true);
   });
 });

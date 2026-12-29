@@ -1,0 +1,75 @@
+{
+  "sections": [
+    {
+      "heading": "Our Story",
+      "text": [
+        "EGP is a luxury, family-run clinic founded by two sisters, where medical experience and a personal approach to well-being shape innovative, non-surgical care for the face and body."
+      ]
+    },
+    {
+      "heading": "Our Philosophy: Natural, Bespoke Rejuvenation",
+      "text": [
+        "At EGP Aesthetics, we believe in enhancing your individual beauty rather than altering who you are. Our role is to understand what matters to you, assess what your skin needs and offer honest advice about the treatments that can help.",
+        "Honesty and trust underpin every recommendation we make. We will never recommend a treatment unless we believe it is right for you. We combine evidence-based treatments with attentive patient care, taking the time to explain your options so you can make informed, confident decisions."
+      ]
+    },
+    {
+      "heading": "Our Why: The Vision Behind EGP Aesthetics",
+      "text": [
+        "We believe that taking care of your appearance can also be a meaningful part of taking care of yourself. We created EGP Aesthetics with the belief that beauty, health and well-being belong in the same conversation. This connection shapes our vision and the care we offer.",
+        "Our skin is more than what we see in the mirror. It is a living organ that communicates with us. Changes in skin quality, pigmentation, inflammation and signs of ageing can sometimes reflect deeper influences, from hormonal changes and nutrition to lifestyle and overall well-being.",
+        "Addressing visible concerns is an important part of our work. Understanding the factors that may contribute to them allows us to consider your skin more fully and support its care over time.",
+        "For us, aesthetic medicine and a holistic approach to health complement one another. We combine modern aesthetic treatments, including injectables, regenerative therapies and advanced skin treatments, with a broader perspective informed by preventative healthcare, skin biology, lifestyle and principles of functional medicine.",
+        "Sharing that knowledge is part of our care. Where appropriate, we offer guidance on caring for your skin and relevant lifestyle factors, or recommend other healthcare specialists to support your long-term skin health and well-being.",
+        "Our vision is to change the way people think about aesthetic medicine. Alongside the opportunity to enhance your appearance, we see the potential for a deeper understanding of your skin and body, greater awareness of your health and a more intentional approach to self-care.",
+        "If you leave our clinic feeling better about your appearance and with a deeper understanding of your skin and how to care for it, we believe we have achieved something meaningful that extends beyond the aesthetic result.",
+        "That is the future of aesthetic medicine we believe in."
+      ]
+    },
+    {
+      "heading": "The Luxury of Feeling Understood",
+      "text": [
+        "Feeling understood begins with having the space to speak openly about your concerns and expectations. We listen carefully, welcome your questions and give you time to consider your options.",
+        "Our clinic offers an exclusive, personal well-being experience, with care and discretion woven into every appointment. From your first conversation with us through to your aftercare, we want you to feel comfortable, informed and looked after."
+      ]
+    },
+    {
+      "heading": "Regenerative Science & Advanced Technology",
+      "text": [
+        "We select our products, lasers and clinical technologies for the research supporting them, their performance and their relevance to our patients. We consider both their potential benefits and their limitations, assessing where they can make a valuable contribution to your treatment.",
+        "Our interest in skin longevity also shapes how we plan care over time, looking beyond an individual appointment to your longer-term goals.",
+        "Every treatment we introduce must serve a clear purpose. We assess new developments carefully and recommend them according to your needs."
+      ]
+    },
+    {
+      "heading": "The Experience Behind Your Care",
+      "text": [
+        "Our practice combines more than two decades of hands-on medical experience with a refined aesthetic eye and a holistic understanding of health. Alongside our clinical knowledge, empathy shapes how we listen, advise and care for you.",
+        "EGP Aesthetics has grown through word-of-mouth referrals and patient recommendations. We value the trust behind every recommendation and the relationships we continue to build with the people we care for."
+      ]
+    }
+  ],
+  "sisters": {
+    "heading": "The Sisters Behind EGP",
+    "people": [
+      {
+        "name": "Galina Pavlova",
+        "role": "Co-founder | Aesthetic Nurse Practitioner | UK Registered Nurse",
+        "photo": "/images/site/galina.jpg",
+        "bio": [
+          "My interest in aesthetics and holistic well-being spans more than two decades. It has led me to study aesthetic treatments, holistic and Ayurvedic practices, alongside conventional healthcare, and to qualify as a Registered Nurse in the UK.",
+          "Before entering healthcare, I completed a Master’s degree in Law with distinction. While I ultimately chose a different career path, that analytical background continues to shape how I assess research, evaluate treatments and consider the options available to each patient.",
+          "In my practice, I combine scientific evidence with clinical judgement and an understanding of the person in front of me. I want to know what concerns you, what you hope to achieve and how treatment can support your confidence and well-being. I also value collaboration with professionals across conventional, functional and holistic healthcare, where their contribution is supported by sound evidence.",
+          "Beyond EGP, I work on healthcare technology projects aimed at improving care home systems and supporting the quality and safety of elderly care. This reflects my interest in longevity: living well, with independence, dignity and a fulfilling quality of life.",
+          "I also teach a specialised diaphragmatic breathing practice and have developed a well-being community around it. For me, these interests share a common purpose: helping people understand and care for themselves at different stages of life."
+        ]
+      },
+      {
+        "name": "Eli Pavlova",
+        "role": "",
+        "photo": "/images/site/eli.jpg",
+        "bio": []
+      }
+    ]
+  }
+}

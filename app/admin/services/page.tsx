@@ -1,6 +1,21 @@
 "use client";
 
-import { Button, Card, CardBody, Chip, Input, Modal, ModalBody, ModalContent, ModalFooter, ModalHeader, Select, SelectItem, Switch, Textarea } from "@heroui/react";
+import {
+  Button,
+  Card,
+  CardBody,
+  Chip,
+  Input,
+  Modal,
+  ModalBody,
+  ModalContent,
+  ModalFooter,
+  ModalHeader,
+  Select,
+  SelectItem,
+  Switch,
+  Textarea,
+} from "@heroui/react";
 import { useState, useEffect, useCallback, useMemo } from "react";
 import {
   Plus,
@@ -8,15 +23,13 @@ import {
   Trash2,
   Search,
   AlertCircle,
-  CheckCircle2,
   Package,
   FolderTree,
   TrendingUp,
-  Star,
   Copy,
 } from "lucide-react";
 
-
+import { ServiceCard } from "@/components/admin/services/service-card";
 import { ConfirmationModal } from "@/components/ConfirmationModal";
 import { useConfirmation } from "@/hooks/useConfirmation";
 import { useServices } from "@/hooks/useServices";
@@ -25,7 +38,7 @@ import Pagination from "@/components/Pagination";
 import { formLayout, inputClassNames } from "@/config/design-system";
 import { canonicalUrl } from "@/lib/seo";
 
-const SERVICES_PAGE_SIZE = 6;
+const SERVICES_PAGE_SIZE = 12;
 
 async function getResponseErrorMessage(
   response: Response,
@@ -400,6 +413,36 @@ export default function AdminServicesPage() {
     );
   };
 
+  const handleToggleActive = async (service: Service) => {
+    const isActive = service.is_active === false;
+    const apply = (value: boolean) =>
+      setServices((prev) =>
+        prev.map((s) => (s.id === service.id ? { ...s, is_active: value } : s)),
+      );
+
+    apply(isActive);
+    try {
+      const response = await fetch(`/api/services/${service.id}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ is_active: isActive }),
+      });
+
+      if (!response.ok) {
+        throw new Error(
+          await getResponseErrorMessage(response, "Please try again."),
+        );
+      }
+      showSuccess(isActive ? "On the website" : "Hidden", service.name);
+    } catch (error) {
+      apply(!isActive);
+      showError(
+        "Not changed",
+        error instanceof Error ? error.message : "Please try again.",
+      );
+    }
+  };
+
   const handleToggleFeatured = async (service: Service) => {
     // Optimistically update local state
     const newFeaturedStatus = !service.is_featured;
@@ -715,7 +758,10 @@ export default function AdminServicesPage() {
         service.name.toLowerCase().includes(q) ||
         (service.description || "").toLowerCase().includes(q);
       const matchesCategory =
-        categoryFilter === "all" || service.category.id === categoryFilter;
+        categoryFilter === "all" ||
+        (categoryFilter === "hidden"
+          ? service.is_active === false
+          : service.category.id === categoryFilter);
 
       return matchesMainTab && matchesSearch && matchesCategory;
     });
@@ -773,7 +819,7 @@ export default function AdminServicesPage() {
         {/* Site area + admin task — compact segmented controls with labels */}
         <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between sm:gap-4">
           <div className="min-w-0 flex-1 space-y-1.5">
-            <p className="text-[11px] font-medium uppercase tracking-wide text-default-500">
+            <p className="text-[11px] font-medium uppercase tracking-wide text-default-600">
               Which part of the site
             </p>
             <p className="text-xs text-default-400 hidden sm:block">
@@ -782,11 +828,11 @@ export default function AdminServicesPage() {
             </p>
             <div
               aria-label="Site section"
-              className="inline-flex w-full max-w-md rounded-lg border border-default-200 bg-default-100/40 p-0.5 dark:border-default-100 dark:bg-default-50/30"
+              className="inline-flex w-full max-w-md rounded-full bg-white p-1 dark:border-default-100 dark:bg-default-50/30"
               role="group"
             >
               <button
-                className={`min-w-0 flex-1 rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors sm:text-sm ${
+                className={`min-w-0 flex-1 min-h-[44px] rounded-full px-2.5 py-1.5 text-sm font-medium transition-colors sm:text-sm ${
                   mainTab === "book-now"
                     ? "bg-[#464C45] text-white shadow-sm"
                     : "text-default-600 hover:bg-default-100 dark:text-default-400 dark:hover:bg-default-100/10"
@@ -797,7 +843,7 @@ export default function AdminServicesPage() {
                 Book now
               </button>
               <button
-                className={`min-w-0 flex-1 rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors sm:text-sm ${
+                className={`min-w-0 flex-1 min-h-[44px] rounded-full px-2.5 py-1.5 text-sm font-medium transition-colors sm:text-sm ${
                   mainTab === "by-condition"
                     ? "bg-[#464C45] text-white shadow-sm"
                     : "text-default-600 hover:bg-default-100 dark:text-default-400 dark:hover:bg-default-100/10"
@@ -811,17 +857,17 @@ export default function AdminServicesPage() {
           </div>
 
           <div className="min-w-0 flex-1 space-y-1.5 sm:max-w-xl">
-            <p className="text-[11px] font-medium uppercase tracking-wide text-default-500">
+            <p className="text-[11px] font-medium uppercase tracking-wide text-default-600">
               What you are editing
             </p>
             <div
               aria-label="Admin section"
-              className="flex gap-1 rounded-lg border border-default-200 bg-content1 p-0.5 dark:border-default-100"
+              className="flex gap-1 rounded-full bg-content1 p-1 dark:border-default-100"
               role="tablist"
             >
               <button
                 aria-selected={activeView === "services"}
-                className={`flex min-w-0 flex-1 items-center justify-center gap-1.5 rounded-md px-2 py-1.5 text-xs font-medium transition-colors sm:gap-2 sm:px-3 sm:text-sm ${
+                className={`flex min-w-0 flex-1 items-center justify-center gap-1.5 min-h-[44px] rounded-full px-2 py-1.5 text-sm font-medium transition-colors sm:gap-2 sm:px-3 sm:text-sm ${
                   activeView === "services"
                     ? "bg-default-200 text-foreground shadow-sm dark:bg-default-100"
                     : "text-default-500 hover:bg-default-100/80 dark:hover:bg-default-100/10"
@@ -835,7 +881,7 @@ export default function AdminServicesPage() {
               </button>
               <button
                 aria-selected={activeView === "categories"}
-                className={`flex min-w-0 flex-1 items-center justify-center gap-1.5 rounded-md px-2 py-1.5 text-xs font-medium transition-colors sm:gap-2 sm:px-3 sm:text-sm ${
+                className={`flex min-w-0 flex-1 items-center justify-center gap-1.5 min-h-[44px] rounded-full px-2 py-1.5 text-sm font-medium transition-colors sm:gap-2 sm:px-3 sm:text-sm ${
                   activeView === "categories"
                     ? "bg-default-200 text-foreground shadow-sm dark:bg-default-100"
                     : "text-default-500 hover:bg-default-100/80 dark:hover:bg-default-100/10"
@@ -849,7 +895,7 @@ export default function AdminServicesPage() {
               </button>
               <button
                 aria-selected={activeView === "discounts"}
-                className={`flex min-w-0 flex-1 items-center justify-center gap-1.5 rounded-md px-2 py-1.5 text-xs font-medium transition-colors sm:gap-2 sm:px-3 sm:text-sm ${
+                className={`flex min-w-0 flex-1 items-center justify-center gap-1.5 min-h-[44px] rounded-full px-2 py-1.5 text-sm font-medium transition-colors sm:gap-2 sm:px-3 sm:text-sm ${
                   activeView === "discounts"
                     ? "bg-default-200 text-foreground shadow-sm dark:bg-default-100"
                     : "text-default-500 hover:bg-default-100/80 dark:hover:bg-default-100/10"
@@ -873,26 +919,26 @@ export default function AdminServicesPage() {
             <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between lg:gap-4">
               <div className="flex flex-wrap items-stretch gap-2">
                 <div
-                  className="flex min-w-[5.5rem] flex-col justify-center rounded-lg border border-default-200 bg-content1 px-2.5 py-1.5 dark:border-default-100"
+                  className="flex min-w-[5.5rem] flex-col justify-center rounded-2xl bg-content1 px-3.5 py-2 dark:border-default-100"
                   title="Services matching filters below"
                 >
-                  <span className="text-[10px] font-medium uppercase tracking-wide text-default-500">
+                  <span className="text-[10px] font-medium uppercase tracking-wide text-default-600">
                     In list
                   </span>
                   <span className="text-lg font-semibold tabular-nums leading-tight text-foreground">
                     {filteredServices.length}
                   </span>
                 </div>
-                <div className="flex min-w-[5.5rem] flex-col justify-center rounded-lg border border-default-200 bg-content1 px-2.5 py-1.5 dark:border-default-100">
-                  <span className="text-[10px] font-medium uppercase tracking-wide text-default-500">
+                <div className="flex min-w-[5.5rem] flex-col justify-center rounded-2xl bg-content1 px-3.5 py-2 dark:border-default-100">
+                  <span className="text-[10px] font-medium uppercase tracking-wide text-default-600">
                     Categories
                   </span>
                   <span className="text-lg font-semibold tabular-nums leading-tight text-foreground">
                     {currentCategories.length}
                   </span>
                 </div>
-                <div className="flex min-w-[5.5rem] flex-col justify-center rounded-lg border border-default-200 bg-content1 px-2.5 py-1.5 dark:border-default-100">
-                  <span className="text-[10px] font-medium uppercase tracking-wide text-default-500">
+                <div className="flex min-w-[5.5rem] flex-col justify-center rounded-2xl bg-content1 px-3.5 py-2 dark:border-default-100">
+                  <span className="text-[10px] font-medium uppercase tracking-wide text-default-600">
                     Featured
                   </span>
                   <span className="text-lg font-semibold tabular-nums leading-tight text-foreground">
@@ -901,13 +947,13 @@ export default function AdminServicesPage() {
                 </div>
               </div>
 
-              <div className="flex min-w-0 flex-1 flex-col gap-2 sm:flex-row sm:items-center sm:justify-end">
-                <div className="min-w-0 flex-1 sm:max-w-xs lg:max-w-md">
+              <div className="grid min-w-0 flex-1 grid-cols-[1fr_auto] gap-2 sm:flex sm:items-center sm:justify-end">
+                <div className="col-span-2 min-w-0 flex-1 sm:max-w-xs lg:max-w-md">
                   <Input
                     classNames={{
                       ...inputClassNames,
                       input: `${inputClassNames.input} text-sm`,
-                      inputWrapper: `${inputClassNames.inputWrapper} h-9 min-h-9`,
+                      inputWrapper: `${inputClassNames.inputWrapper} h-11 min-h-11`,
                     }}
                     placeholder="Search services..."
                     size="sm"
@@ -922,7 +968,7 @@ export default function AdminServicesPage() {
                 <Select
                   className="w-full sm:w-44"
                   classNames={{
-                    trigger: "h-9 min-h-9",
+                    trigger: "h-11 min-h-11",
                   }}
                   placeholder="All categories"
                   selectedKeys={
@@ -938,6 +984,9 @@ export default function AdminServicesPage() {
                 >
                   <>
                     <SelectItem key="all">All categories</SelectItem>
+                    <SelectItem key="hidden">
+                      Hidden from the website
+                    </SelectItem>
                     {currentCategories.map((cat) => (
                       <SelectItem key={cat.id}>{cat.name}</SelectItem>
                     ))}
@@ -946,7 +995,8 @@ export default function AdminServicesPage() {
                 <Button
                   isIconOnly
                   aria-label="Add service"
-                  className="h-9 min-h-9 min-w-9 shrink-0 bg-gradient-to-r from-rose-500 to-pink-500 text-white"
+                  className="h-11 min-h-11 w-11 min-w-11 shrink-0 max-sm:self-end bg-egp-green dark:bg-brand-600 text-white"
+                  radius="full"
                   size="sm"
                   onClick={openAddServiceModal}
                 >
@@ -956,7 +1006,7 @@ export default function AdminServicesPage() {
             </div>
             {/* Services Grid or Info */}
             {currentCategories.length === 0 ? (
-              <div className="text-center py-12">
+              <div className="text-center py-8 sm:py-12">
                 <AlertCircle className="w-16 h-16 text-gray-400 mx-auto mb-4" />
                 <p className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
                   No categories found for "{mainTab.toUpperCase()}"
@@ -965,14 +1015,15 @@ export default function AdminServicesPage() {
                   Please create categories first before adding services.
                 </p>
                 <Button
-                  className="bg-gradient-to-r from-rose-500 to-pink-500 text-white"
+                  className="bg-egp-green dark:bg-brand-600 text-white"
+                  radius="full"
                   onClick={() => setActiveView("categories")}
                 >
                   Go to Categories
                 </Button>
               </div>
             ) : filteredServices.length === 0 ? (
-              <div className="text-center py-12">
+              <div className="text-center py-8 sm:py-12">
                 <AlertCircle className="w-16 h-16 text-gray-400 mx-auto mb-4" />
                 <p className="text-gray-600 dark:text-gray-400 mb-2">
                   No services found
@@ -983,273 +1034,22 @@ export default function AdminServicesPage() {
               </div>
             ) : (
               <>
-                <div className="grid grid-cols-1 gap-4 sm:gap-5 lg:grid-cols-2">
+                <div className="grid grid-cols-1 gap-2 sm:gap-3 lg:grid-cols-2 2xl:grid-cols-3">
                   {paginatedServices.map((service) => (
-                    <Card
+                    <ServiceCard
                       key={service.id}
-                      className="hover:shadow-xl transition-all group border border-gray-200 dark:border-gray-700 flex flex-col min-w-0"
-                    >
-                      <CardBody className="flex flex-1 flex-col gap-2 p-3 sm:p-4">
-                        {/* Top Section */}
-                        <div className="min-h-0 flex-1 space-y-2">
-                          <div className="flex items-start justify-between gap-2">
-                            <div className="min-w-0 flex-1">
-                              <h3 className="text-sm font-semibold leading-snug text-foreground sm:text-base break-words">
-                                {service.name}
-                              </h3>
-                              <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
-                                <Chip color="danger" size="sm" variant="flat">
-                                  {service.category.name}
-                                </Chip>
-                                {service.is_featured && (
-                                  <Chip
-                                    color="warning"
-                                    size="sm"
-                                    startContent={
-                                      <CheckCircle2 className="h-3 w-3 shrink-0" />
-                                    }
-                                    variant="flat"
-                                  >
-                                    Featured
-                                  </Chip>
-                                )}
-                              </div>
-                            </div>
-                          </div>
-                          <div>
-                            <p className="mb-0.5 text-[10px] font-medium uppercase tracking-wide text-default-500 dark:text-default-400">
-                              Short description
-                            </p>
-                            {service.description ? (
-                              <div className="max-h-24 overflow-y-auto overscroll-contain rounded border border-default-200 bg-default-50/80 px-2 py-1.5 dark:border-default-100 dark:bg-zinc-900/80">
-                                <p className="text-xs leading-snug text-slate-800 dark:text-zinc-100 whitespace-pre-wrap break-words">
-                                  {service.description}
-                                </p>
-                              </div>
-                            ) : (
-                              <p className="text-xs italic text-default-400">
-                                Missing information
-                              </p>
-                            )}
-                          </div>
-                          {service.benefits && service.benefits.length > 0 ? (
-                            <div>
-                              <p className="mb-0.5 text-[10px] font-medium uppercase tracking-wide text-default-500 dark:text-default-400">
-                                Benefits
-                              </p>
-                              <div className="max-h-20 overflow-y-auto overscroll-contain rounded border border-rose-200/80 bg-rose-50/95 px-2 py-1.5 dark:border-rose-800/60 dark:bg-rose-950/50">
-                                <ul className="list-inside list-disc space-y-0.5 text-[11px] leading-snug text-rose-950 dark:text-rose-50">
-                                  {service.benefits.map((benefit, idx) => (
-                                    <li
-                                      key={idx}
-                                      className="break-words pl-0.5 marker:text-rose-500 dark:marker:text-rose-300"
-                                    >
-                                      {benefit}
-                                    </li>
-                                  ))}
-                                </ul>
-                              </div>
-                            </div>
-                          ) : (
-                            <p className="text-[11px] italic text-default-400">
-                              Benefits not filled
-                            </p>
-                          )}
-                          {service.details ? (
-                            <div>
-                              <p className="mb-0.5 text-[10px] font-medium uppercase tracking-wide text-default-500 dark:text-default-400">
-                                Details
-                              </p>
-                              <div className="max-h-28 overflow-y-auto overscroll-contain rounded border border-blue-200/70 bg-blue-50 px-2 py-1.5 dark:border-slate-600 dark:bg-slate-900/95">
-                                <p className="text-[11px] leading-snug text-slate-900 dark:text-zinc-50 whitespace-pre-wrap break-words">
-                                  {service.details}
-                                </p>
-                              </div>
-                            </div>
-                          ) : (
-                            <p className="text-[11px] italic text-default-400">
-                              Details not filled
-                            </p>
-                          )}
-                        </div>
-                        <div className="mt-2 border-t border-gray-200 pt-3 dark:border-gray-700">
-                          <div className="mb-2 flex items-center justify-between">
-                            <div>
-                              <p className="mb-0.5 text-[10px] uppercase tracking-wide text-gray-500 dark:text-gray-400">
-                                Price
-                              </p>
-                              <span className="text-lg font-bold text-rose-600 dark:text-rose-400">
-                                £{service.price || 0}
-                              </span>
-                            </div>
-                            <div className="text-right">
-                              <p className="mb-0.5 text-[10px] uppercase tracking-wide text-gray-500 dark:text-gray-400">
-                                Duration
-                              </p>
-                              <div className="flex items-center justify-end gap-1.5 text-xs text-gray-700 dark:text-gray-200">
-                                <span aria-hidden>⏱</span>
-                                <span>{service.duration || 0} min</span>
-                              </div>
-                            </div>
-                          </div>
-                          <div className="space-y-1.5">
-                            <p className="text-[10px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">
-                              Extra
-                            </p>
-                            <div className="grid grid-cols-2 gap-x-2 gap-y-1 text-[11px]">
-                              {service.requires_consultation ? (
-                                <div className="flex items-center gap-1 text-amber-600 dark:text-amber-400">
-                                  <svg
-                                    className="w-3 h-3"
-                                    fill="currentColor"
-                                    viewBox="0 0 20 20"
-                                  >
-                                    <path
-                                      clipRule="evenodd"
-                                      d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z"
-                                      fillRule="evenodd"
-                                    />
-                                  </svg>
-                                  <span>Consultation</span>
-                                </div>
-                              ) : (
-                                <p className="text-gray-400 dark:text-gray-500 text-xs italic">
-                                  Consultation: Not specified
-                                </p>
-                              )}
-                              {service.downtime_days > 0 ? (
-                                <div className="flex items-center gap-1 text-blue-600 dark:text-blue-400">
-                                  <svg
-                                    className="w-3 h-3"
-                                    fill="currentColor"
-                                    viewBox="0 0 20 20"
-                                  >
-                                    <path
-                                      clipRule="evenodd"
-                                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z"
-                                      fillRule="evenodd"
-                                    />
-                                  </svg>
-                                  <span>{service.downtime_days}d downtime</span>
-                                </div>
-                              ) : (
-                                <p className="text-gray-400 dark:text-gray-500 text-xs italic">
-                                  Downtime: Not specified
-                                </p>
-                              )}
-                              {service.results_duration_weeks ? (
-                                <div className="flex items-center gap-1 text-emerald-600 dark:text-emerald-400">
-                                  <svg
-                                    className="w-3 h-3"
-                                    fill="currentColor"
-                                    viewBox="0 0 20 20"
-                                  >
-                                    <path
-                                      clipRule="evenodd"
-                                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
-                                      fillRule="evenodd"
-                                    />
-                                  </svg>
-                                  <span>
-                                    Lasts {service.results_duration_weeks}w
-                                  </span>
-                                </div>
-                              ) : (
-                                <p className="text-gray-400 dark:text-gray-500 text-xs italic">
-                                  Results duration: Not filled
-                                </p>
-                              )}
-                              {!service.requires_consultation &&
-                                service.downtime_days === 0 &&
-                                !service.results_duration_weeks && (
-                                  <p className="text-gray-400 dark:text-gray-500 text-xs italic col-span-2">
-                                    No additional information
-                                  </p>
-                                )}
-                            </div>
-                          </div>
-                          <div className="mt-2 space-y-1.5 rounded-lg border border-dashed border-gray-200 bg-gray-50/90 p-2 dark:border-gray-600 dark:bg-gray-900/40">
-                            <p className="text-[10px] leading-snug text-gray-500 dark:text-gray-400">
-                              The link only works while the service is active.
-                            </p>
-                            <div className="flex gap-1.5">
-                              <Button
-                                className="min-w-0 flex-1 text-[10px] sm:text-xs"
-                                size="sm"
-                                startContent={
-                                  <Copy className="h-3.5 w-3.5 shrink-0" />
-                                }
-                                title="Copy link to the treatment page"
-                                variant="bordered"
-                                onPress={() =>
-                                  copyServiceProcedureLink(service.slug)
-                                }
-                              >
-                                <span className="truncate">Page</span>
-                              </Button>
-                              <Button
-                                className="min-w-0 flex-1 text-[10px] sm:text-xs"
-                                size="sm"
-                                startContent={
-                                  <Copy className="h-3.5 w-3.5 shrink-0" />
-                                }
-                                title="Copy direct booking link"
-                                variant="bordered"
-                                onPress={() =>
-                                  copyServiceBookingLink(service.slug)
-                                }
-                              >
-                                <span className="truncate">Booking</span>
-                              </Button>
-                            </div>
-                          </div>
-                          {/* Action Buttons */}
-                          <div className="mt-2 flex gap-1.5 border-t border-gray-200 pt-2 dark:border-gray-700">
-                            <Button
-                              className="flex-1 flex items-center justify-center"
-                              color={
-                                service.is_featured ? "warning" : "default"
-                              }
-                              size="sm"
-                              title={
-                                service.is_featured
-                                  ? "Remove from featured"
-                                  : "Make featured"
-                              }
-                              variant={service.is_featured ? "solid" : "flat"}
-                              onPress={() => handleToggleFeatured(service)}
-                            >
-                              <Star
-                                className={`w-4 h-4 ${service.is_featured ? "fill-current" : ""}`}
-                              />
-                            </Button>
-                            <Button
-                              className="flex-1 flex items-center justify-center"
-                              size="sm"
-                              title="Edit service"
-                              variant="flat"
-                              onPress={() => handleEditService(service)}
-                            >
-                              <Edit className="w-4 h-4" />
-                            </Button>
-                            <Button
-                              className="flex-1 flex items-center justify-center"
-                              color="danger"
-                              size="sm"
-                              title="Delete service"
-                              variant="flat"
-                              onPress={() => handleDeleteService(service.id)}
-                            >
-                              <Trash2 className="w-4 h-4" />
-                            </Button>
-                          </div>
-                        </div>
-                      </CardBody>
-                    </Card>
+                      service={service}
+                      onCopyBooking={() => copyServiceBookingLink(service.slug)}
+                      onCopyPage={() => copyServiceProcedureLink(service.slug)}
+                      onDelete={() => handleDeleteService(service.id)}
+                      onEdit={() => handleEditService(service)}
+                      onToggleActive={() => handleToggleActive(service)}
+                      onToggleFeatured={() => handleToggleFeatured(service)}
+                    />
                   ))}
                 </div>
                 <Pagination
-                  className="mt-6"
+                  className="mt-4 sm:mt-6"
                   currentPage={servicesPage}
                   limit={SERVICES_PAGE_SIZE}
                   totalCount={filteredServices.length}
@@ -1265,14 +1065,15 @@ export default function AdminServicesPage() {
 
         {/* Categories View */}
         {activeView === "categories" && (
-          <div className="space-y-6">
-            <div className="flex justify-between items-center mb-6">
-              <h2 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">
+          <div className="space-y-4 sm:space-y-6">
+            <div className="flex justify-between items-center mb-4 sm:mb-6">
+              <h2 className="text-xl sm:text-2xl font-light tracking-[-0.02em] text-gray-900 dark:text-white">
                 Categories
               </h2>
               <Button
                 isIconOnly
-                className="bg-gradient-to-r from-emerald-500 to-teal-500 text-white"
+                className="bg-egp-green dark:bg-brand-600 text-white"
+                radius="full"
                 size="sm"
                 onClick={openAddCategoryModal}
               >
@@ -1280,7 +1081,7 @@ export default function AdminServicesPage() {
               </Button>
             </div>
             {currentCategories.length === 0 ? (
-              <div className="text-center py-12">
+              <div className="text-center py-8 sm:py-12">
                 <AlertCircle className="w-16 h-16 text-gray-400 mx-auto mb-4" />
                 <p className="text-gray-600 dark:text-gray-400">
                   No categories found
@@ -1291,20 +1092,22 @@ export default function AdminServicesPage() {
                 {currentCategories.map((category) => (
                   <Card
                     key={category.id}
-                    className="hover:shadow-xl transition-all border border-gray-200 dark:border-gray-700"
+                    className="transition-colors"
+                    shadow="none"
                   >
                     <CardBody className="p-4 sm:p-6">
                       <div className="flex items-start justify-between mb-3">
-                        <h3 className="text-base sm:text-lg font-bold text-gray-900 dark:text-white">
+                        <h3 className="text-base sm:text-lg font-medium text-gray-900 dark:text-white">
                           {category.name}
                         </h3>
                       </div>
-                      <p className="text-gray-600 dark:text-gray-400 text-sm mb-4 line-clamp-3 min-h-[60px]">
+                      <p className="text-gray-600 dark:text-gray-400 text-sm mb-4 line-clamp-3">
                         {category.description || "No description"}
                       </p>
                       <div className="flex gap-2">
                         <Button
                           className="flex-1"
+                          radius="full"
                           size="sm"
                           variant="flat"
                           onPress={() => handleEditCategory(category)}
@@ -1315,6 +1118,7 @@ export default function AdminServicesPage() {
                         <Button
                           isIconOnly
                           color="danger"
+                          radius="full"
                           size="sm"
                           variant="flat"
                           onPress={() => handleDeleteCategory(category.id)}
@@ -1332,13 +1136,14 @@ export default function AdminServicesPage() {
 
         {/* Discounts View */}
         {activeView === "discounts" && (
-          <div className="space-y-6">
-            <div className="flex justify-between items-center mb-6">
-              <h2 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">
+          <div className="space-y-4 sm:space-y-6">
+            <div className="flex justify-between items-center mb-4 sm:mb-6">
+              <h2 className="text-xl sm:text-2xl font-light tracking-[-0.02em] text-gray-900 dark:text-white">
                 Discount groups
               </h2>
               <Button
-                className="bg-gradient-to-r from-emerald-500 to-teal-500 text-white"
+                className="bg-egp-green dark:bg-brand-600 text-white"
+                radius="full"
                 size="sm"
                 startContent={<Plus className="w-4 h-4" />}
                 onPress={openAddDiscountGroupModal}
@@ -1351,7 +1156,7 @@ export default function AdminServicesPage() {
               will see the discounted price and a badge.
             </p>
             {discountGroups.length === 0 ? (
-              <div className="text-center py-12">
+              <div className="text-center py-8 sm:py-12">
                 <TrendingUp className="w-16 h-16 text-gray-400 mx-auto mb-4" />
                 <p className="text-gray-600 dark:text-gray-400">
                   No discount groups yet
@@ -1359,6 +1164,7 @@ export default function AdminServicesPage() {
                 <Button
                   className="mt-4"
                   color="primary"
+                  radius="full"
                   onPress={openAddDiscountGroupModal}
                 >
                   Create discount group
@@ -1370,10 +1176,11 @@ export default function AdminServicesPage() {
                   <Card
                     key={dg.id}
                     className="border border-gray-200 dark:border-gray-700"
+                    shadow="none"
                   >
                     <CardBody className="p-4">
                       <div className="flex justify-between items-start mb-2">
-                        <h3 className="font-bold text-gray-900 dark:text-white">
+                        <h3 className="font-medium text-gray-900 dark:text-white">
                           {dg.name}
                         </h3>
                         <Chip color="secondary" size="sm">
@@ -1385,6 +1192,7 @@ export default function AdminServicesPage() {
                       </p>
                       <div className="flex gap-2">
                         <Button
+                          radius="full"
                           size="sm"
                           variant="flat"
                           onPress={() => handleEditDiscountGroup(dg)}
@@ -1393,6 +1201,7 @@ export default function AdminServicesPage() {
                         </Button>
                         <Button
                           color="danger"
+                          radius="full"
                           size="sm"
                           variant="flat"
                           onPress={() => handleDeleteDiscountGroup(dg.id)}
@@ -1427,7 +1236,7 @@ export default function AdminServicesPage() {
             {(onClose) => (
               <>
                 <ModalHeader className="flex flex-col gap-1 border-b border-gray-200 dark:border-gray-700 pb-4">
-                  <h2 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">
+                  <h2 className="text-xl sm:text-2xl font-light tracking-[-0.02em] text-gray-900 dark:text-white">
                     {editingService ? "Edit Service" : "Add New Service"}
                   </h2>
                   <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400">
@@ -1473,13 +1282,14 @@ export default function AdminServicesPage() {
                       }
                     />
                     {editingService && formData.slug.trim() ? (
-                      <div className="rounded-lg border border-dashed border-gray-200 bg-gray-50/90 p-3 dark:border-gray-600 dark:bg-gray-900/40">
+                      <div className="rounded-2xl border border-dashed border-gray-200 bg-gray-50/90 p-3 dark:border-gray-600 dark:bg-gray-900/40">
                         <p className="mb-2 text-xs text-gray-600 dark:text-gray-400">
                           The link only works while the service is active.
                         </p>
                         <div className="flex flex-col gap-2 sm:flex-row">
                           <Button
                             className="flex-1"
+                            radius="full"
                             size="sm"
                             startContent={<Copy className="h-4 w-4" />}
                             title="Copy link to the treatment page"
@@ -1492,6 +1302,7 @@ export default function AdminServicesPage() {
                           </Button>
                           <Button
                             className="flex-1"
+                            radius="full"
                             size="sm"
                             startContent={<Copy className="h-4 w-4" />}
                             title="Copy direct booking link"
@@ -1614,6 +1425,7 @@ export default function AdminServicesPage() {
                         <Button
                           isIconOnly
                           color="danger"
+                          radius="full"
                           size="lg"
                           onClick={addBenefit}
                         >
@@ -1722,12 +1534,18 @@ export default function AdminServicesPage() {
                   </div>
                 </ModalBody>
                 <ModalFooter className="border-t border-gray-200 dark:border-gray-700 pt-4">
-                  <Button className="flex-1" variant="light" onPress={onClose}>
+                  <Button
+                    className="flex-1"
+                    radius="full"
+                    variant="light"
+                    onPress={onClose}
+                  >
                     Cancel
                   </Button>
                   <Button
-                    className="flex-1 bg-gradient-to-r from-rose-500 to-pink-500"
+                    className="flex-1 bg-egp-green dark:bg-brand-600"
                     color="danger"
+                    radius="full"
                     onPress={
                       editingService ? handleUpdateService : handleAddService
                     }
@@ -1758,7 +1576,7 @@ export default function AdminServicesPage() {
             {(onClose) => (
               <>
                 <ModalHeader className="flex flex-col gap-1 border-b border-gray-200 dark:border-gray-700 pb-4">
-                  <h2 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">
+                  <h2 className="text-xl sm:text-2xl font-light tracking-[-0.02em] text-gray-900 dark:text-white">
                     {editingCategory ? "Edit Category" : "Add New Category"}
                   </h2>
                   <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400">
@@ -1801,12 +1619,18 @@ export default function AdminServicesPage() {
                   </div>
                 </ModalBody>
                 <ModalFooter className="border-t border-gray-200 dark:border-gray-700 pt-4">
-                  <Button className="flex-1" variant="light" onPress={onClose}>
+                  <Button
+                    className="flex-1"
+                    radius="full"
+                    variant="light"
+                    onPress={onClose}
+                  >
                     Cancel
                   </Button>
                   <Button
-                    className="flex-1 bg-gradient-to-r from-emerald-500 to-teal-500"
+                    className="flex-1 bg-egp-green dark:bg-brand-600"
                     color="success"
+                    radius="full"
                     onPress={
                       editingCategory ? handleUpdateCategory : handleAddCategory
                     }
@@ -1834,7 +1658,7 @@ export default function AdminServicesPage() {
             {(onClose) => (
               <>
                 <ModalHeader className="border-b border-gray-200 dark:border-gray-700 pb-4">
-                  <h2 className="text-xl font-bold text-gray-900 dark:text-white">
+                  <h2 className="text-xl font-light tracking-[-0.02em] text-gray-900 dark:text-white">
                     {editingDiscountGroup
                       ? "Edit discount group"
                       : "Add discount group"}
@@ -1890,7 +1714,7 @@ export default function AdminServicesPage() {
                       see the reduced price and a badge.
                     </p>
                     {discountGroupForm.selectedServiceIds.length > 0 && (
-                      <div className="mb-3 p-3 rounded-lg bg-default-100 dark:bg-default-50 border border-default-200 dark:border-default-100">
+                      <div className="mb-3 p-3 rounded-2xl bg-default-100 dark:bg-default-50 border border-default-200 dark:border-default-100">
                         <p className="text-xs font-medium text-default-600 dark:text-default-400 mb-2">
                           Selected for this offer (
                           {discountGroupForm.selectedServiceIds.length})
@@ -1956,7 +1780,7 @@ export default function AdminServicesPage() {
                         </>
                       </Select>
                     </div>
-                    <div className="max-h-48 overflow-y-auto rounded-lg border border-default-200 dark:border-default-100 p-3 space-y-2">
+                    <div className="max-h-48 overflow-y-auto rounded-2xl border border-default-200 dark:border-default-100 p-3 space-y-2">
                       {services.length === 0 ? (
                         <p className="text-sm text-default-500">
                           No services yet. Add services in the Services tab
@@ -2024,10 +1848,14 @@ export default function AdminServicesPage() {
                   </div>
                 </ModalBody>
                 <ModalFooter className="border-t border-gray-200 dark:border-gray-700 pt-4">
-                  <Button variant="light" onPress={onClose}>
+                  <Button radius="full" variant="light" onPress={onClose}>
                     Cancel
                   </Button>
-                  <Button color="primary" onPress={handleSaveDiscountGroup}>
+                  <Button
+                    color="primary"
+                    radius="full"
+                    onPress={handleSaveDiscountGroup}
+                  >
                     {editingDiscountGroup ? "Update" : "Create"}
                   </Button>
                 </ModalFooter>

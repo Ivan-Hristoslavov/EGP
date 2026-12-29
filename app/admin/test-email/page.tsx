@@ -1,6 +1,15 @@
 "use client";
 
-import { Button, Card, CardBody, CardHeader, Input, Select, SelectItem, Spinner } from "@heroui/react";
+import {
+  Button,
+  Card,
+  CardBody,
+  CardHeader,
+  Input,
+  Select,
+  SelectItem,
+  Spinner,
+} from "@heroui/react";
 import { useState, useEffect } from "react";
 
 import { useToast } from "@/components/Toast";
@@ -179,14 +188,14 @@ export default function TestEmailPage() {
   };
 
   return (
-    <div className={`space-y-8 ${formLayout.sectionGap}`}>
-      <div className="mt-6 flex items-center justify-between">
+    <div className={"space-y-3 sm:space-y-5"}>
+      <div className="flex items-center justify-between px-2">
         <div>
-          <h1
+          <h2
             className={`${typography.headingSection} ${textColors.heading} transition-colors duration-300`}
           >
             Test Email &amp; Payment Configuration
-          </h1>
+          </h2>
           <p
             className={`${typography.body} ${textColors.muted} mt-1 transition-colors duration-300`}
           >
@@ -196,8 +205,8 @@ export default function TestEmailPage() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-        <Card className="border border-divider shadow-sm">
+      <div className="grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-2">
+        <Card shadow="none" className="shadow-sm">
           <CardHeader className="flex flex-col gap-1 border-b border-divider pb-4">
             <div className="flex items-center justify-between">
               <h3 className={`${typography.headingCard} ${textColors.heading}`}>
@@ -221,6 +230,7 @@ export default function TestEmailPage() {
               server-side environment variables.
             </p>
             <Button
+              radius="full"
               className="w-full"
               color="primary"
               isDisabled={isTesting}
@@ -231,11 +241,11 @@ export default function TestEmailPage() {
             </Button>
             {testResults?.sendgrid ? (
               <div
-                className={`rounded-md p-3 text-sm ${
+                className={`rounded-2xl p-3 text-sm ${
                   testResults.sendgrid.success &&
                   testResults.sendgrid.configured
-                    ? "bg-success-50 text-success-700 dark:bg-success-900/20 dark:text-success-300"
-                    : "bg-danger-50 text-danger-700 dark:bg-danger-900/20 dark:text-danger-300"
+                    ? "bg-success-50 text-success-700 dark:bg-success-100 dark:text-success-700"
+                    : "bg-danger-50 text-danger-700 dark:bg-danger-100 dark:text-danger-700"
                 }`}
               >
                 {testResults.sendgrid.message}
@@ -244,7 +254,7 @@ export default function TestEmailPage() {
           </CardBody>
         </Card>
 
-        <Card className="border border-divider shadow-sm">
+        <Card shadow="none" className="shadow-sm">
           <CardHeader className="flex flex-col gap-1 border-b border-divider pb-4">
             <div className="flex items-center justify-between">
               <h3 className={`${typography.headingCard} ${textColors.heading}`}>
@@ -267,19 +277,10 @@ export default function TestEmailPage() {
                 Environment Variables:
               </p>
               <div className="space-y-1">
-                <div className="flex items-center space-x-2">
-                  <span
-                    className={`w-2 h-2 rounded-full ${
-                      process.env.STRIPE_SECRET_KEY
-                        ? "bg-green-500"
-                        : "bg-red-500"
-                    }`}
-                  />
-                  <span className="text-sm font-mono text-gray-700 dark:text-gray-300">
-                    STRIPE_SECRET_KEY:{" "}
-                    {process.env.STRIPE_SECRET_KEY ? "✓ Set" : "✗ Missing"}
-                  </span>
-                </div>
+                {/* The browser cannot see the secret key, only the test can. */}
+                <p className="text-sm text-gray-700 dark:text-gray-300">
+                  STRIPE_SECRET_KEY: checked by the test below
+                </p>
                 <div className="flex items-center space-x-2">
                   <span
                     className={`w-2 h-2 rounded-full ${
@@ -299,8 +300,9 @@ export default function TestEmailPage() {
             </div>
 
             <Button
+              radius="full"
               className="w-full"
-              color="success"
+              color="primary"
               isDisabled={isTesting}
               variant="solid"
               onPress={testStripeConfig}
@@ -310,10 +312,10 @@ export default function TestEmailPage() {
 
             {testResults?.stripe ? (
               <div
-                className={`rounded-md p-3 text-sm ${
+                className={`rounded-2xl p-3 text-sm ${
                   testResults.stripe.success
-                    ? "bg-success-50 text-success-700 dark:bg-success-900/20 dark:text-success-300"
-                    : "bg-danger-50 text-danger-700 dark:bg-danger-900/20 dark:text-danger-300"
+                    ? "bg-success-50 text-success-700 dark:bg-success-100 dark:text-success-700"
+                    : "bg-danger-50 text-danger-700 dark:bg-danger-100 dark:text-danger-700"
                 }`}
               >
                 {testResults.stripe.message || testResults.stripe.error}
@@ -323,7 +325,7 @@ export default function TestEmailPage() {
         </Card>
       </div>
 
-      <Card className="border border-divider shadow-sm">
+      <Card shadow="none" className="shadow-sm">
         <CardHeader className="flex flex-col gap-1 border-b border-divider">
           <h3 className={`${typography.headingCard} ${textColors.heading}`}>
             Send Test Email
@@ -359,6 +361,7 @@ export default function TestEmailPage() {
           />
 
           <Button
+            radius="full"
             className="w-full"
             color="secondary"
             isDisabled={isTesting}
@@ -370,7 +373,7 @@ export default function TestEmailPage() {
               : `Send "${TEMPLATE_OPTIONS.find((o) => o.value === selectedTemplate)?.label ?? selectedTemplate}" test email`}
           </Button>
 
-          <div className="mt-6 border-t border-divider pt-6">
+          <div className="mt-4 sm:mt-6 border-t border-divider pt-4 sm:pt-6">
             <h4
               className={`${typography.headingSmall} ${textColors.heading} mb-2`}
             >
@@ -384,7 +387,7 @@ export default function TestEmailPage() {
                 </span>
               </p>
             ) : null}
-            <div className="overflow-hidden rounded-lg border border-divider bg-content2">
+            <div className="overflow-hidden rounded-3xl border border-divider bg-content2">
               {previewLoading ? (
                 <div className="flex h-64 flex-col items-center justify-center gap-3 text-default-500">
                   <Spinner color="primary" size="lg" />
@@ -409,10 +412,10 @@ export default function TestEmailPage() {
 
           {testResults?.emailSent ? (
             <div
-              className={`rounded-md p-3 text-sm ${
+              className={`rounded-2xl p-3 text-sm ${
                 testResults.emailSent.success
-                  ? "bg-success-50 text-success-700 dark:bg-success-900/20 dark:text-success-300"
-                  : "bg-danger-50 text-danger-700 dark:bg-danger-900/20 dark:text-danger-300"
+                  ? "bg-success-50 text-success-700 dark:bg-success-100 dark:text-success-700"
+                  : "bg-danger-50 text-danger-700 dark:bg-danger-100 dark:text-danger-700"
               }`}
             >
               {testResults.emailSent.message || testResults.emailSent.error}
@@ -421,15 +424,18 @@ export default function TestEmailPage() {
         </CardBody>
       </Card>
 
-      <Card className="border border-primary-200 bg-primary-50 dark:border-primary-800 dark:bg-primary-900/20">
+      <Card
+        shadow="none"
+        className="border border-primary-200 bg-primary-50 dark:border-primary-200 dark:bg-primary-100"
+      >
         <CardBody className={formLayout.sectionGap}>
           <h3
-            className={`${typography.headingCard} text-primary-900 dark:text-primary-100`}
+            className={`${typography.headingCard} text-primary-900 dark:text-primary-900`}
           >
             Setup Instructions
           </h3>
           <div
-            className={`space-y-3 ${typography.body} text-primary-800 dark:text-primary-200`}
+            className={`space-y-3 ${typography.body} text-primary-800 dark:text-primary-800`}
           >
             <div>
               <strong>Gmail SMTP Setup:</strong>

@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import { createClient } from "@supabase/supabase-js";
 
 import { requireAdmin } from "@/lib/admin-auth";
+import { supabaseAdmin } from "@/lib/supabase";
 
 export async function PUT(
   request: Request,
@@ -13,16 +13,12 @@ export async function PUT(
 
   try {
     const { id } = await params;
-    const supabase = createClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
-    );
 
     const body = await request.json();
     const { main_tab_id, slug, name, description, display_order, is_active } =
       body;
 
-    const { data: category, error } = await supabase
+    const { data: category, error } = await supabaseAdmin
       .from("service_categories")
       .update({
         ...(main_tab_id && { main_tab_id }),
@@ -63,12 +59,8 @@ export async function DELETE(
 
   try {
     const { id } = await params;
-    const supabase = createClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
-    );
 
-    const { error } = await supabase
+    const { error } = await supabaseAdmin
       .from("service_categories")
       .delete()
       .eq("id", id);

@@ -77,7 +77,7 @@ export default function Pagination({
       <div className="flex items-center space-x-1">
         {/* Previous button */}
         <button
-          className="px-3 py-2 text-sm font-medium text-gray-500 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-md hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-gray-700 dark:hover:text-gray-300 disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-200"
+          className="px-3 py-2 text-sm font-medium text-gray-500 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-full hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-gray-700 dark:hover:text-gray-300 disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-200"
           disabled={currentPage === 1 || isLoading}
           onClick={() => handlePageChange(currentPage - 1)}
         >
@@ -100,7 +100,7 @@ export default function Pagination({
         {getVisiblePages().map((page, index) => (
           <button
             key={index}
-            className={`px-3 py-2 text-sm font-medium rounded-md transition-colors duration-200 ${
+            className={`px-3 py-2 text-sm font-medium rounded-full transition-colors duration-200 ${
               page === currentPage
                 ? "bg-[#b5ad9d] dark:bg-[#9d9585] text-white border border-[#b5ad9d] dark:border-[#9d9585]"
                 : page === "..."
@@ -116,7 +116,7 @@ export default function Pagination({
 
         {/* Next button */}
         <button
-          className="px-3 py-2 text-sm font-medium text-gray-500 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-md hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-gray-700 dark:hover:text-gray-300 disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-200"
+          className="px-3 py-2 text-sm font-medium text-gray-500 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-full hover:bg-gray-50 dark:hover:bg-gray-700 hover:text-gray-700 dark:hover:text-gray-300 disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-200"
           disabled={currentPage === totalPages || isLoading}
           onClick={() => handlePageChange(currentPage + 1)}
         >

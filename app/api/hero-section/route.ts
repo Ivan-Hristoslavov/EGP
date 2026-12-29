@@ -172,8 +172,8 @@ export async function PUT(request: NextRequest) {
         const newU =
           newUrls[i] == null || newUrls[i] === "" ? null : newUrls[i];
 
-        if (oldU && (newU !== oldU || !newU))
-          await deleteImageFromStorage(oldU);
+        // A cleared photo goes back to the built-in one; its file is kept.
+        if (oldU && newU && newU !== oldU) await deleteImageFromStorage(oldU);
       }
 
       // Update existing record

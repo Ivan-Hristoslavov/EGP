@@ -1,23 +1,5 @@
-"use client";
-
-import { useEffect } from "react";
-import { useRouter } from "next/navigation";
-import { Spinner } from "@heroui/react";
+import { permanentRedirect } from "next/navigation";
 
 export default function BookNewPage() {
-  const router = useRouter();
-
-  useEffect(() => {
-    // Redirect to /book (which is the main booking page)
-    router.replace("/book");
-  }, [router]);
-
-  return (
-    <div className="min-h-screen bg-default-50 flex items-center justify-center">
-      <div className="text-center">
-        <Spinner className="mb-4" color="primary" size="lg" />
-        <p className="text-default-600">Redirecting...</p>
-      </div>
-    </div>
-  );
+  permanentRedirect("/book");
 }

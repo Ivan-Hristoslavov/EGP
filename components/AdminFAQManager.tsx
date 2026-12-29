@@ -28,10 +28,10 @@ function FAQModal({
 
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+      <div className="bg-white dark:bg-gray-800 rounded-4xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
         {/* Modal Header */}
-        <div className="flex items-center justify-between p-6 border-b border-gray-200 dark:border-gray-700">
-          <h3 className="text-xl font-semibold text-gray-900 dark:text-white">
+        <div className="flex items-center justify-between p-4 sm:p-6 border-b border-gray-200 dark:border-gray-700">
+          <h3 className="text-xl font-light tracking-[-0.02em] text-gray-900 dark:text-white">
             {editingItem ? "Edit FAQ Item" : "Add New FAQ Item"}
           </h3>
           <button
@@ -55,13 +55,13 @@ function FAQModal({
         </div>
 
         {/* Modal Content */}
-        <div className="p-6 space-y-6">
+        <div className="p-4 sm:p-6 space-y-4 sm:space-y-6">
           <div>
             <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
               Question *
             </label>
             <input
-              className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
+              className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white rounded-2xl focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition-colors"
               placeholder="Enter the FAQ question"
               type="text"
               value={formData.question}
@@ -79,7 +79,7 @@ function FAQModal({
               Answer *
             </label>
             <textarea
-              className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors resize-none"
+              className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white rounded-2xl focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition-colors resize-none"
               placeholder="Enter the FAQ answer"
               rows={6}
               value={formData.answer}
@@ -98,7 +98,7 @@ function FAQModal({
                 Display Order
               </label>
               <input
-                className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
+                className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white rounded-2xl focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition-colors"
                 placeholder="0"
                 type="number"
                 value={formData.order}
@@ -119,7 +119,7 @@ function FAQModal({
                 Status
               </label>
               <select
-                className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
+                className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white rounded-2xl focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition-colors"
                 value={formData.is_active ? "active" : "inactive"}
                 onChange={(e) =>
                   setFormData((prev: any) => ({
@@ -138,15 +138,15 @@ function FAQModal({
         </div>
 
         {/* Modal Footer */}
-        <div className="flex items-center justify-end gap-3 p-6 border-t border-gray-200 dark:border-gray-700">
+        <div className="flex items-center justify-end gap-3 p-4 sm:p-6 border-t border-gray-200 dark:border-gray-700">
           <button
-            className="px-6 py-3 bg-gray-300 text-gray-700 rounded-lg hover:bg-gray-400 transition-colors font-medium"
+            className="px-4 sm:px-6 py-3 bg-gray-300 text-gray-700 rounded-full hover:bg-gray-400 transition-colors font-medium"
             onClick={onClose}
           >
             Cancel
           </button>
           <button
-            className="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-medium"
+            className="px-4 sm:px-6 py-3 bg-brand-600 text-white rounded-full hover:bg-brand-700 transition-colors font-medium"
             onClick={onSubmit}
           >
             {editingItem ? "Update FAQ" : "Add FAQ"}
@@ -269,9 +269,9 @@ export function AdminFAQManager({ triggerModal }: { triggerModal?: boolean }) {
 
   if (isLoading) {
     return (
-      <div className="space-y-6">
-        <div className="text-center py-12">
-          <div className="animate-spin rounded-full h-12 w-12 border-4 border-blue-500 border-t-transparent mx-auto" />
+      <div className="space-y-4 sm:space-y-6">
+        <div className="text-center py-8 sm:py-12">
+          <div className="animate-spin rounded-full h-12 w-12 border-4 border-brand-500 border-t-transparent mx-auto" />
           <p className="mt-4 text-gray-600 dark:text-gray-400">
             Loading FAQ items...
           </p>
@@ -281,19 +281,19 @@ export function AdminFAQManager({ triggerModal }: { triggerModal?: boolean }) {
   }
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-5 sm:space-y-8">
       {/* FAQ Items Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-6">
         {faqItems.map((item) => (
           <div
             key={item.id}
-            className="bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 overflow-hidden hover:shadow-xl transition-all duration-300"
+            className="bg-white dark:bg-gray-800 rounded-3xl border border-gray-200 dark:border-gray-700 overflow-hidden transition-all duration-300"
           >
             {/* Card Header */}
-            <div className="p-6 border-b border-gray-100 dark:border-gray-700">
+            <div className="p-4 sm:p-6 border-b border-gray-100 dark:border-gray-700">
               <div className="flex items-start justify-between mb-3">
                 <div className="flex-1">
-                  <h4 className="text-lg font-bold text-gray-900 dark:text-white mb-2 line-clamp-2">
+                  <h4 className="text-lg font-medium text-gray-900 dark:text-white mb-2 line-clamp-2">
                     {item.question}
                   </h4>
                   <div className="flex items-center gap-2">
@@ -315,12 +315,12 @@ export function AdminFAQManager({ triggerModal }: { triggerModal?: boolean }) {
             </div>
 
             {/* Card Content Preview */}
-            <div className="p-6">
+            <div className="p-4 sm:p-6">
               <div className="mb-4">
                 <h5 className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
                   Answer Preview
                 </h5>
-                <div className="bg-gray-50 dark:bg-gray-700 rounded-lg p-3">
+                <div className="bg-gray-50 dark:bg-gray-700 rounded-2xl p-3">
                   <p className="text-sm text-gray-600 dark:text-gray-400 line-clamp-3">
                     {item.answer}
                   </p>
@@ -370,10 +370,10 @@ export function AdminFAQManager({ triggerModal }: { triggerModal?: boolean }) {
             </div>
 
             {/* Card Actions */}
-            <div className="px-6 py-4 bg-gray-50 dark:bg-gray-700/50 border-t border-gray-100 dark:border-gray-700">
+            <div className="px-4 sm:px-6 py-4 bg-gray-50 dark:bg-gray-700/50 border-t border-gray-100 dark:border-gray-700">
               <div className="flex items-center justify-between">
                 <button
-                  className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
+                  className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
                     item.is_active
                       ? "bg-yellow-100 text-yellow-700 hover:bg-yellow-200 dark:bg-yellow-900/30 dark:text-yellow-300"
                       : "bg-green-100 text-green-700 hover:bg-green-200 dark:bg-green-900/30 dark:text-green-300"
@@ -384,13 +384,13 @@ export function AdminFAQManager({ triggerModal }: { triggerModal?: boolean }) {
                 </button>
                 <div className="flex items-center gap-2">
                   <button
-                    className="px-3 py-1.5 bg-blue-100 text-blue-700 rounded-lg hover:bg-blue-200 transition-colors text-xs font-medium dark:bg-blue-900/30 dark:text-blue-300"
+                    className="px-3 py-1.5 bg-brand-100 text-brand-700 rounded-full hover:bg-brand-200 transition-colors text-xs font-medium dark:bg-brand-900/30 dark:text-brand-300"
                     onClick={() => handleEdit(item)}
                   >
                     Edit
                   </button>
                   <button
-                    className="px-3 py-1.5 bg-red-100 text-red-700 rounded-lg hover:bg-red-200 transition-colors text-xs font-medium dark:bg-red-900/30 dark:text-red-300"
+                    className="px-3 py-1.5 bg-red-100 text-red-700 rounded-full hover:bg-red-200 transition-colors text-xs font-medium dark:bg-red-900/30 dark:text-red-300"
                     onClick={() => handleDelete(item.id)}
                   >
                     Delete
@@ -404,7 +404,7 @@ export function AdminFAQManager({ triggerModal }: { triggerModal?: boolean }) {
 
       {/* Empty State */}
       {faqItems.length === 0 && (
-        <div className="text-center py-12">
+        <div className="text-center py-8 sm:py-12">
           <div className="mx-auto w-24 h-24 bg-gray-100 dark:bg-gray-700 rounded-full flex items-center justify-center mb-4">
             <svg
               className="w-12 h-12 text-gray-400"
@@ -420,15 +420,15 @@ export function AdminFAQManager({ triggerModal }: { triggerModal?: boolean }) {
               />
             </svg>
           </div>
-          <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
+          <h3 className="text-lg font-medium text-gray-900 dark:text-white mb-2">
             No FAQ items yet
           </h3>
-          <p className="text-gray-600 dark:text-gray-400 mb-6">
+          <p className="text-gray-600 dark:text-gray-400 mb-4 sm:mb-6">
             Create your first FAQ item to help customers find answers to common
             questions.
           </p>
           <button
-            className="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-medium"
+            className="px-4 sm:px-6 py-3 bg-brand-600 text-white rounded-full hover:bg-brand-700 transition-colors font-medium"
             onClick={handleAddNew}
           >
             Create First FAQ

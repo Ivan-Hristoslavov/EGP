@@ -26,10 +26,7 @@ export async function POST(request: NextRequest) {
     }
 
     const token = authHeader.substring(7);
-    const decoded = jwt.verify(
-      token,
-      getJwtSecret(),
-    ) as any;
+    const decoded = jwt.verify(token, getJwtSecret()) as any;
 
     if (decoded.type !== "customer") {
       return NextResponse.json(

@@ -115,7 +115,7 @@ export function CalendarDayColumns({
 
   if (columnCount === 0) {
     return (
-      <div className="px-6 py-14 text-center text-sm text-default-500">
+      <div className="px-4 sm:px-6 py-9 sm:py-14 text-center text-sm text-default-500">
         No practitioners to show. Add team members on the Team page.
       </div>
     );
@@ -158,7 +158,7 @@ export function CalendarDayColumns({
                 </div>
                 <div className="text-xs text-default-500">
                   {off ? (
-                    <span className="inline-flex items-center gap-1 font-medium text-warning-700 dark:text-warning-300">
+                    <span className="inline-flex items-center gap-1 font-medium text-warning-700 dark:text-warning-700">
                       <CalendarOff aria-hidden="true" className="h-3 w-3" />
                       Day off
                     </span>
@@ -174,7 +174,7 @@ export function CalendarDayColumns({
           <div className="sticky top-0 z-30 flex items-center gap-2 border-b border-l border-dashed border-default-300 bg-content1 px-3 py-2.5">
             <span
               aria-hidden="true"
-              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-dashed border-slate-400 text-xs font-bold text-slate-600 dark:text-slate-300"
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-dashed border-gray-400 text-xs font-bold text-gray-600 dark:text-gray-300"
             >
               ?
             </span>
@@ -268,7 +268,7 @@ export function CalendarDayColumns({
               })}
 
               {off && items.length === 0 ? (
-                <div className="pointer-events-none absolute inset-x-3 top-3 rounded-lg border border-warning-300 bg-warning-50 px-3 py-2 text-xs font-medium text-warning-800 dark:border-warning-500/40 dark:bg-warning-500/10 dark:text-warning-200">
+                <div className="pointer-events-none absolute inset-x-3 top-3 rounded-2xl border border-warning-300 bg-warning-50 px-3 py-2 text-xs font-medium text-warning-800 dark:border-warning-500/40 dark:bg-warning-500/10 dark:text-warning-800">
                   {member.name} is off today
                 </div>
               ) : null}
@@ -278,7 +278,7 @@ export function CalendarDayColumns({
                   key={booking.id}
                   aria-label={`${rangeLabel(booking)}, ${booking.customer_name}, ${booking.service}, ${booking.status}`}
                   className={clsx(
-                    "absolute z-10 overflow-hidden rounded-lg border px-2 py-1 text-left shadow-sm transition-shadow hover:shadow-md",
+                    "absolute z-10 overflow-hidden rounded-xl border px-2 py-1 text-left shadow-sm transition-shadow hover:shadow-md",
                     "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1",
                     color.soft,
                     color.border,
@@ -368,14 +368,14 @@ export function CalendarDayColumns({
             }}
           >
             {listBookings.length === 0 ? (
-              <p className="px-2 py-6 text-center text-xs text-default-500">
+              <p className="px-2 py-4 sm:py-6 text-center text-xs text-default-500">
                 Everything is assigned.
               </p>
             ) : (
               listBookings.map((booking) => (
                 <div
                   key={booking.id}
-                  className="rounded-lg border border-dashed border-slate-400 bg-content1 p-2 shadow-sm"
+                  className="rounded-2xl border border-dashed border-gray-400 bg-content1 p-2 shadow-sm"
                 >
                   <button
                     aria-label={`${rangeLabel(booking)}, ${booking.customer_name}, ${booking.service}, ${booking.status}, no practitioner`}
@@ -396,7 +396,7 @@ export function CalendarDayColumns({
                   <label className="mt-2 block text-[11px] font-medium text-default-600">
                     Assign to
                     <select
-                      className="mt-1 block min-h-[44px] w-full rounded-md border border-default-300 bg-content1 px-2 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                      className="mt-1 block min-h-[44px] w-full rounded-2xl border border-default-300 bg-content1 px-2 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                       defaultValue=""
                       onChange={(event) => {
                         if (event.target.value) {

@@ -2,7 +2,7 @@
 
 import { Button, Card, CardBody, Spinner } from "@heroui/react";
 import React, { useState, useEffect, useMemo } from "react";
-import { Plus } from "lucide-react";
+import { Pencil, Plus, Trash2 } from "lucide-react";
 
 import { useGallery } from "@/hooks/useGallery";
 import { useServices } from "@/hooks/useServices";
@@ -449,9 +449,9 @@ export function AdminGalleryManager({
 
   if (loading) {
     return (
-      <Card className="border border-divider shadow-sm">
-        <CardBody className="flex min-h-[320px] flex-col items-center justify-center gap-4 py-16">
-          <Spinner color="danger" size="lg" />
+      <Card shadow="none" className="shadow-sm">
+        <CardBody className="flex min-h-[320px] flex-col items-center justify-center gap-4 py-10 sm:py-16">
+          <Spinner color="primary" size="lg" />
           <p className="text-sm text-default-500">Loading gallery…</p>
         </CardBody>
       </Card>
@@ -459,261 +459,118 @@ export function AdminGalleryManager({
   }
 
   return (
-    <div className="p-8 lg:p-10">
-      {/* Header */}
-      <div className="mb-8">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-end gap-6">
-          <Button
-            className="font-semibold shadow-lg"
-            color="danger"
-            radius="lg"
-            size="lg"
-            startContent={<Plus className="h-5 w-5" />}
-            variant="shadow"
-            onPress={handleAdd}
-          >
-            Add Transformation
-          </Button>
-        </div>
+    <div className="space-y-2 sm:space-y-3">
+      <div className="flex sm:justify-end">
+        <Button
+          className="min-h-[46px] max-sm:w-full"
+          color="primary"
+          radius="full"
+          startContent={<Plus className="h-5 w-5" />}
+          onPress={handleAdd}
+        >
+          Add before and after
+        </Button>
       </div>
 
       {/* Gallery Items */}
       <>
         {/* Existing Gallery Items */}
         {/* Gallery Items List */}
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-6 items-stretch">
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-2 sm:gap-3 items-stretch">
           {paginatedItems.map((item) => (
-            <div
+            <article
               key={item.id}
-              className="relative bg-white dark:bg-gray-800 border-2 border-gray-200 dark:border-gray-700 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 p-4 flex flex-col h-full min-h-0 group overflow-hidden hover:border-rose-300 dark:hover:border-rose-700"
+              className="flex min-w-0 flex-col rounded-3xl bg-white p-3 dark:bg-gray-800 sm:p-4"
             >
-              {/* Floating Action Buttons */}
-              <div className="absolute top-3 right-3 flex gap-2 z-10 opacity-0 group-hover:opacity-100 transition-opacity">
-                <button
-                  className="p-2 bg-blue-500 hover:bg-blue-600 text-white rounded-lg shadow-lg transition-all duration-200 flex items-center justify-center hover:scale-110"
-                  title="Edit"
-                  onClick={() => handleEdit(item)}
-                >
-                  <svg
-                    className="w-4 h-4"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
+              <div className="grid grid-cols-2 gap-1.5">
+                {(
+                  [
+                    ["Before", item.before_image_url],
+                    ["After", item.after_image_url],
+                  ] as const
+                ).map(([label, src]) => (
+                  <div
+                    key={label}
+                    className="relative aspect-square overflow-hidden rounded-2xl bg-paper dark:bg-gray-700"
                   >
-                    <path
-                      d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                    />
-                  </svg>
-                </button>
-                <button
-                  className="p-2 bg-red-500 hover:bg-red-600 text-white rounded-lg shadow-lg transition-all duration-200 flex items-center justify-center hover:scale-110"
-                  title="Delete"
-                  onClick={async () => {
-                    await confirm(
-                      {
-                        title: "Delete Gallery Item",
-                        message: `Are you sure you want to delete "${item.title || "this gallery item"}"? This action cannot be undone and will permanently remove the before/after images.`,
-                        confirmText: "Delete",
-                        cancelText: "Cancel",
-                        isDestructive: true,
-                      },
-                      async () => {
-                        await deleteGalleryItem(item.id);
-                      },
-                    );
-                  }}
-                >
-                  <svg
-                    className="w-4 h-4"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                    />
-                  </svg>
-                </button>
-              </div>
-              {/* Title + Featured badge */}
-              <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2 truncate pr-16 flex items-center gap-2 flex-wrap shrink-0">
-                {item.title || (
-                  <span className="italic text-gray-400">(No title)</span>
-                )}
-                {item.is_featured && (
-                  <span className="inline-flex items-center px-2 py-0.5 bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-200 rounded text-xs font-semibold shrink-0">
-                    Featured
-                  </span>
-                )}
-              </h3>
-
-              {/* Before/After Images */}
-              <div className="flex gap-3 mb-2 shrink-0">
-                {/* Before Card */}
-                <div className="relative aspect-[4/5] min-w-0 flex-1 bg-gray-100 dark:bg-gray-700 rounded-xl border-2 border-red-200 dark:border-red-800 overflow-hidden group/image">
-                  <div className="absolute top-2 left-2 z-10 bg-red-500 text-white px-2.5 py-1 rounded-lg text-xs font-bold shadow-lg">
-                    Before
+                    {src ? (
+                      <img
+                        alt={`${item.title || "Treatment"}, ${label.toLowerCase()}`}
+                        className="absolute inset-0 h-full w-full object-cover object-top"
+                        src={src}
+                      />
+                    ) : (
+                      <span className="absolute inset-0 flex items-center justify-center text-sm">
+                        No image
+                      </span>
+                    )}
+                    <span className="absolute bottom-2 left-2 rounded-full bg-white/90 px-2.5 py-0.5 text-xs font-medium text-ink">
+                      {label}
+                    </span>
                   </div>
-                  {item.before_image_url ? (
-                    <img
-                      alt="Before"
-                      className="absolute inset-0 h-full w-full object-cover object-top group-hover/image:scale-105 transition-transform duration-300"
-                      src={item.before_image_url}
-                    />
-                  ) : (
-                    <div className="absolute inset-0 flex items-center justify-center text-gray-400">
-                      <span className="text-xs">No image</span>
-                    </div>
-                  )}
-                </div>
-                {/* After Card */}
-                <div className="relative aspect-[4/5] min-w-0 flex-1 bg-gray-100 dark:bg-gray-700 rounded-xl border-2 border-green-200 dark:border-green-800 overflow-hidden group/image">
-                  <div className="absolute top-2 left-2 z-10 bg-green-500 text-white px-2.5 py-1 rounded-lg text-xs font-bold shadow-lg">
-                    After
-                  </div>
-                  {item.after_image_url ? (
-                    <img
-                      alt="After"
-                      className="absolute inset-0 h-full w-full object-cover object-top group-hover/image:scale-105 transition-transform duration-300"
-                      src={item.after_image_url}
-                    />
-                  ) : (
-                    <div className="absolute inset-0 flex items-center justify-center text-gray-400">
-                      <span className="text-xs">No image</span>
-                    </div>
-                  )}
-                </div>
+                ))}
               </div>
-
-              {/* Text + badges + date: flex-1 so date stays at card bottom */}
-              <div className="flex flex-col flex-1 min-h-0 mt-1">
-                {/* Description — fixed min height so rows align across grid */}
-                <div className="min-h-[2.75rem] mb-2 shrink-0">
-                  {item.description ? (
-                    <p className="text-sm text-gray-600 dark:text-gray-300 line-clamp-2">
-                      {item.description}
-                    </p>
-                  ) : (
-                    <p
-                      aria-hidden
-                      className="text-sm text-transparent select-none"
-                    >
-                      &nbsp;
-                    </p>
-                  )}
-                </div>
-                {/* Service & Category Badges */}
-                <div className="flex flex-wrap gap-2 mb-2 shrink-0">
-                  {item.category && (
-                    <span className="inline-flex items-center px-2.5 py-1 bg-gradient-to-r from-rose-500/10 to-pink-500/10 dark:from-rose-500/20 dark:to-pink-500/20 text-rose-700 dark:text-rose-300 border border-rose-300/50 dark:border-rose-700/50 rounded-full text-xs font-semibold">
-                      <svg
-                        className="w-3 h-3 mr-1.5"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                        />
-                      </svg>
-                      {item.category.name}
-                    </span>
-                  )}
-                  {item.service && (
-                    <span className="inline-flex items-center px-2.5 py-1 bg-gradient-to-r from-purple-500/10 to-indigo-500/10 dark:from-purple-500/20 dark:to-indigo-500/20 text-purple-700 dark:text-purple-300 border border-purple-300/50 dark:border-purple-700/50 rounded-full text-xs font-medium">
-                      <svg
-                        className="w-3 h-3 mr-1.5"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                        />
-                      </svg>
-                      {item.service.name}
-                    </span>
-                  )}
-                  {item.project_type && (
-                    <span className="inline-flex items-center px-2 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 rounded-full text-xs font-medium">
-                      <svg
-                        className="w-3 h-3 mr-1"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          d="M9 17v-6a2 2 0 012-2h2a2 2 0 012 2v6"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                        />
-                      </svg>
-                      {item.project_type}
-                    </span>
-                  )}
-                  {item.location && (
-                    <span className="inline-flex items-center px-2 py-1 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300 rounded-full text-xs font-medium">
-                      <svg
-                        className="w-3 h-3 mr-1"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          d="M17.657 16.657L13.414 12.414a4 4 0 10-5.657 5.657l4.243 4.243a8 8 0 0011.314-11.314l-4.243-4.243a4 4 0 00-5.657 5.657l4.243 4.243z"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                        />
-                      </svg>
-                      {item.location}
-                    </span>
-                  )}
-                </div>
-                {/* Completion Date — always at bottom of card */}
-                <div className="mt-auto pt-2 border-t border-gray-200/80 dark:border-gray-600/50 shrink-0 flex items-center gap-1 text-xs text-gray-500 dark:text-gray-400">
-                  <svg
-                    className="w-4 h-4 mr-1 shrink-0"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                    />
-                  </svg>
-                  <span>
-                    {item.completion_date
-                      ? new Date(item.completion_date).toLocaleDateString(
+              <div className="mt-2 flex flex-1 items-start justify-between gap-2 pl-1">
+                <div className="min-w-0">
+                  <h3 className="m-0 text-base font-medium leading-snug">
+                    {item.title || "No title"}
+                  </h3>
+                  <p className="m-0 text-sm text-gray-600 dark:text-gray-300">
+                    {[
+                      item.service?.name ?? item.category?.name,
+                      item.completion_date &&
+                        new Date(item.completion_date).toLocaleDateString(
                           "en-GB",
-                        )
-                      : "—"}
-                  </span>
+                        ),
+                      item.is_featured && "Featured",
+                    ]
+                      .filter(Boolean)
+                      .join(", ")}
+                  </p>
+                </div>
+                <div className="-mr-1 flex shrink-0">
+                  <Button
+                    isIconOnly
+                    aria-label={`Edit ${item.title || "photos"}`}
+                    className="h-11 w-11 min-w-11"
+                    radius="full"
+                    variant="light"
+                    onPress={() => handleEdit(item)}
+                  >
+                    <Pencil className="h-[18px] w-[18px]" />
+                  </Button>
+                  <Button
+                    isIconOnly
+                    aria-label={`Delete ${item.title || "photos"}`}
+                    className="h-11 w-11 min-w-11 text-danger"
+                    radius="full"
+                    variant="light"
+                    onPress={() =>
+                      void confirm(
+                        {
+                          title: "Delete photos",
+                          message: `Delete "${item.title || "these photos"}"? The before and after photos are removed for good.`,
+                          confirmText: "Delete",
+                          cancelText: "Cancel",
+                          isDestructive: true,
+                        },
+                        async () => {
+                          await deleteGalleryItem(item.id);
+                        },
+                      )
+                    }
+                  >
+                    <Trash2 className="h-[18px] w-[18px]" />
+                  </Button>
                 </div>
               </div>
-            </div>
+            </article>
           ))}
         </div>
 
         {/* Pagination */}
         <Pagination
-          className="mt-8"
+          className="mt-5 sm:mt-8"
           currentPage={currentPage}
           limit={itemsPerPage}
           totalCount={galleryItems.length}
@@ -724,17 +581,17 @@ export function AdminGalleryManager({
         {/* Add/Edit Form Modal */}
         {showAddForm && (
           <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-            <div className="bg-gradient-to-br from-rose-50 via-white to-purple-50 dark:from-gray-900 dark:via-gray-900 dark:to-gray-950 rounded-2xl shadow-2xl max-w-5xl w-full max-h-[92vh] overflow-y-auto border border-white/60 dark:border-white/10">
+            <div className="bg-paper dark:bg-gray-800 rounded-4xl shadow-2xl max-w-5xl w-full max-h-[92vh] overflow-y-auto border border-white/60 dark:border-white/10">
               {/* Modal Header */}
-              <div className="flex items-start justify-between p-6 border-b border-rose-100/60 dark:border-gray-800 sticky top-0 bg-gradient-to-r from-rose-50/90 via-white/90 to-purple-50/90 dark:from-gray-900/95 dark:via-gray-900/95 dark:to-gray-950/95 z-10">
+              <div className="flex items-start justify-between p-4 sm:p-6 border-b border-brand-100/60 dark:border-gray-800 sticky top-0 bg-paper dark:bg-gray-800 z-10">
                 <div className="space-y-2">
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-100 text-rose-700 dark:bg-rose-900/40 dark:text-rose-200 text-xs font-semibold uppercase tracking-wide">
-                    <span className="inline-block h-1.5 w-1.5 rounded-full bg-rose-500 animate-pulse" />
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-100 text-brand-700 dark:bg-brand-900/40 dark:text-brand-200 text-xs font-semibold uppercase tracking-wide">
+                    <span className="inline-block h-1.5 w-1.5 rounded-full bg-brand-500 animate-pulse" />
                     Before & After creator
                   </div>
-                  <h3 className="text-xl md:text-2xl font-semibold text-gray-900 dark:text-white flex items-center gap-2">
+                  <h3 className="text-xl md:text-2xl font-light tracking-[-0.02em] text-gray-900 dark:text-white flex items-center gap-2">
                     <svg
-                      className="w-5 h-5 text-rose-500"
+                      className="w-5 h-5 text-brand-500"
                       fill="none"
                       stroke="currentColor"
                       viewBox="0 0 24 24"
@@ -800,13 +657,13 @@ export function AdminGalleryManager({
               </div>
 
               {/* Modal Content */}
-              <div className="p-6 md:p-7 space-y-6">
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 lg:items-stretch">
+              <div className="p-6 md:p-7 space-y-4 sm:space-y-6">
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-5 lg:items-stretch">
                   {/* Column 1 – Treatment details (date pinned to bottom of column) */}
-                  <div className="lg:col-span-1 flex flex-col rounded-2xl bg-white/80 dark:bg-gray-900/70 border border-gray-100 dark:border-gray-800 p-4 md:p-5 shadow-sm h-full min-h-[260px]">
+                  <div className="lg:col-span-1 flex flex-col rounded-3xl bg-white/80 dark:bg-gray-900/70 border border-gray-100 dark:border-gray-800 p-4 md:p-5 shadow-sm h-full min-h-[260px]">
                     <div className="pb-3 border-b border-gray-100 dark:border-gray-800 shrink-0">
                       <h5 className="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 flex items-center gap-2">
-                        <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-rose-100 text-rose-600 dark:bg-rose-900/40 dark:text-rose-200 text-[11px]">
+                        <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-brand-100 text-brand-600 dark:bg-brand-900/40 dark:text-brand-200 text-[11px]">
                           1
                         </span>
                         Treatment details
@@ -820,10 +677,10 @@ export function AdminGalleryManager({
                         </label>
                         <select
                           required
-                          className={`w-full px-3 py-2.5 text-sm border-2 bg-white dark:bg-gray-800 text-gray-900 dark:text-white rounded-xl focus:ring-2 focus:ring-rose-500 transition-all ${
+                          className={`w-full px-3 py-2.5 text-sm border-2 bg-white dark:bg-gray-800 text-gray-900 dark:text-white rounded-2xl focus:ring-2 focus:ring-brand-500 transition-all ${
                             fieldErrors.category_id
                               ? "border-red-500 focus:border-red-500"
-                              : "border-gray-200 dark:border-gray-700 focus:border-rose-500"
+                              : "border-gray-200 dark:border-gray-700 focus:border-brand-500"
                           }`}
                           disabled={servicesLoading || isSubmitting}
                           value={formData.category_id || ""}
@@ -863,10 +720,10 @@ export function AdminGalleryManager({
                         </label>
                         <select
                           required
-                          className={`w-full px-3 py-2.5 text-sm border-2 bg-white dark:bg-gray-800 text-gray-900 dark:text-white rounded-xl focus:ring-2 focus:ring-rose-500 transition-all ${
+                          className={`w-full px-3 py-2.5 text-sm border-2 bg-white dark:bg-gray-800 text-gray-900 dark:text-white rounded-2xl focus:ring-2 focus:ring-brand-500 transition-all ${
                             fieldErrors.service_id
                               ? "border-red-500 focus:border-red-500"
-                              : "border-gray-200 dark:border-gray-700 focus:border-rose-500"
+                              : "border-gray-200 dark:border-gray-700 focus:border-brand-500"
                           }`}
                           disabled={
                             servicesLoading ||
@@ -903,10 +760,10 @@ export function AdminGalleryManager({
                         </label>
                         <input
                           required
-                          className={`w-full px-3 py-2.5 text-sm border-2 bg-white dark:bg-gray-800 text-gray-900 dark:text-white rounded-xl focus:ring-2 focus:ring-rose-500 transition-all ${
+                          className={`w-full px-3 py-2.5 text-sm border-2 bg-white dark:bg-gray-800 text-gray-900 dark:text-white rounded-2xl focus:ring-2 focus:ring-brand-500 transition-all ${
                             fieldErrors.completion_date
                               ? "border-red-500 focus:border-red-500"
-                              : "border-gray-200 dark:border-gray-700 focus:border-rose-500"
+                              : "border-gray-200 dark:border-gray-700 focus:border-brand-500"
                           }`}
                           type="date"
                           value={formData.completion_date}
@@ -925,10 +782,10 @@ export function AdminGalleryManager({
                   </div>
 
                   {/* Column 2 – Story / Description */}
-                  <div className="lg:col-span-1 flex flex-col rounded-2xl bg-white/80 dark:bg-gray-900/70 border border-gray-100 dark:border-gray-800 p-4 md:p-5 shadow-sm h-full min-h-0">
+                  <div className="lg:col-span-1 flex flex-col rounded-3xl bg-white/80 dark:bg-gray-900/70 border border-gray-100 dark:border-gray-800 p-4 md:p-5 shadow-sm h-full min-h-0">
                     <div className="pb-3 border-b border-gray-100 dark:border-gray-800">
                       <h5 className="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 flex items-center gap-2">
-                        <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-rose-100 text-rose-600 dark:bg-rose-900/40 dark:text-rose-200 text-[11px]">
+                        <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-brand-100 text-brand-600 dark:bg-brand-900/40 dark:text-brand-200 text-[11px]">
                           2
                         </span>
                         Transformation story
@@ -942,10 +799,10 @@ export function AdminGalleryManager({
                         </label>
                         <input
                           required
-                          className={`w-full px-3 py-2.5 text-sm border-2 bg-white dark:bg-gray-800 text-gray-900 dark:text-white rounded-xl focus:ring-2 focus:ring-rose-500 transition-all ${
+                          className={`w-full px-3 py-2.5 text-sm border-2 bg-white dark:bg-gray-800 text-gray-900 dark:text-white rounded-2xl focus:ring-2 focus:ring-brand-500 transition-all ${
                             fieldErrors.title
                               ? "border-red-500 focus:border-red-500"
-                              : "border-gray-200 dark:border-gray-700 focus:border-rose-500"
+                              : "border-gray-200 dark:border-gray-700 focus:border-brand-500"
                           }`}
                           disabled={isSubmitting}
                           placeholder="Natural lip enhancement, subtle mid‑face lift..."
@@ -972,7 +829,7 @@ export function AdminGalleryManager({
                           Description
                         </label>
                         <textarea
-                          className="w-full px-3 py-2.5 text-sm border-2 border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white rounded-xl focus:ring-2 focus:ring-rose-500 focus:border-rose-500 transition-all resize-none"
+                          className="w-full px-3 py-2.5 text-sm border-2 border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white rounded-2xl focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition-all resize-none"
                           placeholder="Add context about concerns, approach and outcome. Avoid identifiable personal details."
                           rows={4}
                           value={formData.description || ""}
@@ -993,7 +850,7 @@ export function AdminGalleryManager({
                           Treatment area / notes
                         </label>
                         <input
-                          className="w-full px-3 py-2.5 text-sm border-2 border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white rounded-xl focus:ring-2 focus:ring-rose-500 focus:border-rose-500 transition-all"
+                          className="w-full px-3 py-2.5 text-sm border-2 border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white rounded-2xl focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition-all"
                           placeholder="Upper lip, cheeks, jawline..."
                           type="text"
                           value={formData.project_type}
@@ -1009,11 +866,11 @@ export function AdminGalleryManager({
                   </div>
 
                   {/* Column 3 – Images & preview */}
-                  <div className="lg:col-span-1 flex flex-col space-y-4 rounded-2xl bg-white/90 dark:bg-gray-900 border border-gray-100 dark:border-gray-800 p-4 md:p-5 shadow-sm h-full min-h-0">
+                  <div className="lg:col-span-1 flex flex-col space-y-4 rounded-3xl bg-white/90 dark:bg-gray-900 border border-gray-100 dark:border-gray-800 p-4 md:p-5 shadow-sm h-full min-h-0">
                     <div className="pb-3 border-b border-gray-100 dark:border-gray-800">
                       <div className="flex items-center gap-2">
                         <h5 className="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 flex items-center gap-2">
-                          <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-rose-100 text-rose-600 dark:bg-rose-900/40 dark:text-rose-200 text-[11px]">
+                          <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-brand-100 text-brand-600 dark:bg-brand-900/40 dark:text-brand-200 text-[11px]">
                             3
                           </span>
                           Before & After images
@@ -1029,7 +886,7 @@ export function AdminGalleryManager({
                       <div
                         className={
                           fieldErrors.before
-                            ? "rounded-lg ring-2 ring-red-500 p-1"
+                            ? "rounded-xl ring-2 ring-red-500 p-1"
                             : ""
                         }
                       >
@@ -1046,7 +903,7 @@ export function AdminGalleryManager({
                             beforeImagePreview || formData.before_image_url
                           ) && (
                             <button
-                              className="w-full h-24 rounded-xl border-2 border-dashed border-gray-300 dark:border-gray-700 bg-gray-50/80 dark:bg-gray-800/70 flex flex-col items-center justify-center text-[11px] text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+                              className="w-full h-24 rounded-full border-2 border-dashed border-gray-300 dark:border-gray-700 bg-gray-50/80 dark:bg-gray-800/70 flex flex-col items-center justify-center text-[11px] text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
                               disabled={isSubmitting}
                               type="button"
                               onClick={() => {
@@ -1078,7 +935,7 @@ export function AdminGalleryManager({
                           )}
                           {(beforeImagePreview ||
                             formData.before_image_url) && (
-                            <div className="relative rounded-xl overflow-hidden border border-gray-200 dark:border-gray-700">
+                            <div className="relative rounded-3xl overflow-hidden border border-gray-200 dark:border-gray-700">
                               <img
                                 alt="Before preview"
                                 className="w-full h-28 object-cover"
@@ -1106,7 +963,7 @@ export function AdminGalleryManager({
                       <div
                         className={
                           fieldErrors.after
-                            ? "rounded-lg ring-2 ring-red-500 p-1"
+                            ? "rounded-xl ring-2 ring-red-500 p-1"
                             : ""
                         }
                       >
@@ -1121,7 +978,7 @@ export function AdminGalleryManager({
                         <div className="space-y-2">
                           {!(afterImagePreview || formData.after_image_url) && (
                             <button
-                              className="w-full h-24 rounded-xl border-2 border-dashed border-gray-300 dark:border-gray-700 bg-gray-50/80 dark:bg-gray-800/70 flex flex-col items-center justify-center text-[11px] text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+                              className="w-full h-24 rounded-full border-2 border-dashed border-gray-300 dark:border-gray-700 bg-gray-50/80 dark:bg-gray-800/70 flex flex-col items-center justify-center text-[11px] text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
                               disabled={isSubmitting}
                               type="button"
                               onClick={() => {
@@ -1152,7 +1009,7 @@ export function AdminGalleryManager({
                             </p>
                           )}
                           {(afterImagePreview || formData.after_image_url) && (
-                            <div className="relative rounded-xl overflow-hidden border border-gray-200 dark:border-gray-700">
+                            <div className="relative rounded-3xl overflow-hidden border border-gray-200 dark:border-gray-700">
                               <img
                                 alt="After preview"
                                 className="w-full h-28 object-cover"
@@ -1183,7 +1040,7 @@ export function AdminGalleryManager({
                           <div className="flex items-center justify-center text-[11px] text-gray-600 dark:text-gray-400">
                             <span>Live comparison preview</span>
                           </div>
-                          <div className="relative w-full h-40 rounded-2xl overflow-hidden bg-gray-900">
+                          <div className="relative w-full h-40 rounded-3xl overflow-hidden bg-gray-900">
                             <img
                               alt="After preview"
                               className="absolute inset-0 w-full h-full object-cover"
@@ -1236,11 +1093,11 @@ export function AdminGalleryManager({
                 </div>
 
                 {/* Form Actions — solid bg in dark mode (no white gradient strip) */}
-                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-4 mt-2 border-t border-gray-200 dark:border-gray-800 bg-gray-100/90 dark:bg-gray-950/90 dark:text-gray-100 rounded-xl px-4 py-3">
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-4 mt-2 border-t border-gray-200 dark:border-gray-800 bg-gray-100/90 dark:bg-gray-950/90 dark:text-gray-100 rounded-3xl px-4 py-3">
                   <label className="inline-flex items-center gap-2 text-sm font-medium text-gray-700 dark:text-gray-200 cursor-pointer order-last sm:order-first">
                     <input
                       checked={formData.is_featured}
-                      className="w-4 h-4 rounded border-gray-400 dark:border-gray-600 bg-white dark:bg-gray-800 text-rose-600 focus:ring-rose-500 shrink-0"
+                      className="w-4 h-4 rounded border-gray-400 dark:border-gray-600 bg-white dark:bg-gray-800 text-brand-600 focus:ring-brand-500 shrink-0"
                       type="checkbox"
                       onChange={(e) =>
                         setFormData((prev) => ({
@@ -1253,7 +1110,7 @@ export function AdminGalleryManager({
                   </label>
                   <div className="flex flex-col sm:flex-row gap-3 sm:items-center">
                     <button
-                      className="w-full sm:w-auto px-6 py-2.5 bg-gray-200/90 dark:bg-gray-700 text-gray-800 dark:text-gray-100 rounded-full hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors text-sm font-medium"
+                      className="w-full sm:w-auto px-4 sm:px-6 py-2.5 bg-gray-200/90 dark:bg-gray-700 text-gray-800 dark:text-gray-100 rounded-full hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors text-sm font-medium"
                       onClick={() => {
                         setShowAddForm(false);
                         setEditingItem(null);
@@ -1282,7 +1139,7 @@ export function AdminGalleryManager({
                       Cancel
                     </button>
                     <button
-                      className="w-full sm:w-auto px-7 py-2.5 bg-gradient-to-r from-rose-500 via-pink-500 to-purple-600 text-white rounded-full hover:from-rose-600 hover:via-pink-600 hover:to-purple-700 transition-colors text-sm font-medium disabled:opacity-70 disabled:cursor-not-allowed flex items-center gap-2 justify-center shadow-md shadow-rose-500/30"
+                      className="w-full sm:w-auto px-4 sm:px-7 py-2.5 bg-egp-green hover:bg-egp-green-darker dark:bg-brand-600 text-white rounded-full transition-colors text-sm font-medium disabled:opacity-70 disabled:cursor-not-allowed flex items-center gap-2 justify-center shadow-brand-500/30"
                       disabled={isSubmitting}
                       type="button"
                       onClick={handleSave}

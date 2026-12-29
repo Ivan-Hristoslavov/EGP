@@ -1,713 +1,501 @@
 import type { Metadata } from "next";
+import type { CopyPart, Treatment, TreatmentCopy } from "@/lib/treatments";
 
+import Image from "next/image";
+import Link from "next/link";
 import { notFound } from "next/navigation";
+import { cache } from "react";
 
-import { ServiceDetailAboutEditorial } from "@/components/services/service-detail/service-detail-about-editorial";
-import { ServiceDetailExtraInfo } from "@/components/services/service-detail/service-detail-extra-info";
-import { ServiceDetailFaq } from "@/components/services/service-detail/service-detail-faq";
-import { ServiceDetailFinalCta } from "@/components/services/service-detail/service-detail-final-cta";
-import { ServiceDetailHeroPremium } from "@/components/services/service-detail/service-detail-hero-premium";
-import { ServiceDetailPricingPanel } from "@/components/services/service-detail/service-detail-pricing-panel";
-import { ServiceDetailProcessTimeline } from "@/components/services/service-detail/service-detail-process-timeline";
-import { ServiceDetailQuickInfoBar } from "@/components/services/service-detail/service-detail-quick-info-bar";
-import { ServiceDetailResultsGallery } from "@/components/services/service-detail/service-detail-results-gallery";
-import { ServiceDetailResultsLongevity } from "@/components/services/service-detail/service-detail-results-longevity";
-import { ServiceDetailSafetyExpertise } from "@/components/services/service-detail/service-detail-safety-expertise";
-import { ServiceDetailStickyCta } from "@/components/services/service-detail/service-detail-sticky-cta";
-import { ServiceDetailWhoFor } from "@/components/services/service-detail/service-detail-who-for";
+import { BeforeAfter } from "@/components/site/BeforeAfter";
+import { Chapter } from "@/components/site/Chapter";
+import { TreatmentBar } from "@/components/site/TreatmentBar";
+import { TreatmentList } from "@/components/site/TreatmentList";
 import { siteConfig } from "@/config/site";
-import {
-  buildFaqPageJsonLd,
-  getServiceDetailEnrichment,
-} from "@/lib/service-detail-enrichment";
-import {
-  buildWhatsAppLink,
-  fetchGalleryForService,
-  fetchReviewsSummary,
-  fetchTeamSpotlight,
-} from "@/lib/service-detail-page-data";
+import { mission } from "@/content/home";
+import { getGalleryPairs } from "@/lib/home-data";
 import { canonicalUrl, defaultOgImages, toMetaDescription } from "@/lib/seo";
+import {
+  FREE_CONSULTATION_SLUG,
+  TREATMENT_CATEGORIES,
+  bookingHref,
+  categoryName,
+  formatMinutes,
+  formatPrice,
+} from "@/lib/treatments";
+import {
+  getServiceRecord,
+  getTreatmentCopy,
+  getTreatments,
+} from "@/lib/treatments-server";
 
 export const dynamic = "force-dynamic";
 
-// Fetch service from database
-async function getService(slug: string) {
-  try {
-    const { createClient } = await import("@/lib/supabase/server");
-    const supabase = createClient();
+interface PageProps {
+  params: Promise<{ slug: string }>;
+}
 
-    const { data: service, error } = await supabase
-      .from("services")
-      .select(
-        `
-        *,
-        category:service_categories!inner(
-          *,
-          main_tab:main_tabs!inner(*)
-        )
-      `,
-      )
-      .eq("slug", slug)
-      .eq("is_active", true)
-      .single();
+const paragraphs = (text: string | null | undefined): string[] =>
+  (text ?? "")
+    .split(/\n\s*\n|\r?\n/)
+    .map((part) => part.trim())
+    .filter(Boolean);
 
-    if (error || !service) {
-      return null;
-    }
+/**
+ * A treatment from the menu, or any other active service in the database
+ * (older services and the ones behind the "concerns" pages) in the same shape.
+ */
+const loadTreatment = cache(
+  async (
+    slug: string,
+  ): Promise<{ treatment: Treatment; copy: TreatmentCopy } | null> => {
+    const [treatments, record] = await Promise.all([
+      getTreatments(),
+      getServiceRecord(slug),
+    ]);
+    const listed = treatments.find((item) => item.slug === slug);
+    const written = getTreatmentCopy(slug);
 
-    // Transform the data to flatten the structure
+    if (listed && written) return { treatment: listed, copy: written };
+    if (!record) return null;
+
+    const price = Number(record.price);
+
     return {
-      id: service.id,
-      name: service.name,
-      slug: service.slug,
-      description: service.description,
-      details: service.details,
-      benefits: service.benefits,
-      preparation: service.preparation,
-      aftercare: service.aftercare,
-      duration: service.duration,
-      price: parseFloat(service.price.toString()),
-      is_featured: service.is_featured,
-      image_url: service.image_url,
-      requires_consultation: service.requires_consultation,
-      downtime_days: service.downtime_days,
-      results_duration_weeks: service.results_duration_weeks,
-      display_order: service.display_order,
-      category: {
-        id: service.category.id,
-        name: service.category.name,
-        slug: service.category.slug,
+      treatment: listed ?? {
+        slug,
+        name: record.name,
+        fullName: record.name,
+        category: "face",
+        price,
+        priceFrom: false,
+        priceLabel: null,
+        duration: record.duration,
+        durationLabel: formatMinutes(record.duration),
+        downtimeDays: record.downtime_days ?? 0,
+        downtimeLabel: record.downtime_days
+          ? `${record.downtime_days} ${record.downtime_days === 1 ? "day" : "days"}`
+          : null,
+        resultsLabel: null,
+        resultLabel: null,
+        consultation: null,
+        summary: record.description ?? "",
+        keywords: [],
+        related: [],
+        originalPrice: null,
+        discountPercentage: null,
+        bookable: true,
+      },
+      copy: {
+        subtitle: null,
+        intro: [
+          ...paragraphs(record.description),
+          ...paragraphs(record.details),
+        ],
+        benefitsLead: [],
+        benefits: record.benefits ?? [],
+        benefitsNote: [],
+        sections: [
+          { title: "Recovery", text: paragraphs(record.aftercare) },
+          {
+            title: "Your Treatment Plan",
+            text: paragraphs(record.preparation),
+          },
+        ].filter((section) => section.text.length > 0),
       },
     };
-  } catch (error) {
-    console.error("Error fetching service:", error);
+  },
+);
 
-    return null;
-  }
-}
-
-// Fallback service data for backwards compatibility
-const servicesData = {
-  "book-treatment-now": {
-    title: "Book Treatment Now",
-    category: "Face",
-    price: "From £50",
-    duration: "30 minutes",
-    description:
-      "Start your aesthetic journey with a personalised consultation",
-    benefits: [
-      "Expert skin analysis and assessment",
-      "Personalised treatment recommendations",
-      "Transparent pricing information",
-      "Professional advice from qualified practitioners",
-      "Customised treatment plan creation",
-    ],
-    popular: true,
-  },
-  // FACE Services
-  "digital-skin-analysis": {
-    title: "Digital Skin Analysis",
-    category: "Face",
-    price: "£50",
-    duration: "45 minutes",
-    description:
-      "Advanced digital analysis of your skin condition and concerns",
-    benefits: [
-      "Comprehensive skin assessment",
-      "Detailed analysis report",
-      "Personalised recommendations",
-      "Before/after tracking",
-      "Professional skin mapping",
-    ],
-    popular: false,
-  },
-  prp: {
-    title: "PRP",
-    category: "Face",
-    price: "£480",
-    duration: "60 minutes",
-    description: "Platelet-rich plasma treatment for skin rejuvenation",
-    benefits: [
-      "Natural skin regeneration",
-      "Reduced fine lines and wrinkles",
-      "Improved skin texture",
-      "Stimulates collagen production",
-      "Minimal downtime",
-    ],
-    popular: true,
-  },
-  exosomes: {
-    title: "Exosomes",
-    category: "Face",
-    price: "£550",
-    duration: "60 minutes",
-    description: "Advanced exosome therapy for cellular regeneration",
-    benefits: [
-      "Advanced cellular regeneration",
-      "Anti-ageing benefits",
-      "Improved skin quality",
-      "Reduced inflammation",
-      "Enhanced healing",
-    ],
-    popular: false,
-  },
-  polynucleotides: {
-    title: "Polynucleotides",
-    category: "Face",
-    price: "£390",
-    duration: "45 minutes",
-    description: "DNA-based treatment for skin regeneration and hydration",
-    benefits: [
-      "Deep skin hydration",
-      "Improved skin elasticity",
-      "Reduced fine lines",
-      "Enhanced skin quality",
-      "Natural regeneration",
-    ],
-    popular: false,
-  },
-  "5-point-facelift": {
-    title: "5-Point Facelift",
-    category: "Face",
-    price: "£950",
-    duration: "90 minutes",
-    description: "Comprehensive facial lifting using multiple injection points",
-    benefits: [
-      "Comprehensive facial lifting",
-      "Natural-looking results",
-      "Long-lasting effects",
-      "Minimal downtime",
-      "Professional technique",
-    ],
-    popular: true,
-  },
-  profhilo: {
-    title: "Profhilo",
-    category: "Face",
-    price: "£390",
-    duration: "45 minutes",
-    description:
-      "Revolutionary skin remodelling treatment for hydration and firmness",
-    benefits: [
-      "Deep skin hydration",
-      "Improved skin firmness",
-      "Natural-looking results",
-      "Long-lasting effects",
-      "Minimal downtime",
-    ],
-    popular: true,
-  },
-  sculptra: {
-    title: "Sculptra",
-    category: "Face",
-    price: "£790",
-    duration: "60 minutes",
-    description: "Collagen-stimulating treatment for volume restoration",
-    benefits: [
-      "Stimulates natural collagen",
-      "Gradual, natural results",
-      "Long-lasting effects",
-      "Volume restoration",
-      "Professional technique",
-    ],
-    popular: false,
-  },
-  "skin-boosters": {
-    title: "Skin Boosters",
-    category: "Face",
-    price: "£230",
-    duration: "45 minutes",
-    description: "Hydrating skin boosters for improved skin quality",
-    benefits: [
-      "Deep skin hydration",
-      "Improved skin texture",
-      "Natural-looking results",
-      "Quick procedure",
-      "Minimal downtime",
-    ],
-    popular: true,
-  },
-  "deep-cleansing-facial": {
-    title: "Deep Cleansing Facial",
-    category: "Face",
-    price: "£170",
-    duration: "60 minutes",
-    description: "Professional deep cleansing facial treatment",
-    benefits: [
-      "Deep pore cleansing",
-      "Improved skin texture",
-      "Relaxing experience",
-      "Professional products",
-      "Immediate results",
-    ],
-    popular: false,
-  },
-  "medical-skin-peels": {
-    title: "Medical Skin Peels",
-    category: "Face",
-    price: "£200",
-    duration: "45 minutes",
-    description: "Professional medical-grade skin peels for skin renewal",
-    benefits: [
-      "Skin renewal and regeneration",
-      "Improved skin texture",
-      "Reduced pigmentation",
-      "Professional strength",
-      "Visible results",
-    ],
-    popular: true,
-  },
-  "deep-hydra-detox-facial": {
-    title: "Deep Hydra Detox Facial",
-    category: "Face",
-    price: "£200",
-    duration: "60 minutes",
-    description: "Hydrating and detoxifying facial treatment",
-    benefits: [
-      "Deep hydration",
-      "Skin detoxification",
-      "Improved skin quality",
-      "Relaxing treatment",
-      "Immediate glow",
-    ],
-    popular: false,
-  },
-  "nctf-under-eye-skin-booster": {
-    title: "NCTF Under-Eye Skin Booster",
-    category: "Face",
-    price: "£159",
-    duration: "30 minutes",
-    description:
-      "Specialised under-eye skin booster for dark circles and fine lines",
-    benefits: [
-      "Targeted under-eye treatment",
-      "Reduces dark circles",
-      "Minimizes fine lines",
-      "Quick procedure",
-      "Natural results",
-    ],
-    popular: true,
-  },
-  "3-step-under-eye-treatment": {
-    title: "3-Step Under-Eye Treatment",
-    category: "Face",
-    price: "£390",
-    duration: "60 minutes",
-    description: "Comprehensive 3-step treatment for under-eye concerns",
-    benefits: [
-      "Comprehensive under-eye care",
-      "Multiple treatment benefits",
-      "Professional technique",
-      "Visible improvements",
-      "Long-lasting results",
-    ],
-    popular: true,
-  },
-  "injectable-mesotherapy": {
-    title: "Injectable Mesotherapy",
-    category: "Face",
-    price: "£170",
-    duration: "45 minutes",
-    description: "Injectable mesotherapy for skin rejuvenation and hydration",
-    benefits: [
-      "Deep skin hydration",
-      "Improved skin texture",
-      "Reduced fine lines",
-      "Natural ingredients",
-      "Minimal downtime",
-    ],
-    popular: false,
-  },
-  "microneedling-facial": {
-    title: "Microneedling Facial",
-    category: "Face",
-    price: "£170",
-    duration: "60 minutes",
-    description:
-      "Professional microneedling for skin renewal and collagen stimulation",
-    benefits: [
-      "Stimulates collagen production",
-      "Improves skin texture",
-      "Reduces fine lines",
-      "Minimizes pores",
-      "Natural renewal process",
-    ],
-    popular: true,
-  },
-  "full-face-balancing": {
-    title: "Full Face Balancing",
-    category: "Face",
-    price: "£790",
-    duration: "90 minutes",
-    description:
-      "Comprehensive full-face balancing treatment for harmonious features",
-    benefits: [
-      "Comprehensive facial balancing",
-      "Harmonious results",
-      "Professional technique",
-      "Natural-looking outcome",
-      "Long-lasting effects",
-    ],
-    popular: false,
-  },
-
-  // ANTI-WRINKLE INJECTIONS
-  "baby-botox": {
-    title: "Baby Botox",
-    category: "Anti-Wrinkle Injections",
-    price: "£199",
-    duration: "30 minutes",
-    description:
-      "Subtle, natural-looking anti-wrinkle injections for a refreshed appearance",
-    benefits: [
-      "Subtle, natural-looking results",
-      "Preventive anti-ageing approach",
-      "Minimal downtime",
-      "Quick procedure",
-      "Results last 3-4 months",
-      "Suitable for first-time patients",
-    ],
-    popular: true,
-  },
-  "lip-enhancement": {
-    title: "Lip Enhancement",
-    category: "Dermal Fillers",
-    price: "£290",
-    duration: "30 minutes",
-    description:
-      "Natural-looking lip enhancement for fuller, more defined lips",
-    benefits: [
-      "Natural-looking results",
-      "Immediate improvement",
-      "Minimal downtime",
-      "Results last 6-12 months",
-      "Customised to your facial features",
-      "Expert injection technique",
-    ],
-    popular: true,
-  },
-  "fat-freezing-treatment": {
-    title: "Fat Freezing Treatment",
-    category: "Body Treatments",
-    price: "£200",
-    duration: "60 minutes",
-    description: "Non-invasive fat reduction using advanced cooling technology",
-    benefits: [
-      "Non-invasive treatment",
-      "No downtime required",
-      "Permanent fat reduction",
-      "Safe and effective",
-      "Results visible after 2-3 months",
-      "Targets stubborn fat areas",
-    ],
-    popular: false,
-  },
-};
-
-interface PageProps {
-  params: Promise<{
-    slug: string;
-  }>;
-}
-
-function formatServiceDuration(value: unknown): string {
-  if (typeof value === "number" && !Number.isNaN(value)) {
-    return `${value} minutes`;
-  }
-
-  if (typeof value === "string" && value.trim()) return value;
-
-  return "30 minutes";
-}
+const findCategory = (slug: string) =>
+  TREATMENT_CATEGORIES.find((item) => item.slug === slug);
 
 export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
   const { slug } = await params;
+  const category = findCategory(slug);
+  const loaded = category ? null : await loadTreatment(slug);
 
-  const dbService = await getService(slug);
-  const staticService = servicesData[slug as keyof typeof servicesData];
+  if (!category && !loaded) return {};
 
-  const serviceTitle = dbService?.name || staticService?.title || "Service";
-  const categorySlug =
-    typeof dbService?.category === "object" && dbService.category
-      ? dbService.category.slug
-      : "";
-  const categoryName =
-    typeof dbService?.category === "object" && dbService.category
-      ? dbService.category.name
-      : staticService?.category || "";
-
-  const enrichment = getServiceDetailEnrichment(
-    slug,
-    categorySlug,
-    categoryName,
+  const name = category ? category.name : loaded!.treatment.fullName;
+  const description = toMetaDescription(
+    category
+      ? `${category.name}: our treatments at ${siteConfig.name}.`
+      : loaded!.copy.intro[0] || loaded!.treatment.summary,
   );
-
-  const serviceDescription = toMetaDescription(
-    enrichment.metaDescription ||
-      dbService?.description ||
-      staticService?.description ||
-      `Book ${serviceTitle} at our London aesthetic clinic.`,
-  );
+  const title = `${name} | ${siteConfig.name}`;
+  const url = canonicalUrl(`/services/${slug}`);
 
   return {
-    title: `${serviceTitle} | ${siteConfig.name}`,
-    description: serviceDescription,
-    alternates: {
-      canonical: canonicalUrl(`/services/${slug}`),
-    },
+    title,
+    description,
+    alternates: { canonical: url },
     openGraph: {
-      title: `${serviceTitle} | ${siteConfig.name}`,
-      description: serviceDescription,
-      url: canonicalUrl(`/services/${slug}`),
+      title,
+      description,
+      url,
       type: "website",
       locale: "en_GB",
       siteName: siteConfig.name,
-      images: defaultOgImages(serviceTitle),
+      images: defaultOgImages(name),
     },
     twitter: {
       card: "summary_large_image",
-      title: `${serviceTitle} | ${siteConfig.shortName}`,
-      description: serviceDescription,
+      title,
+      description,
       images: [canonicalUrl("/opengraph-image")],
     },
   };
 }
 
-export default async function ServicePage({ params }: PageProps) {
-  const { slug } = await params;
+/** Lines such as "1. Support skin renewal" are headings in the documents. */
+const isHeading = (text: string) => /^(\d\. )?[A-Z][^.!?:]{2,48}$/.test(text);
 
-  // Try to fetch from database first
-  let service = await getService(slug);
+/** The clinic's paragraphs; lines starting with "- " become one list. */
+function Copy({ items }: { items: string[] }) {
+  const blocks: Array<string | string[]> = [];
 
-  // Fallback to static data if not found in database
-  let normalizedService: any = service;
+  for (const item of items) {
+    const last = blocks[blocks.length - 1];
 
-  if (!normalizedService) {
-    const staticService = servicesData[slug as keyof typeof servicesData];
-
-    if (staticService) {
-      normalizedService = {
-        name: staticService.title,
-        category: {
-          name: staticService.category,
-          id: "",
-          slug: "",
-        },
-        price:
-          typeof staticService.price === "string"
-            ? parseFloat(staticService.price.replace(/[^0-9.]/g, ""))
-            : staticService.price,
-        duration: staticService.duration,
-        description: staticService.description,
-        benefits: staticService.benefits || [],
-        is_featured: staticService.popular || false,
-        results_duration_weeks: null,
-        details: null,
-        preparation: null,
-        aftercare: null,
-        downtime_days: null,
-        image_url: null,
-        requires_consultation: false,
-      };
-    } else {
-      notFound();
-    }
+    if (!item.startsWith("- ")) blocks.push(item);
+    else if (Array.isArray(last)) last.push(item.slice(2));
+    else blocks.push([item.slice(2)]);
   }
 
-  // Normalize service data structure
-  const serviceTitle = normalizedService.name || "";
-  const serviceCategory =
-    typeof normalizedService.category === "object"
-      ? normalizedService.category?.name
-      : normalizedService.category || "";
-  const rawPrice = normalizedService.price;
-  const staticSource =
-    !service && slug in servicesData
-      ? servicesData[slug as keyof typeof servicesData]
-      : null;
-  const servicePriceDisplay =
-    staticSource && typeof staticSource.price === "string"
-      ? staticSource.price
-      : typeof rawPrice === "number" &&
-          !Number.isNaN(rawPrice) &&
-          rawPrice === 0
-        ? "Complimentary"
-        : typeof rawPrice === "number" && !Number.isNaN(rawPrice)
-          ? `£${rawPrice}`
-          : "Price on request";
-  const serviceDurationDisplay = formatServiceDuration(
-    normalizedService.duration,
+  return blocks.map((block, index) =>
+    Array.isArray(block) ? (
+      <Bullets key={index} items={block} />
+    ) : isHeading(block) ? (
+      <p key={index} className="m-0 mt-3 font-semibold first:mt-0">
+        {block}
+      </p>
+    ) : (
+      <p key={index} className="m-0">
+        {block}
+      </p>
+    ),
   );
-  const serviceDescription = normalizedService.description || "";
-  const serviceBenefits = Array.isArray(normalizedService.benefits)
-    ? normalizedService.benefits
-    : [];
-  const isPopular = normalizedService.is_featured || false;
+}
 
-  const bookHref =
-    typeof normalizedService.id === "string" && normalizedService.id.length > 0
-      ? `/book?service=${encodeURIComponent(slug)}`
-      : "/book/new";
-
-  const callHref = `tel:${siteConfig.contact.phone}`;
-  const whatsappHref = buildWhatsAppLink(siteConfig.contact.whatsapp);
-
-  const serviceId =
-    typeof normalizedService.id === "string" && normalizedService.id.length > 0
-      ? normalizedService.id
-      : null;
-
-  const categorySlug =
-    typeof normalizedService.category === "object" &&
-    normalizedService.category &&
-    typeof normalizedService.category.slug === "string"
-      ? normalizedService.category.slug
-      : "";
-
-  const enrichment = getServiceDetailEnrichment(
-    slug,
-    categorySlug,
-    serviceCategory,
+function Bullets({ items }: { items: string[] }) {
+  return (
+    <ul className="m-0 flex list-none flex-col gap-3.5 p-0">
+      {items.map((item) => (
+        <li key={item} className="flex gap-4">
+          <span
+            aria-hidden="true"
+            className="mt-[0.6em] h-2 w-5 shrink-0 rounded-full bg-sand"
+          />
+          <span>{item}</span>
+        </li>
+      ))}
+    </ul>
   );
+}
 
-  const [galleryRows, teamMember, reviewsSummary] = await Promise.all([
-    fetchGalleryForService(serviceId),
-    fetchTeamSpotlight(),
-    fetchReviewsSummary(),
+function Chapters({ items }: { items: CopyPart[] }) {
+  if (items.length === 0) return null;
+
+  return (
+    <section className="egp-wrap flex flex-col gap-2 md:gap-[clamp(27px,3.2vw,49px)] pb-[clamp(38px,4.48vw,67px)]">
+      {items.map((item) => (
+        <Chapter key={item.title} title={item.title}>
+          <Copy items={item.text} />
+        </Chapter>
+      ))}
+    </section>
+  );
+}
+
+export default async function ServicePage({ params }: PageProps) {
+  const { slug } = await params;
+  const category = findCategory(slug);
+
+  if (category) {
+    return (
+      <TreatmentList
+        initialCategory={category.slug}
+        treatments={await getTreatments()}
+      />
+    );
+  }
+
+  const loaded = await loadTreatment(slug);
+
+  if (!loaded) notFound();
+
+  const { treatment, copy } = loaded;
+  const [treatments, record] = await Promise.all([
+    getTreatments(),
+    getServiceRecord(slug),
   ]);
+  const pairs = record ? await getGalleryPairs(4, { id: record.id, slug }) : [];
+  const price = formatPrice(treatment.price, treatment.priceFrom);
+  const isConsultation = slug === FREE_CONSULTATION_SLUG;
+  const bookLabel =
+    treatment.bookable && !isConsultation
+      ? "Book now"
+      : "Book a free consultation";
+  const href = bookingHref(treatment);
+  const [lead, ...about] = copy.intro.length ? copy.intro : [treatment.summary];
 
-  const heroImageUrl =
-    (typeof normalizedService.image_url === "string" &&
-    normalizedService.image_url.trim()
-      ? normalizedService.image_url.trim()
-      : null) ||
-    (galleryRows[0]?.after_image_url ?? null);
+  const glance = [
+    { label: "Price", value: treatment.priceLabel ?? price },
+    { label: "Duration", value: treatment.durationLabel },
+    { label: "Downtime", value: treatment.downtimeLabel },
+    { label: "Results Last", value: treatment.resultsLabel },
+    { label: "Result", value: treatment.resultLabel },
+    { label: "Consultation", value: treatment.consultation },
+  ].filter((item) => item.value);
 
-  const detailsText =
-    typeof normalizedService.details === "string"
-      ? normalizedService.details
-      : "";
-  const detailsMentionsTechnique =
-    /\b(cannula|needle)\b/i.test(detailsText) ||
-    /\b(cannula|needle)\b/i.test(serviceDescription);
+  const tones = ["bg-egp-beige", "bg-paper", "bg-egp-beige-lighter"];
+  const dots = ["bg-ink", "bg-sage", "bg-sand"];
+  const expectIndex = copy.sections.findIndex((section) => section.parts);
+  const expect = copy.sections[expectIndex];
+  const before =
+    expectIndex < 0 ? copy.sections : copy.sections.slice(0, expectIndex);
+  const after = expectIndex < 0 ? [] : copy.sections.slice(expectIndex + 1);
 
-  const pageUrl = canonicalUrl(`/services/${slug}`);
-  const faqJsonLd = buildFaqPageJsonLd(enrichment.faqItems, pageUrl);
+  const related = treatment.related
+    .map((other) => treatments.find((item) => item.slug === other))
+    .filter((item): item is Treatment => Boolean(item))
+    .slice(0, 3);
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: treatment.fullName,
+    description: toMetaDescription(lead),
+    url: canonicalUrl(`/services/${slug}`),
+    provider: { "@type": "MedicalBusiness", name: siteConfig.name },
+    areaServed: "London",
+    offers: {
+      "@type": "Offer",
+      price: treatment.price,
+      priceCurrency: "GBP",
+    },
+  };
 
   return (
     <>
       <script
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(faqJsonLd),
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
         }}
         type="application/ld+json"
       />
-      <div className="relative flex min-h-screen flex-col bg-white pb-[calc(5.5rem+env(safe-area-inset-bottom))] dark:bg-egp-green-darker md:pb-0">
-        <ServiceDetailHeroPremium
-          bookHref={bookHref}
-          callHref={callHref}
-          enrichment={enrichment}
-          imageUrl={heroImageUrl}
-          isPopular={isPopular}
-          requiresConsultation={Boolean(
-            normalizedService.requires_consultation,
+      <section className="egp-panel bg-egp-beige">
+        <div className="mx-auto flex max-w-[1440px] flex-wrap items-stretch gap-y-2">
+          <div className="flex min-w-0 flex-[1_1_560px] flex-col items-start justify-center gap-4 md:gap-5 pr-4 pl-[max(clamp(16px,2.96vw,30px),calc(48.9vw-590px))] py-[clamp(22px,3.2vw,51px)]">
+            <Link
+              className="egp-chip egp-rise -ml-1"
+              href={`/services/${treatment.category}`}
+            >
+              {categoryName(treatment.category)}
+            </Link>
+            <h1
+              className="egp-rise m-0 text-balance text-[clamp(28px,3vw,40px)] font-light leading-[1.02] tracking-[-0.04em]"
+              style={{ "--i": 1 } as React.CSSProperties}
+            >
+              {treatment.name}
+            </h1>
+            {copy.subtitle && (
+              <p
+                className="egp-rise m-0 text-lg font-medium"
+                style={{ "--i": 1 } as React.CSSProperties}
+              >
+                {copy.subtitle}
+              </p>
+            )}
+            <p
+              className="egp-lead egp-rise m-0 max-w-[32em]"
+              style={{ "--i": 2 } as React.CSSProperties}
+            >
+              {lead}
+            </p>
+            <div
+              className="egp-rise mt-2 flex flex-wrap items-center gap-x-6 gap-y-3"
+              style={{ "--i": 3 } as React.CSSProperties}
+            >
+              <Link className="egp-btn" href={href}>
+                {bookLabel}
+              </Link>
+              <p className="m-0 text-base">
+                {treatment.originalPrice != null && (
+                  <s className="mr-2 text-soft">
+                    {formatPrice(treatment.originalPrice)}
+                  </s>
+                )}
+                <strong className="font-semibold">{price}</strong>
+              </p>
+            </div>
+          </div>
+          <div className="min-w-0 flex-[1_1_420px] p-[clamp(10px,1.2vw,18px)]">
+            <div className="egp-contour h-full min-h-[clamp(190px,35.2vw,512px)]">
+              <Image
+                fill
+                priority
+                alt={
+                  record?.image_url
+                    ? treatment.name
+                    : "Treatment room at the EGP clinic"
+                }
+                className="egp-settle object-cover object-[62%_50%]"
+                quality={90}
+                sizes="(min-width: 1000px) 45vw, 100vw"
+                src={record?.image_url || "/images/site/room.jpg"}
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="egp-wrap pt-[clamp(27px,3.2vw,46px)]">
+        <h2 className="sr-only">At a Glance</h2>
+        <dl className="m-0 grid grid-cols-2 gap-2.5 lg:flex">
+          {glance.map((item, index) => (
+            <div
+              key={item.label}
+              className={`min-w-0 flex-1 rounded-3xl p-[clamp(18px,1.63vw,24px)] ${index % 2 ? "bg-paper" : "bg-egp-beige-lighter"} ${index === 0 && glance.length % 2 ? "max-lg:col-span-2" : ""}`}
+              data-reveal="up"
+              data-reveal-delay={index}
+            >
+              <dt className="text-sm text-soft">{item.label}</dt>
+              <dd
+                className={`m-0 mt-2 font-light leading-[1.3] tracking-[-0.02em] ${(item.value ?? "").length > 24 ? "text-base font-normal tracking-normal" : "text-[clamp(17px,1.4vw,20px)]"}`}
+              >
+                {item.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section className="egp-wrap egp-section grid grid-cols-[repeat(auto-fit,minmax(min(100%,420px),1fr))] items-start gap-x-20 gap-y-6 md:gap-y-7">
+        {about.length > 0 && (
+          <div className="flex max-w-[36em] flex-col gap-5 text-[clamp(16px,1.25vw,18px)] leading-[1.7]">
+            <Copy items={about} />
+          </div>
+        )}
+        {copy.benefits.length > 0 && (
+          <div className="rounded-4xl bg-egp-beige p-[clamp(21px,2.52vw,38px)]">
+            <h2 className="egp-h3 m-0 mb-6" data-reveal="up">
+              Benefits
+            </h2>
+            {copy.benefitsLead.map((text) => (
+              <p key={text} className="m-0 mb-5 text-base font-medium">
+                {text}
+              </p>
+            ))}
+            <div className="text-base leading-[1.5]">
+              <Bullets items={copy.benefits} />
+            </div>
+            {copy.benefitsNote.map((text) => (
+              <p key={text} className="mb-0 mt-6 leading-relaxed text-muted">
+                {text}
+              </p>
+            ))}
+          </div>
+        )}
+      </section>
+
+      <Chapters items={before} />
+
+      {expect?.parts && (
+        <section className="egp-wrap egp-section">
+          <h2
+            className="egp-h2 m-0 mb-[clamp(19px,2.22vw,36px)]"
+            data-reveal="up"
+          >
+            {expect.title}
+          </h2>
+          {expect.text.length > 0 && (
+            <div className="mb-6 md:mb-6 flex max-w-[40em] flex-col gap-4 text-base leading-[1.7]">
+              <Copy items={expect.text} />
+            </div>
           )}
-          serviceCategory={serviceCategory}
-          servicePriceDisplay={servicePriceDisplay}
-          serviceTitle={serviceTitle}
-          whatsappHref={whatsappHref}
-        />
+          <div
+            className={`grid gap-3.5 ${expect.parts.length > 2 ? "md:grid-cols-3" : "md:grid-cols-2"}`}
+          >
+            {expect.parts.map((part, index) => (
+              <div
+                key={part.title}
+                className={`rounded-4xl ${tones[index % 3]}`}
+                data-reveal="up"
+                data-reveal-delay={index}
+              >
+                <div className="flex flex-col gap-3.5 p-[clamp(19px,1.78vw,27px)] text-base leading-[1.65]">
+                  <span
+                    aria-hidden="true"
+                    className={`h-3 w-16 rounded-full ${dots[index % 3]}`}
+                  />
+                  <h3 className="m-0 mt-1 text-[22px] font-light leading-[1.2] tracking-[-0.02em]">
+                    {part.title}
+                  </h3>
+                  <Copy items={part.text} />
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
-        <ServiceDetailQuickInfoBar
-          downtimeDays={
-            typeof normalizedService.downtime_days === "number"
-              ? normalizedService.downtime_days
-              : null
-          }
-          enrichment={enrichment}
-          resultsDurationWeeks={
-            typeof normalizedService.results_duration_weeks === "number"
-              ? normalizedService.results_duration_weeks
-              : null
-          }
-          serviceDurationDisplay={serviceDurationDisplay}
-          servicePriceDisplay={servicePriceDisplay}
-        />
+      {pairs.length > 0 && <BeforeAfter pairs={pairs} />}
 
-        <ServiceDetailResultsGallery
-          items={galleryRows}
-          serviceCategoryName={serviceCategory}
-        />
+      <Chapters items={after} />
 
-        <ServiceDetailAboutEditorial
-          benefits={serviceBenefits}
-          description={serviceDescription}
-          details={normalizedService.details ?? null}
-          enrichment={enrichment}
-          serviceTitle={serviceTitle}
-        />
+      <section className="egp-dark egp-panel bg-egp-green text-white">
+        <div className="mx-auto grid max-w-[1240px] gap-x-10 gap-y-5 md:grid-cols-[minmax(180px,1fr)_3fr] px-[clamp(18px,2.96vw,30px)] py-[clamp(35px,4.48vw,67px)]">
+          <div className="flex flex-col items-start gap-5">
+            <h2 className="egp-h2 m-0" data-reveal="up">
+              Our Mission
+            </h2>
+            <Link className="egp-btn-light" href={href}>
+              {bookLabel}
+            </Link>
+          </div>
+          <div className="text-base leading-[1.7] [&>*:last-child]:mb-0 [&>*]:mb-4 lg:columns-2 lg:gap-x-12">
+            <Copy items={mission} />
+          </div>
+        </div>
+      </section>
 
-        <ServiceDetailWhoFor
-          enrichment={enrichment}
-          requiresConsultation={Boolean(
-            normalizedService.requires_consultation,
-          )}
-        />
+      {related.length > 0 && (
+        <section className="egp-wrap egp-section">
+          <h2 className="m-0 mb-6 text-[clamp(20px,1.8vw,24px)] font-light tracking-[-0.03em]">
+            Related Treatments
+          </h2>
+          <ul className="m-0 grid list-none gap-2 p-0 md:grid-cols-3 md:gap-3.5">
+            {related.map((item, index) => (
+              <li key={item.slug} data-reveal="up" data-reveal-delay={index}>
+                <Link
+                  className="flex h-full flex-col gap-2 rounded-3xl bg-egp-beige-lighter p-5 md:p-7 no-underline transition-[transform,background-color] duration-500 ease-egp hover:-translate-y-1 hover:bg-egp-beige"
+                  href={`/services/${item.slug}`}
+                >
+                  <span className="flex justify-between gap-4 text-[17px] font-medium leading-snug md:text-[19px]">
+                    {item.fullName}
+                    <span className="whitespace-nowrap">
+                      {formatPrice(item.price, item.priceFrom)}
+                    </span>
+                  </span>
+                  <span className="line-clamp-2 text-[15px] leading-[1.5] text-muted md:line-clamp-none md:text-base md:leading-[1.55]">
+                    {item.summary}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
-        <ServiceDetailProcessTimeline
-          detailsMentionsTechnique={detailsMentionsTechnique}
-          enrichment={enrichment}
-        />
-
-        <ServiceDetailResultsLongevity
-          aftercare={normalizedService.aftercare ?? null}
-          downtimeDays={
-            typeof normalizedService.downtime_days === "number"
-              ? normalizedService.downtime_days
-              : null
-          }
-          enrichment={enrichment}
-          resultsDurationWeeks={
-            typeof normalizedService.results_duration_weeks === "number"
-              ? normalizedService.results_duration_weeks
-              : null
-          }
-        />
-
-        <ServiceDetailSafetyExpertise
-          enrichment={enrichment}
-          teamMember={teamMember}
-        />
-
-        <ServiceDetailPricingPanel
-          enrichment={enrichment}
-          servicePriceDisplay={servicePriceDisplay}
-        />
-
-        <ServiceDetailExtraInfo
-          aftercare={normalizedService.aftercare ?? null}
-          details={normalizedService.details ?? null}
-          preparation={normalizedService.preparation ?? null}
-        />
-
-        <ServiceDetailFaq items={enrichment.faqItems} />
-
-        <ServiceDetailFinalCta
-          bookHref={bookHref}
-          callHref={callHref}
-          enrichment={enrichment}
-          reviews={reviewsSummary}
-          servicePriceDisplay={servicePriceDisplay}
-          whatsappHref={whatsappHref}
-        />
-
-        <ServiceDetailStickyCta
-          bookHref={bookHref}
-          servicePriceDisplay={servicePriceDisplay}
-        />
-      </div>
+      <TreatmentBar
+        href={href}
+        label="Book"
+        name={treatment.fullName}
+        price={price}
+      />
     </>
   );
 }

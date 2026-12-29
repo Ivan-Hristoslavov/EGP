@@ -1,18 +1,20 @@
 "use client";
 
-import { Button, Card, CardBody, Input } from "@heroui/react";
 import { useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Mail, Lock, ArrowLeft, Shield } from "lucide-react";
+import { ArrowLeft, Eye, EyeOff } from "lucide-react";
 
-import ThemeToggleButton from "../../../components/ThemeToggleButton";
+import ThemeToggleButton from "@/components/ThemeToggleButton";
 
-import { formLayout, inputClassNames } from "@/config/design-system";
-import { textColors, typography } from "@/config/typography";
+const fieldClassName =
+  "h-14 w-full rounded-full border border-gray-300 bg-white px-6 text-[17px] text-ink outline-none transition-shadow focus:border-egp-green focus:ring-2 focus:ring-egp-green/25 dark:border-gray-600 dark:bg-gray-800 dark:text-white dark:focus:border-sand dark:focus:ring-sand/25";
 
 export default function AdminLoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
@@ -60,124 +62,122 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="relative flex min-h-screen flex-col justify-center bg-gradient-to-br from-rose-50 via-pink-50 to-purple-50 py-12 transition-colors duration-500 dark:from-gray-900 dark:via-purple-900 dark:to-gray-800 sm:px-6 lg:px-8">
-      <div className="pointer-events-none absolute inset-0 opacity-5">
-        <div className="absolute left-20 top-20 h-32 w-32 rounded-full bg-rose-500 blur-3xl" />
-        <div className="absolute right-20 top-40 h-24 w-24 rounded-full bg-pink-500 blur-3xl" />
-        <div className="absolute bottom-20 left-1/4 h-16 w-16 rounded-full bg-purple-500 blur-3xl" />
+    <div className="grid min-h-screen bg-paper p-2.5 text-ink dark:bg-gray-950 dark:text-white lg:grid-cols-[1.1fr_1fr]">
+      <div className="relative hidden overflow-hidden rounded-[40px] rounded-br-[220px] lg:block">
+        <Image
+          fill
+          priority
+          alt="The EGP Aesthetics clinic"
+          className="egp-settle object-cover"
+          sizes="55vw"
+          src="/images/site/room.jpg"
+        />
       </div>
 
-      <div className="absolute right-6 top-6 z-10">
-        <ThemeToggleButton />
-      </div>
-
-      <div className="absolute left-6 top-6 z-10">
-        <Button
-          aria-label="Back to home"
-          className="min-h-11"
-          radius="lg"
-          startContent={<ArrowLeft className="h-4 w-4" />}
-          variant="bordered"
-          onPress={() => {
-            window.location.href = "/";
-          }}
-        >
-          Back
-        </Button>
-      </div>
-
-      <div className="relative z-10 mx-auto w-full px-4 sm:max-w-md">
-        <div className="mb-8 text-center">
-          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-rose-500 via-pink-500 to-purple-600 shadow-xl">
-            <Shield className="h-8 w-8 text-white" />
-          </div>
-          <h1
-            className={`font-montserrat ${typography.headingPage} bg-gradient-to-r from-rose-600 via-pink-600 to-purple-600 bg-clip-text text-transparent`}
+      <div className="flex min-h-[calc(100vh-20px)] flex-col">
+        <div className="flex items-center justify-between p-3 sm:p-5">
+          <Link
+            className="flex min-h-[44px] items-center gap-2 rounded-full px-4 transition-colors hover:bg-white dark:hover:bg-gray-800"
+            href="/"
           >
-            EGP Aesthetics
-          </h1>
-          <p
-            className={`font-montserrat mt-2 ${typography.small} ${textColors.muted}`}
-          >
-            Admin Panel Access
-          </p>
+            <ArrowLeft aria-hidden="true" className="h-4 w-4" />
+            Website
+          </Link>
+          <ThemeToggleButton />
         </div>
-
-        <Card className="border border-white/20 bg-white/80 shadow-2xl backdrop-blur-xl dark:border-gray-700/20 dark:bg-gray-800/80 sm:rounded-3xl">
-          <CardBody className="gap-0 px-6 py-8 sm:px-10">
-            <form className={formLayout.sectionGap} onSubmit={handleSubmit}>
-              <Input
-                isRequired
+        <div className="m-auto w-full max-w-[460px] px-4 pb-16 sm:px-6">
+          <Image
+            priority
+            alt="EGP Aesthetics London"
+            className="egp-rise h-7 w-[200px] object-contain object-left dark:hidden"
+            height={91}
+            src="/images/site/logo-black.png"
+            width={652}
+          />
+          <Image
+            priority
+            alt="EGP Aesthetics London"
+            className="egp-rise hidden h-7 w-[200px] object-contain object-left dark:block"
+            height={91}
+            src="/images/site/logo-white.png"
+            width={652}
+          />
+          <h1
+            className="egp-rise m-0 mt-9 text-[clamp(38px,5vw,58px)] font-light leading-none tracking-[-0.04em]"
+            style={{ "--i": 1 } as React.CSSProperties}
+          >
+            Sign in
+          </h1>
+          <form
+            className="egp-rise mt-10 space-y-6"
+            style={{ "--i": 2 } as React.CSSProperties}
+            onSubmit={handleSubmit}
+          >
+            <label className="block">
+              <span className="mb-2 block font-medium">Email</span>
+              <input
+                required
                 autoCapitalize="none"
                 autoComplete="email"
                 autoCorrect="off"
-                classNames={inputClassNames}
-                id="email"
-                inputMode="email"
-                label="Email Address"
+                className={fieldClassName}
                 name="email"
-                placeholder="admin@example.com"
                 spellCheck="false"
-                startContent={
-                  <Mail className="h-5 w-5 shrink-0 text-default-400" />
-                }
                 type="email"
                 value={email}
-                variant="bordered"
-                onValueChange={setEmail}
+                onChange={(event) => setEmail(event.target.value)}
               />
-              <Input
-                isRequired
-                autoCapitalize="none"
-                autoComplete="current-password"
-                autoCorrect="off"
-                classNames={inputClassNames}
-                id="password"
-                label="Password"
-                name="password"
-                placeholder="Enter your password"
-                spellCheck="false"
-                startContent={
-                  <Lock className="h-5 w-5 shrink-0 text-default-400" />
-                }
-                type="password"
-                value={password}
-                variant="bordered"
-                onValueChange={setPassword}
-              />
-
-              {error ? (
-                <div className="rounded-xl border border-danger-200 bg-danger-50 p-3 dark:border-danger-800 dark:bg-danger-900/20">
-                  <p className="text-center text-sm font-medium text-danger-600 dark:text-danger-400">
-                    {error}
-                  </p>
-                </div>
-              ) : null}
-
-              <Button
-                className="min-h-12 w-full font-semibold"
-                color="danger"
-                isLoading={isLoading}
-                radius="lg"
-                type="submit"
-                variant="shadow"
-              >
-                Sign In to Dashboard
-              </Button>
-            </form>
-
-            <div className="mt-8 text-center">
-              <div className="inline-flex items-center rounded-xl border border-primary-200 bg-primary-50 px-4 py-2 dark:border-primary-800 dark:bg-primary-900/20">
-                <Shield className="mr-2 h-4 w-4 text-primary-600 dark:text-primary-400" />
-                <span
-                  className={`text-sm font-medium ${textColors.body} dark:text-primary-300`}
+            </label>
+            <div>
+              <label className="mb-2 block font-medium" htmlFor="password">
+                Password
+              </label>
+              <div className="relative">
+                <input
+                  required
+                  autoCapitalize="none"
+                  autoComplete="current-password"
+                  autoCorrect="off"
+                  className={`${fieldClassName} pr-14`}
+                  id="password"
+                  name="password"
+                  spellCheck="false"
+                  type={showPassword ? "text" : "password"}
+                  value={password}
+                  onChange={(event) => setPassword(event.target.value)}
+                />
+                <button
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                  aria-pressed={showPassword}
+                  className="absolute right-1.5 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full hover:bg-gray-100 dark:hover:bg-gray-700"
+                  type="button"
+                  onClick={() => setShowPassword((shown) => !shown)}
                 >
-                  Secure Admin Access
-                </span>
+                  {showPassword ? (
+                    <EyeOff aria-hidden="true" className="h-5 w-5" />
+                  ) : (
+                    <Eye aria-hidden="true" className="h-5 w-5" />
+                  )}
+                </button>
               </div>
             </div>
-          </CardBody>
-        </Card>
+            {error && (
+              <p
+                className="m-0 rounded-3xl bg-danger-50 px-5 py-3.5 text-danger-700 dark:bg-danger-100 dark:text-danger-800"
+                role="alert"
+              >
+                {error}
+              </p>
+            )}
+            <button
+              className="flex min-h-[56px] w-full items-center justify-center rounded-full bg-ink font-medium text-white transition-[background-color,transform] duration-300 ease-egp hover:bg-egp-green active:scale-[0.98] disabled:opacity-60 dark:bg-sand dark:text-ink dark:hover:bg-egp-beige"
+              disabled={isLoading}
+              type="submit"
+            >
+              {isLoading ? "Signing in..." : "Sign in"}
+            </button>
+          </form>
+        </div>
       </div>
     </div>
   );

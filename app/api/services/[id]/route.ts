@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import { createClient } from "@supabase/supabase-js";
 
 import { requireAdmin } from "@/lib/admin-auth";
+import { supabaseAdmin } from "@/lib/supabase";
 
 export async function PUT(
   request: Request,
@@ -13,10 +13,6 @@ export async function PUT(
 
   try {
     const { id } = await params;
-    const supabase = createClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
-    );
 
     const body = await request.json();
     const {
@@ -40,7 +36,7 @@ export async function PUT(
       discount_group_id,
     } = body;
 
-    const { data: service, error } = await supabase
+    const { data: service, error } = await supabaseAdmin
       .from("services")
       .update({
         ...(category_id && { category_id }),
@@ -95,12 +91,11 @@ export async function DELETE(
 
   try {
     const { id } = await params;
-    const supabase = createClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
-    );
 
-    const { error } = await supabase.from("services").delete().eq("id", id);
+    const { error } = await supabaseAdmin
+      .from("services")
+      .delete()
+      .eq("id", id);
 
     if (error) {
       console.error("Error deleting service:", error);

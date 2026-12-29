@@ -11,7 +11,6 @@ import {
   parseBookingClosedWeekdays,
 } from "@/lib/booking-closed-weekdays";
 
-
 import { requireAdmin } from "@/lib/admin-auth";
 const DAY_KEYS = [
   "sunday",
@@ -243,7 +242,8 @@ export async function PUT(request: NextRequest) {
       if (!Array.isArray(bookingBlackoutRules)) {
         return NextResponse.json(
           {
-            error: "bookingBlackoutRules must be an array of blackout rule objects",
+            error:
+              "bookingBlackoutRules must be an array of blackout rule objects",
           },
           { status: 400 },
         );

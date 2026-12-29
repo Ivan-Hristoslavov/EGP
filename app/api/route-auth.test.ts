@@ -49,7 +49,10 @@ const PRIVATE_GETS = [
 
 function routeFiles(): string[] {
   return (fs.readdirSync(API_DIR, { recursive: true }) as string[])
-    .filter((file) => file.replace(/\\/g, "/").endsWith("/route.ts") || file === "route.ts")
+    .filter(
+      (file) =>
+        file.replace(/\\/g, "/").endsWith("/route.ts") || file === "route.ts",
+    )
     .map((file) => file.replace(/\\/g, "/"));
 }
 
@@ -57,9 +60,9 @@ function handlerSegments(source: string): Record<Method, string | undefined> {
   const found: Array<{ method: Method; start: number }> = [];
 
   for (const method of METHODS) {
-    const match = new RegExp(`export\\s+async\\s+function\\s+${method}\\b`).exec(
-      source,
-    );
+    const match = new RegExp(
+      `export\\s+async\\s+function\\s+${method}\\b`,
+    ).exec(source);
 
     if (match) found.push({ method, start: match.index });
   }

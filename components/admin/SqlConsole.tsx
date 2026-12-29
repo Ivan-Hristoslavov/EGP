@@ -78,14 +78,14 @@ export default function SqlConsole() {
   };
 
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-xl border border-[#e4d9c8] dark:border-gray-700 overflow-hidden">
-      <div className="px-6 py-4 border-b border-[#e4d9c8] dark:border-gray-700 flex items-center justify-between bg-[#f5f1e9] dark:bg-gray-900/60">
+    <div className="bg-white dark:bg-gray-800 rounded-3xl border border-[#e4d9c8] dark:border-gray-700 overflow-hidden">
+      <div className="px-4 sm:px-6 py-4 border-b border-[#e4d9c8] dark:border-gray-700 flex items-center justify-between bg-[#f5f1e9] dark:bg-gray-900/60">
         <div className="flex items-center gap-3">
-          <div className="p-2 rounded-lg bg-[#ddd5c3] dark:bg-gray-800">
+          <div className="p-2 rounded-2xl bg-[#ddd5c3] dark:bg-gray-800">
             <Database className="w-5 h-5 text-[#6b5f4b] dark:text-[#c9c1b0]" />
           </div>
           <div>
-            <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
+            <h3 className="text-lg font-medium text-gray-900 dark:text-white">
               SQL Console
             </h3>
             <p className="text-sm text-gray-600 dark:text-gray-400">
@@ -94,7 +94,7 @@ export default function SqlConsole() {
           </div>
         </div>
         <button
-          className="inline-flex items-center gap-2 px-3 py-2 text-xs font-semibold rounded-lg bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-[#f0ede7] dark:hover:bg-gray-700 transition-colors"
+          className="inline-flex items-center gap-2 px-3 py-2 text-xs font-semibold rounded-full bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-[#f0ede7] dark:hover:bg-gray-700 transition-colors"
           onClick={resetConsole}
         >
           <RotateCcw className="w-4 h-4" />
@@ -102,7 +102,7 @@ export default function SqlConsole() {
         </button>
       </div>
 
-      <div className="px-6 py-4 space-y-4">
+      <div className="px-4 sm:px-6 py-4 space-y-4">
         <div>
           <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
             Sample queries
@@ -111,7 +111,7 @@ export default function SqlConsole() {
             {SAMPLE_QUERIES.map((item) => (
               <button
                 key={item.label}
-                className="flex items-center gap-2 px-3 py-2 text-left text-xs sm:text-sm rounded-lg border border-[#e4d9c8] dark:border-gray-700 hover:bg-[#f5f1e9] dark:hover:bg-gray-700 transition-colors"
+                className="flex items-center gap-2 px-3 py-2 text-left text-xs sm:text-sm rounded-full border border-[#e4d9c8] dark:border-gray-700 hover:bg-[#f5f1e9] dark:hover:bg-gray-700 transition-colors"
                 onClick={() => {
                   setQuery(item.query);
                   setStatus("idle");
@@ -135,7 +135,7 @@ export default function SqlConsole() {
             SQL query
           </label>
           <textarea
-            className="w-full min-h-[140px] rounded-lg border border-[#e4d9c8] dark:border-gray-700 bg-white dark:bg-gray-900 text-sm text-gray-800 dark:text-gray-100 p-3 font-mono focus:ring-2 focus:ring-[#b5ad9d] outline-none"
+            className="w-full min-h-[140px] rounded-2xl border border-[#e4d9c8] dark:border-gray-700 bg-white dark:bg-gray-900 text-sm text-gray-800 dark:text-gray-100 p-3 font-mono focus:ring-2 focus:ring-[#b5ad9d] outline-none"
             id="sql-editor"
             placeholder="SELECT * FROM working_hours;"
             value={query}
@@ -145,7 +145,7 @@ export default function SqlConsole() {
 
         <div className="flex items-center gap-3">
           <button
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-gradient-to-r from-[#CFC4B6] to-[#E6DDD1] text-[#3f3a31] font-semibold text-sm hover:from-[#B8A99A] hover:to-[#D4C9BC] transition-all disabled:opacity-60 disabled:cursor-not-allowed"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-egp-beige hover:bg-sand text-[#3f3a31] font-semibold text-sm transition-all disabled:opacity-60 disabled:cursor-not-allowed"
             disabled={status === "loading"}
             onClick={runQuery}
           >
@@ -164,24 +164,24 @@ export default function SqlConsole() {
           )}
         </div>
 
-        <div className="border border-[#e4d9c8] dark:border-gray-700 rounded-lg bg-[#fdfbf8] dark:bg-gray-900/60 overflow-hidden">
+        <div className="border border-[#e4d9c8] dark:border-gray-700 rounded-3xl bg-[#fdfbf8] dark:bg-gray-900/60 overflow-hidden">
           <div className="px-4 py-2 border-b border-[#e4d9c8] dark:border-gray-700 bg-[#f5f1e9] dark:bg-gray-900/60 text-sm font-semibold text-gray-700 dark:text-gray-300">
             Results
           </div>
           <div className="max-h-72 overflow-auto">
             {status === "loading" && (
-              <div className="flex items-center gap-2 px-4 py-6 text-sm text-gray-600 dark:text-gray-400">
+              <div className="flex items-center gap-2 px-4 py-4 sm:py-6 text-sm text-gray-600 dark:text-gray-400">
                 <div className="w-4 h-4 border-2 border-[#c9c1b0] border-t-transparent rounded-full animate-spin" />
                 Running query...
               </div>
             )}
             {status !== "loading" && result.length === 0 && !errorMessage && (
-              <div className="px-4 py-6 text-sm text-gray-500 dark:text-gray-400">
+              <div className="px-4 py-4 sm:py-6 text-sm text-gray-500 dark:text-gray-400">
                 Run a query to see results here.
               </div>
             )}
             {status === "error" && errorMessage && (
-              <div className="px-4 py-6 text-sm text-[#7f2b27] dark:text-red-200">
+              <div className="px-4 py-4 sm:py-6 text-sm text-[#7f2b27] dark:text-red-200">
                 {errorMessage}
               </div>
             )}

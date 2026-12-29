@@ -1,0 +1,1746 @@
+[
+ {
+  "slug": "deep-hydra-detox-facial",
+  "name": "Deep Hydro Detox",
+  "fullName": "Deep Hydro Detox",
+  "category": "face",
+  "price": 210.0,
+  "priceFrom": false,
+  "priceLabel": "£210",
+  "duration": 75,
+  "durationLabel": "1 hour 15 minutes",
+  "downtimeDays": 0,
+  "downtimeLabel": "None",
+  "resultsLabel": "2+ weeks",
+  "resultLabel": null,
+  "consultation": "Recommended",
+  "summary": "Our Deep Hydro Detox Facial is a luxurious, multi-step treatment designed to deeply cleanse, exfoliate and replenish the skin, restoring hydration and a naturally radiant complexion.",
+  "keywords": [
+   "dehydrat",
+   "dull",
+   "glow",
+   "hydration"
+  ],
+  "related": [
+   "injectable-mesotherapy",
+   "nctf-under-eye-skin-booster",
+   "profhilo"
+  ]
+ },
+ {
+  "slug": "digital-skin-analysis-consultation",
+  "name": "Digital Skin Analysis and Consultation",
+  "fullName": "Digital Skin Analysis and Consultation",
+  "category": "face",
+  "price": 50.0,
+  "priceFrom": false,
+  "priceLabel": "£50 (fully redeemable against any treatment booked at the clinic)",
+  "duration": 45,
+  "durationLabel": "45 minutes",
+  "downtimeDays": 0,
+  "downtimeLabel": "None",
+  "resultsLabel": null,
+  "resultLabel": null,
+  "consultation": null,
+  "summary": "Understanding your skin is the first step towards achieving healthier skin and more effective treatment results.",
+  "keywords": [
+   "dehydrat",
+   "hydration",
+   "pigmentation",
+   "pores",
+   "sun damage"
+  ],
+  "related": [
+   "injectable-mesotherapy",
+   "deep-hydra-detox-facial",
+   "jalupro-young-eye"
+  ]
+ },
+ {
+  "slug": "skin-boosters",
+  "name": "Facial Skin Booster",
+  "fullName": "Facial Skin Booster",
+  "category": "face",
+  "price": 390.0,
+  "priceFrom": false,
+  "priceLabel": "£390",
+  "duration": 30,
+  "durationLabel": "30 minutes",
+  "downtimeDays": 1,
+  "downtimeLabel": "1 day",
+  "resultsLabel": "12+ weeks",
+  "resultLabel": null,
+  "consultation": null,
+  "summary": "Our Facial Skin Booster is an advanced injectable treatment designed to deeply hydrate, revitalise and improve overall skin quality, restoring a smoother, firmer and more radiant complexion without changing your natural facial features.",
+  "keywords": [
+   "dehydrat",
+   "fine lines",
+   "glow",
+   "volume"
+  ],
+  "related": [
+   "profhilo",
+   "injectable-mesotherapy",
+   "nctf-under-eye-skin-booster"
+  ]
+ },
+ {
+  "slug": "free-discovery-consultation",
+  "name": "Free Discovery Consultation (Video or Face-to-Face)",
+  "fullName": "Free Discovery Consultation (Video or Face-to-Face)",
+  "category": "face",
+  "price": 0.0,
+  "priceFrom": false,
+  "priceLabel": "Complimentary",
+  "duration": 15,
+  "durationLabel": "15 minutes",
+  "downtimeDays": 0,
+  "downtimeLabel": "None",
+  "resultsLabel": null,
+  "resultLabel": null,
+  "consultation": null,
+  "summary": "Your aesthetic journey begins with a conversation.",
+  "keywords": [],
+  "related": [
+   "deep-hydra-detox-facial",
+   "digital-skin-analysis-consultation",
+   "skin-boosters"
+  ]
+ },
+ {
+  "slug": "injectable-mesotherapy",
+  "name": "Injectable Mesotherapy",
+  "fullName": "Injectable Mesotherapy",
+  "category": "face",
+  "price": 220.0,
+  "priceFrom": false,
+  "priceLabel": "£220",
+  "duration": 45,
+  "durationLabel": "45 minutes",
+  "downtimeDays": 1,
+  "downtimeLabel": "1 day",
+  "resultsLabel": "8+ weeks",
+  "resultLabel": null,
+  "consultation": "Recommended",
+  "summary": "Our Injectable Mesotherapy treatment is a personalised skin rejuvenation procedure designed to restore hydration, improve skin quality and support a healthier, more radiant complexion.",
+  "keywords": [
+   "dehydrat",
+   "dull",
+   "fine lines",
+   "hydration",
+   "pigmentation",
+   "volume"
+  ],
+  "related": [
+   "nctf-under-eye-skin-booster",
+   "profhilo-two-sessions",
+   "profhilo"
+  ]
+ },
+ {
+  "slug": "jalupro-young-eye",
+  "name": "Jalupro Young Eye (3 Sessions Recommended)",
+  "fullName": "Jalupro Young Eye (3 Sessions Recommended)",
+  "category": "face",
+  "price": 159.0,
+  "priceFrom": false,
+  "priceLabel": "£159",
+  "duration": 30,
+  "durationLabel": "30 minutes",
+  "downtimeDays": 0,
+  "downtimeLabel": null,
+  "resultsLabel": null,
+  "resultLabel": null,
+  "consultation": "Required",
+  "summary": "Our Jalupro Young Eye treatment is an advanced injectable skin booster designed to rejuvenate the delicate eye area, improving hydration, firmness and overall skin quality for a fresher, more rested appearance.",
+  "keywords": [
+   "crow",
+   "dark circle",
+   "dehydrat",
+   "fine lines",
+   "hydration",
+   "laxity",
+   "under eye",
+   "under-eye"
+  ],
+  "related": [
+   "exosomes-face",
+   "prp-face",
+   "prp-under-eye",
+   "profhilo",
+   "injectable-mesotherapy",
+   "microneedling-facial"
+  ]
+ },
+ {
+  "slug": "julaine",
+  "name": "JULÄINE™",
+  "fullName": "JULÄINE™",
+  "category": "face",
+  "price": 950.0,
+  "priceFrom": false,
+  "priceLabel": "£950",
+  "duration": 90,
+  "durationLabel": "1 hour 30 minutes",
+  "downtimeDays": 0,
+  "downtimeLabel": null,
+  "resultsLabel": null,
+  "resultLabel": null,
+  "consultation": "Required",
+  "summary": "JULÄINE™ by Nordberg Medical is an advanced regenerative injectable designed to support your skin's natural collagen production, helping improve firmness, structure and overall skin quality through gradual, natural-looking rejuvenation.",
+  "keywords": [
+   "volume",
+   "wrinkle"
+  ],
+  "related": [
+   "sculptra-face",
+   "skin-boosters",
+   "injectable-mesotherapy"
+  ]
+ },
+ {
+  "slug": "medical-skin-peels",
+  "name": "Medical Skin Peel",
+  "fullName": "Medical Skin Peel",
+  "category": "face",
+  "price": 200.0,
+  "priceFrom": false,
+  "priceLabel": "£200",
+  "duration": 45,
+  "durationLabel": "45 minutes",
+  "downtimeDays": 3,
+  "downtimeLabel": "3 days",
+  "resultsLabel": "8+ weeks",
+  "resultLabel": null,
+  "consultation": "Required",
+  "summary": "Our Medical Skin Peel is a professional, medical-grade exfoliating treatment designed to renew the skin, improve its texture and restore a clearer, more radiant complexion.",
+  "keywords": [
+   "dull",
+   "pigmentation"
+  ],
+  "related": [
+   "injectable-mesotherapy",
+   "prx-peel",
+   "deep-hydra-detox-facial"
+  ]
+ },
+ {
+  "slug": "microneedling-facial",
+  "name": "Microneedling Facial",
+  "fullName": "Microneedling Facial",
+  "category": "face",
+  "price": 200.0,
+  "priceFrom": false,
+  "priceLabel": "£200",
+  "duration": 90,
+  "durationLabel": "1 hour 30 minutes",
+  "downtimeDays": 3,
+  "downtimeLabel": "3 days",
+  "resultsLabel": "12+ weeks",
+  "resultLabel": null,
+  "consultation": "Required",
+  "summary": "Our Microneedling Facial is an advanced skin rejuvenation treatment designed to stimulate your skin's natural repair processes, encouraging collagen production and improving overall skin texture, firmness and quality.",
+  "keywords": [
+   "acne",
+   "fine lines",
+   "pigmentation",
+   "pores",
+   "scar"
+  ],
+  "related": [
+   "picosure-face",
+   "picosure-face-course-of-six",
+   "polynucleotides-face"
+  ]
+ },
+ {
+  "slug": "nctf-under-eye-skin-booster",
+  "name": "NCTF Bright Eye Booster",
+  "fullName": "NCTF Bright Eye Booster",
+  "category": "face",
+  "price": 159.0,
+  "priceFrom": false,
+  "priceLabel": "£159",
+  "duration": 30,
+  "durationLabel": "30 minutes",
+  "downtimeDays": 1,
+  "downtimeLabel": "1 day",
+  "resultsLabel": "12+ weeks",
+  "resultLabel": null,
+  "consultation": "Recommended",
+  "summary": "Our NCTF Bright Eye Booster is an advanced skin revitalisation treatment designed to hydrate, nourish and refresh the delicate under-eye area, helping restore a smoother, brighter and more rested appearance.",
+  "keywords": [
+   "dehydrat",
+   "dull",
+   "fine lines",
+   "hydration",
+   "under eye",
+   "under-eye",
+   "volume"
+  ],
+  "related": [
+   "injectable-mesotherapy",
+   "jalupro-young-eye",
+   "profhilo-two-sessions"
+  ]
+ },
+ {
+  "slug": "polynucleotides-face",
+  "name": "Polynucleotides (PDRN)",
+  "fullName": "Polynucleotides (PDRN)",
+  "category": "face",
+  "price": 390.0,
+  "priceFrom": false,
+  "priceLabel": "£390",
+  "duration": 60,
+  "durationLabel": "1 hour",
+  "downtimeDays": 2,
+  "downtimeLabel": "2 days",
+  "resultsLabel": "36+ weeks",
+  "resultLabel": null,
+  "consultation": "Required",
+  "summary": "Our Polynucleotide treatment is an advanced regenerative injectable designed to improve skin quality, support natural repair processes and restore a smoother, firmer and more youthful-looking complexion.",
+  "keywords": [
+   "fine lines",
+   "pigmentation",
+   "scar",
+   "under eye",
+   "under-eye"
+  ],
+  "related": [
+   "jalupro-young-eye",
+   "microneedling-facial",
+   "nctf-under-eye-skin-booster"
+  ]
+ },
+ {
+  "slug": "profhilo-two-sessions",
+  "name": "Profhilo — Two Sessions",
+  "fullName": "Profhilo — Two Sessions",
+  "category": "face",
+  "price": 690.0,
+  "priceFrom": false,
+  "priceLabel": "£690 (two sessions)",
+  "duration": 45,
+  "durationLabel": "45 minutes per session",
+  "downtimeDays": 0,
+  "downtimeLabel": null,
+  "resultsLabel": null,
+  "resultLabel": null,
+  "consultation": "Required",
+  "summary": "Experience the full Profhilo® treatment protocol with two sessions, spaced approximately four weeks apart, designed to progressively improve skin hydration, firmness, elasticity and radiance.",
+  "keywords": [
+   "dehydrat",
+   "fine lines",
+   "hydration",
+   "laxity",
+   "volume"
+  ],
+  "related": [
+   "profhilo",
+   "injectable-mesotherapy",
+   "jalupro-young-eye"
+  ]
+ },
+ {
+  "slug": "prp-under-eye",
+  "name": "PRP/PRF Under Eye Treatment",
+  "fullName": "PRP/PRF Under Eye Treatment",
+  "category": "face",
+  "price": 290.0,
+  "priceFrom": false,
+  "priceLabel": "£290",
+  "duration": 60,
+  "durationLabel": "1 hour",
+  "downtimeDays": 0,
+  "downtimeLabel": null,
+  "resultsLabel": null,
+  "resultLabel": null,
+  "consultation": "Required",
+  "summary": "Our PRP/PRF Under Eye Treatment is a targeted regenerative treatment designed to improve the appearance of dark circles, crepey skin and early hollowing beneath the eyes.",
+  "keywords": [
+   "dark circle",
+   "fine lines",
+   "under eye",
+   "under-eye"
+  ],
+  "related": [
+   "prp-face",
+   "exosomes-face",
+   "microneedling-facial",
+   "deep-cleansing-facial"
+  ]
+ },
+ {
+  "slug": "prx-peel",
+  "name": "PRX Peel",
+  "fullName": "PRX Peel",
+  "category": "face",
+  "price": 250.0,
+  "priceFrom": false,
+  "priceLabel": "£250",
+  "duration": 45,
+  "durationLabel": "45 minutes",
+  "downtimeDays": 0,
+  "downtimeLabel": null,
+  "resultsLabel": null,
+  "resultLabel": null,
+  "consultation": "Required",
+  "summary": "Our PRX Peel is an advanced bio-revitalising treatment designed to improve skin firmness, texture and radiance without the visible peeling typically associated with traditional chemical peels.",
+  "keywords": [
+   "dull",
+   "fine lines",
+   "pigmentation"
+  ],
+  "related": [
+   "injectable-mesotherapy",
+   "medical-skin-peels",
+   "microneedling-facial"
+  ]
+ },
+ {
+  "slug": "deep-cleansing-facial",
+  "name": "Signature Deep Cleansing Facial",
+  "fullName": "Signature Deep Cleansing Facial",
+  "category": "face",
+  "price": 170.0,
+  "priceFrom": false,
+  "priceLabel": "£170",
+  "duration": 60,
+  "durationLabel": "1 hour",
+  "downtimeDays": 3,
+  "downtimeLabel": "Up to 3 days",
+  "resultsLabel": "6+ weeks",
+  "resultLabel": null,
+  "consultation": "Recommended",
+  "summary": "Our Signature Deep Cleansing Facial is a comprehensive treatment designed to deeply cleanse congested pores, remove impurities and restore clearer, smoother and healthier-looking skin.",
+  "keywords": [
+   "dull",
+   "pores"
+  ],
+  "related": [
+   "deep-hydra-detox-facial",
+   "digital-skin-analysis-consultation",
+   "injectable-mesotherapy"
+  ]
+ },
+ {
+  "slug": "exosomes-face",
+  "name": "Exosomes Therapy",
+  "fullName": "Exosomes Therapy",
+  "category": "face",
+  "price": 650.0,
+  "priceFrom": false,
+  "priceLabel": null,
+  "duration": 90,
+  "durationLabel": "90 minutes",
+  "downtimeDays": 2,
+  "downtimeLabel": "Two days",
+  "resultsLabel": "36 weeks or longer",
+  "resultLabel": null,
+  "consultation": "Required",
+  "summary": "Autologous Exosomes Therapy represents one of the most advanced approaches in modern regenerative aesthetics.",
+  "keywords": [
+   "fine lines",
+   "hydration"
+  ],
+  "related": [
+   "injectable-mesotherapy",
+   "jalupro-young-eye",
+   "nctf-under-eye-skin-booster"
+  ]
+ },
+ {
+  "slug": "profhilo",
+  "name": "Profhilo® — One Session",
+  "fullName": "Profhilo® — One Session",
+  "category": "face",
+  "price": 390.0,
+  "priceFrom": false,
+  "priceLabel": null,
+  "duration": 45,
+  "durationLabel": "30–45 minutes",
+  "downtimeDays": 0,
+  "downtimeLabel": "Generally minimal",
+  "resultsLabel": null,
+  "resultLabel": null,
+  "consultation": "Required",
+  "summary": "Profhilo® is an advanced injectable treatment that restores deep hydration and improves skin firmness, elasticity and radiance.",
+  "keywords": [
+   "dehydrat",
+   "fine lines",
+   "glow",
+   "hydration",
+   "laxity",
+   "volume"
+  ],
+  "related": [
+   "profhilo-two-sessions",
+   "skin-boosters",
+   "polynucleotides-face"
+  ]
+ },
+ {
+  "slug": "prp-face",
+  "name": "PRP/PRF Plasma Facial",
+  "fullName": "PRP/PRF Plasma Facial",
+  "category": "face",
+  "price": 480.0,
+  "priceFrom": false,
+  "priceLabel": null,
+  "duration": 90,
+  "durationLabel": "90 minutes",
+  "downtimeDays": 1,
+  "downtimeLabel": "One day",
+  "resultsLabel": "12 weeks or longer",
+  "resultLabel": null,
+  "consultation": "Required",
+  "summary": "A plasma facial, sometimes known as a “vampire facial”, is one of the most efficient treatments for advanced skincare and long-lasting rejuvenation.",
+  "keywords": [
+   "fine lines"
+  ],
+  "related": [
+   "skin-boosters",
+   "injectable-mesotherapy",
+   "jalupro-young-eye"
+  ]
+ },
+ {
+  "slug": "sculptra-face",
+  "name": "Sculptra® Collagen Biostimulator",
+  "fullName": "Sculptra® Collagen Biostimulator",
+  "category": "face",
+  "price": 950.0,
+  "priceFrom": false,
+  "priceLabel": null,
+  "duration": 90,
+  "durationLabel": "60–90 minutes",
+  "downtimeDays": 0,
+  "downtimeLabel": "Generally minimal",
+  "resultsLabel": null,
+  "resultLabel": null,
+  "consultation": "Required",
+  "summary": "Sculptra® is an advanced, premium injectable treatment that helps restore youthful fullness, firmness and skin quality by stimulating your body’s own collagen production.",
+  "keywords": [
+   "volume",
+   "wrinkle"
+  ],
+  "related": [
+   "julaine",
+   "skin-boosters",
+   "injectable-mesotherapy"
+  ]
+ },
+ {
+  "slug": "3-step-under-eye-signature-treatment",
+  "name": "Three-Step Signature Under-Eye Treatment",
+  "fullName": "Three-Step Signature Under-Eye Treatment",
+  "category": "face",
+  "price": 390.0,
+  "priceFrom": false,
+  "priceLabel": null,
+  "duration": 60,
+  "durationLabel": "One hour",
+  "downtimeDays": 2,
+  "downtimeLabel": "Two days",
+  "resultsLabel": "12 weeks or longer",
+  "resultLabel": null,
+  "consultation": "Required",
+  "summary": "Our Three-Step Signature Under-Eye Treatment brings together three complementary approaches to refresh tired-looking eyes: supporting skin renewal, addressing hollowness and restoring brightness.",
+  "keywords": [
+   "hydration",
+   "pigmentation",
+   "under eye",
+   "under-eye"
+  ],
+  "related": [
+   "jalupro-young-eye",
+   "nctf-under-eye-skin-booster",
+   "polynucleotides-face"
+  ]
+ },
+ {
+  "slug": "anti-wrinkle-one-area",
+  "name": "1 Area",
+  "fullName": "1 Area – Anti-Wrinkle Injections",
+  "category": "anti-wrinkle",
+  "price": 199.0,
+  "priceFrom": false,
+  "priceLabel": "£199",
+  "duration": 30,
+  "durationLabel": "30 minutes",
+  "downtimeDays": 0,
+  "downtimeLabel": "None",
+  "resultsLabel": "12+ weeks",
+  "resultLabel": null,
+  "consultation": "Required",
+  "summary": "This targeted anti-wrinkle treatment focuses on a single area of the face, using precise, individually determined doses to relax the muscular activity that contributes to expression lines.",
+  "keywords": [
+   "botox",
+   "forehead",
+   "frown",
+   "wrinkle"
+  ],
+  "related": [
+   "anti-wrinkle-two-areas",
+   "anti-wrinkle-injections",
+   "custom-anti-wrinkle-injections"
+  ]
+ },
+ {
+  "slug": "anti-wrinkle-two-areas",
+  "name": "2 Areas",
+  "fullName": "2 Areas – Anti-Wrinkle Injections",
+  "category": "anti-wrinkle",
+  "price": 279.0,
+  "priceFrom": false,
+  "priceLabel": "£279",
+  "duration": 30,
+  "durationLabel": "30 minutes",
+  "downtimeDays": 0,
+  "downtimeLabel": "None",
+  "resultsLabel": "12+ weeks",
+  "resultLabel": null,
+  "consultation": "Required",
+  "summary": "This targeted anti-wrinkle treatment focuses on two areas of the face, using precise, individually determined doses to relax the muscular activity that contributes to expression lines.",
+  "keywords": [
+   "botox",
+   "forehead",
+   "frown",
+   "wrinkle"
+  ],
+  "related": [
+   "anti-wrinkle-one-area",
+   "anti-wrinkle-injections",
+   "custom-anti-wrinkle-injections"
+  ]
+ },
+ {
+  "slug": "anti-wrinkle-injections",
+  "name": "3 Areas",
+  "fullName": "3 Areas – Anti-Wrinkle Injections",
+  "category": "anti-wrinkle",
+  "price": 329.0,
+  "priceFrom": false,
+  "priceLabel": "£329",
+  "duration": 30,
+  "durationLabel": "30 minutes",
+  "downtimeDays": 0,
+  "downtimeLabel": "None",
+  "resultsLabel": "36+ weeks",
+  "resultLabel": null,
+  "consultation": "Required",
+  "summary": "This targeted anti-wrinkle treatment focuses on three areas of the face, using precise, individually determined doses to relax the muscular activity that contributes to expression lines.",
+  "keywords": [
+   "botox",
+   "forehead",
+   "frown",
+   "wrinkle"
+  ],
+  "related": [
+   "anti-wrinkle-one-area",
+   "anti-wrinkle-two-areas",
+   "custom-anti-wrinkle-injections"
+  ]
+ },
+ {
+  "slug": "baby-botox",
+  "name": "Baby Botox",
+  "fullName": "Baby Botox",
+  "category": "anti-wrinkle",
+  "price": 199.0,
+  "priceFrom": false,
+  "priceLabel": "£199",
+  "duration": 30,
+  "durationLabel": "30 minutes",
+  "downtimeDays": 0,
+  "downtimeLabel": "Minimal",
+  "resultsLabel": "4–6 months",
+  "resultLabel": null,
+  "consultation": "Required",
+  "summary": "Baby Botox is a micro-dosed anti-wrinkle treatment that uses smaller quantities of botulinum toxin across the upper face to soften fine expression lines while maintaining natural facial movement.",
+  "keywords": [
+   "botox",
+   "fine lines",
+   "wrinkle"
+  ],
+  "related": [
+   "anti-wrinkle-one-area",
+   "anti-wrinkle-two-areas",
+   "anti-wrinkle-injections"
+  ]
+ },
+ {
+  "slug": "bruxism-grinding",
+  "name": "Bruxism / Teeth Grinding",
+  "fullName": "Bruxism / Teeth Grinding",
+  "category": "anti-wrinkle",
+  "price": 329.0,
+  "priceFrom": false,
+  "priceLabel": "£329",
+  "duration": 30,
+  "durationLabel": "30 minutes",
+  "downtimeDays": 0,
+  "downtimeLabel": "None",
+  "resultsLabel": "12+ weeks",
+  "resultLabel": null,
+  "consultation": "Required",
+  "summary": "Bruxism is the involuntary grinding or clenching of the teeth, which can contribute to excessive jaw tension, discomfort, headaches and neck pain.",
+  "keywords": [
+   "botox",
+   "headache",
+   "wrinkle"
+  ],
+  "related": [
+   "anti-wrinkle-one-area",
+   "anti-wrinkle-two-areas",
+   "anti-wrinkle-injections"
+  ]
+ },
+ {
+  "slug": "custom-anti-wrinkle-injections",
+  "name": "Custom Anti-Wrinkle Injections",
+  "fullName": "Custom Anti-Wrinkle Injections",
+  "category": "anti-wrinkle",
+  "price": 199.0,
+  "priceFrom": true,
+  "priceLabel": "From £199",
+  "duration": 30,
+  "durationLabel": "15–30 minutes",
+  "downtimeDays": 0,
+  "downtimeLabel": "Generally minimal, with mild redness at injection points for 15–30 minutes",
+  "resultsLabel": null,
+  "resultLabel": "Individualised treatment to address expression lines and muscular tension",
+  "consultation": "Required",
+  "summary": "Anti-wrinkle injections planned around your own expressions: precise doses that relax the muscle activity behind unwanted lines while your face keeps its character.",
+  "keywords": [
+   "botox",
+   "crow",
+   "forehead",
+   "frown",
+   "wrinkle"
+  ],
+  "related": [
+   "anti-wrinkle-one-area",
+   "anti-wrinkle-two-areas",
+   "anti-wrinkle-injections"
+  ]
+ },
+ {
+  "slug": "gummy-smile",
+  "name": "Gummy Smile",
+  "fullName": "Gummy Smile",
+  "category": "anti-wrinkle",
+  "price": 179.0,
+  "priceFrom": false,
+  "priceLabel": "£179",
+  "duration": 15,
+  "durationLabel": "15 minutes",
+  "downtimeDays": 0,
+  "downtimeLabel": "None",
+  "resultsLabel": "12+ weeks",
+  "resultLabel": null,
+  "consultation": "Required",
+  "summary": "Gummy Smile is a targeted injectable treatment designed to reduce excessive gum exposure when smiling, creating a more balanced relationship between the upper lip, teeth and gums.",
+  "keywords": [
+   "botox",
+   "wrinkle"
+  ],
+  "related": [
+   "anti-wrinkle-one-area",
+   "anti-wrinkle-two-areas",
+   "anti-wrinkle-injections"
+  ]
+ },
+ {
+  "slug": "jaw-slimming",
+  "name": "Jawline Slimming (With Botulinum Toxin)",
+  "fullName": "Jawline Slimming (With Botulinum Toxin)",
+  "category": "anti-wrinkle",
+  "price": 279.0,
+  "priceFrom": false,
+  "priceLabel": "£279",
+  "duration": 30,
+  "durationLabel": "30 minutes",
+  "downtimeDays": 0,
+  "downtimeLabel": "None",
+  "resultsLabel": "12+ weeks",
+  "resultLabel": null,
+  "consultation": "Required",
+  "summary": "Jawline Slimming is a targeted injectable treatment designed to refine the contours of the lower face, creating a softer, slimmer jawline and more balanced facial proportions.",
+  "keywords": [
+   "botox",
+   "wrinkle"
+  ],
+  "related": [
+   "anti-wrinkle-one-area",
+   "anti-wrinkle-two-areas",
+   "anti-wrinkle-injections"
+  ]
+ },
+ {
+  "slug": "lip-flip",
+  "name": "Lip Flip",
+  "fullName": "Lip Flip",
+  "category": "anti-wrinkle",
+  "price": 179.0,
+  "priceFrom": false,
+  "priceLabel": "£179",
+  "duration": 15,
+  "durationLabel": "15 minutes",
+  "downtimeDays": 0,
+  "downtimeLabel": "Minimal",
+  "resultsLabel": "8–12 weeks",
+  "resultLabel": null,
+  "consultation": "Required",
+  "summary": "The Lip Flip is a targeted injectable treatment that uses small doses of botulinum toxin to relax selected muscles around the upper lip, allowing it to roll gently outwards and reveal more of its natural fullness.",
+  "keywords": [
+   "botox",
+   "lips",
+   "volume",
+   "wrinkle"
+  ],
+  "related": [
+   "nose-slimming",
+   "anti-wrinkle-one-area",
+   "anti-wrinkle-two-areas"
+  ]
+ },
+ {
+  "slug": "neck-lift",
+  "name": "Neck Lift",
+  "fullName": "Neck Lift",
+  "category": "anti-wrinkle",
+  "price": 329.0,
+  "priceFrom": false,
+  "priceLabel": "£329",
+  "duration": 30,
+  "durationLabel": "30 minutes",
+  "downtimeDays": 0,
+  "downtimeLabel": "None",
+  "resultsLabel": "12+ weeks",
+  "resultLabel": null,
+  "consultation": "Required",
+  "summary": "The Neck Lift is a targeted injectable treatment designed to soften prominent neck bands and wrinkles, improve jawline definition and create a smoother, naturally lifted appearance.",
+  "keywords": [
+   "botox",
+   "wrinkle"
+  ],
+  "related": [
+   "anti-wrinkle-one-area",
+   "anti-wrinkle-two-areas",
+   "anti-wrinkle-injections"
+  ]
+ },
+ {
+  "slug": "nose-slimming",
+  "name": "Nose Slimming",
+  "fullName": "Nose Slimming",
+  "category": "anti-wrinkle",
+  "price": 179.0,
+  "priceFrom": false,
+  "priceLabel": "£179",
+  "duration": 15,
+  "durationLabel": "15 minutes",
+  "downtimeDays": 0,
+  "downtimeLabel": "Minimal",
+  "resultsLabel": "12+ weeks",
+  "resultLabel": null,
+  "consultation": "Required",
+  "summary": "Nose Slimming is a targeted injectable treatment designed to soften the downward movement of the nasal tip, creating a subtly lifted appearance and enhancing the natural proportions of the nose.",
+  "keywords": [
+   "botox",
+   "volume",
+   "wrinkle"
+  ],
+  "related": [
+   "lip-flip",
+   "anti-wrinkle-one-area",
+   "anti-wrinkle-two-areas"
+  ]
+ },
+ {
+  "slug": "pebble-chin",
+  "name": "Pebble Chin",
+  "fullName": "Pebble Chin",
+  "category": "anti-wrinkle",
+  "price": 179.0,
+  "priceFrom": false,
+  "priceLabel": "£179",
+  "duration": 15,
+  "durationLabel": "15 minutes",
+  "downtimeDays": 0,
+  "downtimeLabel": "None",
+  "resultsLabel": "12+ weeks",
+  "resultLabel": null,
+  "consultation": "Required",
+  "summary": "Pebble Chin is a targeted injectable treatment designed to smooth the dimpled, uneven appearance of the chin by relaxing the underlying muscle activity responsible for this texture.",
+  "keywords": [
+   "botox",
+   "wrinkle"
+  ],
+  "related": [
+   "anti-wrinkle-one-area",
+   "anti-wrinkle-two-areas",
+   "anti-wrinkle-injections"
+  ]
+ },
+ {
+  "slug": "cheek-mid-face-filler",
+  "name": "Cheek & Mid-Face Filler",
+  "fullName": "Cheek & Mid-Face Filler",
+  "category": "fillers",
+  "price": 450.0,
+  "priceFrom": false,
+  "priceLabel": "£450",
+  "duration": 45,
+  "durationLabel": "45 minutes",
+  "downtimeDays": 2,
+  "downtimeLabel": "2 days",
+  "resultsLabel": "82+ weeks",
+  "resultLabel": null,
+  "consultation": "Required",
+  "summary": "Cheek and mid-face fillers are an injectable treatment designed to restore lost facial volume, enhance cheek contours and improve the overall balance and proportions of the face.",
+  "keywords": [
+   "volume"
+  ],
+  "related": [
+   "5-point-facelift",
+   "dermal-fillers-cheeks",
+   "filler-marionette-lines"
+  ]
+ },
+ {
+  "slug": "5-point-facelift",
+  "name": "5 Points Non-Surgical Face Lift",
+  "fullName": "5 Points Non-Surgical Face Lift",
+  "category": "fillers",
+  "price": 1050.0,
+  "priceFrom": false,
+  "priceLabel": "£1,050",
+  "duration": 120,
+  "durationLabel": "60–120 minutes",
+  "downtimeDays": 0,
+  "downtimeLabel": "Minimal, with mild swelling or bruising for 24–48 hours",
+  "resultsLabel": "Up to 18 months",
+  "resultLabel": null,
+  "consultation": "Required",
+  "summary": "The 5-Point Non-Surgical Facelift is an advanced aesthetic treatment designed to restore facial harmony and create a naturally refreshed, lifted appearance without surgery.",
+  "keywords": [
+   "volume"
+  ],
+  "related": [
+   "cheek-mid-face-filler",
+   "dermal-fillers-cheeks",
+   "filler-marionette-lines"
+  ]
+ },
+ {
+  "slug": "chin-filler",
+  "name": "Chin Filler",
+  "fullName": "Chin Filler",
+  "category": "fillers",
+  "price": 290.0,
+  "priceFrom": false,
+  "priceLabel": "£290",
+  "duration": 30,
+  "durationLabel": "30 minutes",
+  "downtimeDays": 2,
+  "downtimeLabel": "2 days",
+  "resultsLabel": "52+ weeks",
+  "resultLabel": null,
+  "consultation": "Required",
+  "summary": "Chin filler is an injectable treatment designed to enhance chin definition, improve projection and create more balanced facial proportions.",
+  "keywords": [],
+  "related": [
+   "cheek-mid-face-filler",
+   "5-point-facelift",
+   "dermal-fillers-cheeks"
+  ]
+ },
+ {
+  "slug": "dermal-fillers-cheeks",
+  "name": "Dermal Fillers - Cheeks",
+  "fullName": "Dermal Fillers - Cheeks",
+  "category": "fillers",
+  "price": 390.0,
+  "priceFrom": false,
+  "priceLabel": "£390",
+  "duration": 45,
+  "durationLabel": "45 minutes",
+  "downtimeDays": 2,
+  "downtimeLabel": "2 days",
+  "resultsLabel": "52+ weeks",
+  "resultLabel": null,
+  "consultation": "Required",
+  "summary": "Cheek fillers are an injectable treatment designed to restore volume, enhance cheekbone definition and improve the natural contours of the cheeks.",
+  "keywords": [
+   "volume"
+  ],
+  "related": [
+   "cheek-mid-face-filler",
+   "5-point-facelift",
+   "filler-marionette-lines"
+  ]
+ },
+ {
+  "slug": "filler-dissolving",
+  "name": "Filler Dissolving",
+  "fullName": "Filler Dissolving",
+  "category": "fillers",
+  "price": 150.0,
+  "priceFrom": false,
+  "priceLabel": "£150",
+  "duration": 30,
+  "durationLabel": "30 minutes",
+  "downtimeDays": 0,
+  "downtimeLabel": "None",
+  "resultsLabel": "1+ weeks",
+  "resultLabel": null,
+  "consultation": "Required",
+  "summary": "Filler dissolving is an injectable treatment designed to break down unwanted hyaluronic acid-based dermal fillers, helping to restore the natural shape and contours of the treated area.",
+  "keywords": [],
+  "related": [
+   "cheek-mid-face-filler",
+   "5-point-facelift",
+   "chin-filler"
+  ]
+ },
+ {
+  "slug": "filler-marionette-lines",
+  "name": "Filler for Marionette Lines",
+  "fullName": "Filler for Marionette Lines",
+  "category": "fillers",
+  "price": 290.0,
+  "priceFrom": false,
+  "priceLabel": "£290",
+  "duration": 30,
+  "durationLabel": "30 minutes",
+  "downtimeDays": 2,
+  "downtimeLabel": "2 days",
+  "resultsLabel": "52+ weeks",
+  "resultLabel": null,
+  "consultation": "Required",
+  "summary": "Marionette line filler is an injectable treatment designed to soften the lines that extend from the corners of the mouth towards the chin, restoring support and improving the contours of the lower face.",
+  "keywords": [
+   "volume"
+  ],
+  "related": [
+   "cheek-mid-face-filler",
+   "5-point-facelift",
+   "dermal-fillers-cheeks"
+  ]
+ },
+ {
+  "slug": "filler-nasolabial-folds",
+  "name": "Filler for Nasolabial Folds",
+  "fullName": "Filler for Nasolabial Folds",
+  "category": "fillers",
+  "price": 290.0,
+  "priceFrom": false,
+  "priceLabel": "£290",
+  "duration": 30,
+  "durationLabel": "30 minutes",
+  "downtimeDays": 2,
+  "downtimeLabel": "2 days",
+  "resultsLabel": "52+ weeks",
+  "resultLabel": null,
+  "consultation": "Required",
+  "summary": "Nasolabial fold filler is an injectable treatment designed to soften the lines that extend from the sides of the nose to the corners of the mouth, commonly known as smile lines.",
+  "keywords": [
+   "smile lines",
+   "volume"
+  ],
+  "related": [
+   "cheek-mid-face-filler",
+   "5-point-facelift",
+   "dermal-fillers-cheeks"
+  ]
+ },
+ {
+  "slug": "jawline-filler",
+  "name": "Jawline Definition",
+  "fullName": "Jawline Definition",
+  "category": "fillers",
+  "price": 750.0,
+  "priceFrom": false,
+  "priceLabel": "£750",
+  "duration": 45,
+  "durationLabel": "45 minutes",
+  "downtimeDays": 2,
+  "downtimeLabel": "2 days",
+  "resultsLabel": "52+ weeks",
+  "resultLabel": null,
+  "consultation": "Required",
+  "summary": "Jawline definition is an injectable dermal filler treatment designed to enhance the contours of the lower face, improve facial proportions and create a more defined transition between the jawline and neck.",
+  "keywords": [
+   "jowl",
+   "laxity",
+   "sagging"
+  ],
+  "related": [
+   "ultrasound-lift-tighten",
+   "cheek-mid-face-filler",
+   "5-point-facelift"
+  ]
+ },
+ {
+  "slug": "lip-enhancement",
+  "name": "Lip Fillers",
+  "fullName": "Lip Fillers",
+  "category": "fillers",
+  "price": 290.0,
+  "priceFrom": false,
+  "priceLabel": "£290",
+  "duration": 30,
+  "durationLabel": "30 minutes",
+  "downtimeDays": 3,
+  "downtimeLabel": "3 days",
+  "resultsLabel": "52+ weeks",
+  "resultLabel": null,
+  "consultation": "Recommended",
+  "summary": "Lip fillers are an injectable treatment designed to enhance the natural shape, volume and definition of the lips, creating a smoother, fuller and more hydrated appearance.",
+  "keywords": [
+   "lips",
+   "volume"
+  ],
+  "related": [
+   "lip-hydration",
+   "cheek-mid-face-filler",
+   "5-point-facelift"
+  ]
+ },
+ {
+  "slug": "lip-hydration",
+  "name": "Lip Hydration",
+  "fullName": "Lip Hydration",
+  "category": "fillers",
+  "price": 190.0,
+  "priceFrom": false,
+  "priceLabel": "£190",
+  "duration": 20,
+  "durationLabel": "20 minutes",
+  "downtimeDays": 3,
+  "downtimeLabel": "1-3 days",
+  "resultsLabel": "12+ weeks",
+  "resultLabel": null,
+  "consultation": "Recommended",
+  "summary": "Lip Hydration is a treatment designed to replenish moisture, improve lip texture and restore natural softness, leaving your lips looking smoother, fresher and subtly fuller.",
+  "keywords": [
+   "hydration",
+   "lips",
+   "volume"
+  ],
+  "related": [
+   "lip-enhancement",
+   "self-regen",
+   "cheek-mid-face-filler"
+  ]
+ },
+ {
+  "slug": "self-regen",
+  "name": "Self Regen (Natural Alternative to Dermal Fillers)",
+  "fullName": "Self Regen (Natural Alternative to Dermal Fillers)",
+  "category": "fillers",
+  "price": 1350.0,
+  "priceFrom": false,
+  "priceLabel": "£1,350",
+  "duration": 90,
+  "durationLabel": "1 hour 30 minutes",
+  "downtimeDays": 3,
+  "downtimeLabel": "1-3 days",
+  "resultsLabel": "6–8 months",
+  "resultLabel": null,
+  "consultation": "Required",
+  "summary": "Self Regen is an advanced regenerative injectable treatment that uses your own biological material to restore facial volume, soften areas of hollowness and improve overall skin quality.",
+  "keywords": [
+   "hydration",
+   "volume"
+  ],
+  "related": [
+   "lip-hydration",
+   "cheek-mid-face-filler",
+   "5-point-facelift"
+  ]
+ },
+ {
+  "slug": "tear-trough-filler",
+  "name": "Tear Trough Filler",
+  "fullName": "Tear Trough Filler",
+  "category": "fillers",
+  "price": 390.0,
+  "priceFrom": false,
+  "priceLabel": "£390",
+  "duration": 30,
+  "durationLabel": "30 minutes",
+  "downtimeDays": 2,
+  "downtimeLabel": "2 days",
+  "resultsLabel": "52+ weeks",
+  "resultLabel": null,
+  "consultation": "Required",
+  "summary": "Tear trough filler is an injectable treatment designed to restore volume beneath the eyes, reduce the appearance of under-eye hollows and soften the shadows that can contribute to dark circles.",
+  "keywords": [
+   "dark circle",
+   "under eye",
+   "under-eye",
+   "volume"
+  ],
+  "related": [
+   "jalupro-young-eye",
+   "nctf-under-eye-skin-booster",
+   "prp-under-eye"
+  ]
+ },
+ {
+  "slug": "temple-filler",
+  "name": "Temple Filler",
+  "fullName": "Temple Filler",
+  "category": "fillers",
+  "price": 290.0,
+  "priceFrom": false,
+  "priceLabel": "£290",
+  "duration": 30,
+  "durationLabel": "30 minutes",
+  "downtimeDays": 2,
+  "downtimeLabel": "2 days",
+  "resultsLabel": "52+ weeks",
+  "resultLabel": null,
+  "consultation": "Required",
+  "summary": "Temple filler is an injectable treatment designed to restore lost volume in the temples, soften the appearance of hollowing and improve the natural contours of the upper face.",
+  "keywords": [
+   "forehead",
+   "volume"
+  ],
+  "related": [
+   "cheek-mid-face-filler",
+   "5-point-facelift",
+   "dermal-fillers-cheeks"
+  ]
+ },
+ {
+  "slug": "picosure-face",
+  "name": "Face — Single Session",
+  "fullName": "Face — Single Session – Pico Sure Laser",
+  "category": "picosure",
+  "price": 450.0,
+  "priceFrom": false,
+  "priceLabel": "£450",
+  "duration": 60,
+  "durationLabel": "1 hour",
+  "downtimeDays": 0,
+  "downtimeLabel": "Generally minimal",
+  "resultsLabel": null,
+  "resultLabel": null,
+  "consultation": "Required",
+  "summary": "PicoSure® is an advanced, non-surgical laser treatment designed to address unwanted pigmentation, improve skin texture and restore a clearer, more radiant complexion.",
+  "keywords": [
+   "acne",
+   "dull",
+   "fine lines",
+   "pigmentation",
+   "pores",
+   "scar",
+   "sun damage"
+  ],
+  "related": [
+   "picosure-face-course-of-six",
+   "microneedling-facial",
+   "picosure-neck-decolletage"
+  ]
+ },
+ {
+  "slug": "picosure-carbon-peel",
+  "name": "Carbon Peel",
+  "fullName": "Carbon Peel – Pico Sure Laser",
+  "category": "picosure",
+  "price": 170.0,
+  "priceFrom": false,
+  "priceLabel": "£170",
+  "duration": 60,
+  "durationLabel": "1 hour",
+  "downtimeDays": 0,
+  "downtimeLabel": "Generally minimal",
+  "resultsLabel": null,
+  "resultLabel": null,
+  "consultation": "Required",
+  "summary": "The Carbon Peel is an advanced, non-surgical facial treatment that combines a specialised carbon lotion with laser technology to refine visible pores, reduce excess oil and revitalise dull, congested skin.",
+  "keywords": [
+   "dull",
+   "pores"
+  ],
+  "related": [
+   "picosure-face",
+   "picosure-face-course-of-six",
+   "deep-cleansing-facial"
+  ]
+ },
+ {
+  "slug": "picosure-face-course-of-six",
+  "name": "Face — Course of 6 Sessions",
+  "fullName": "Face — Course of 6 Sessions – Pico Sure Laser",
+  "category": "picosure",
+  "price": 2295.0,
+  "priceFrom": false,
+  "priceLabel": "£2,295",
+  "duration": 60,
+  "durationLabel": "1 hour per session",
+  "downtimeDays": 0,
+  "downtimeLabel": "Generally minimal",
+  "resultsLabel": null,
+  "resultLabel": null,
+  "consultation": "Required",
+  "summary": "PicoSure® is an advanced, non-surgical laser treatment designed to address unwanted pigmentation, improve skin texture and restore a clearer, more radiant complexion.",
+  "keywords": [
+   "acne",
+   "fine lines",
+   "pigmentation",
+   "pores",
+   "scar",
+   "sun damage"
+  ],
+  "related": [
+   "picosure-face",
+   "microneedling-facial",
+   "picosure-neck-decolletage"
+  ]
+ },
+ {
+  "slug": "picosure-neck-decolletage",
+  "name": "Neck and Décolletage",
+  "fullName": "Neck and Décolletage – Pico Sure Laser",
+  "category": "picosure",
+  "price": 450.0,
+  "priceFrom": false,
+  "priceLabel": "£450",
+  "duration": 40,
+  "durationLabel": "40 minutes",
+  "downtimeDays": 0,
+  "downtimeLabel": "Generally minimal",
+  "resultsLabel": null,
+  "resultLabel": null,
+  "consultation": "Required",
+  "summary": "This PicoSure® treatment focuses on the neck and décolletage, two areas where sun damage, uneven pigmentation and crêpey skin texture can become particularly noticeable over time.",
+  "keywords": [
+   "fine lines",
+   "pigmentation",
+   "sun damage"
+  ],
+  "related": [
+   "picosure-face",
+   "picosure-face-course-of-six",
+   "picosure-small-area-course-of-four"
+  ]
+ },
+ {
+  "slug": "picosure-small-area-course-of-four",
+  "name": "Small Area — Course of 4 Sessions",
+  "fullName": "Small Area — Course of 4 Sessions – Pico Sure Laser",
+  "category": "picosure",
+  "price": 900.0,
+  "priceFrom": false,
+  "priceLabel": "£900",
+  "duration": 60,
+  "durationLabel": "1 hour",
+  "downtimeDays": 0,
+  "downtimeLabel": "Generally minimal",
+  "resultsLabel": null,
+  "resultLabel": null,
+  "consultation": "Required",
+  "summary": "This targeted course consists of four PicoSure® sessions over one small area, such as the cheeks, upper lip or a defined patch of pigmentation, spaced to allow the skin to clear between treatments.",
+  "keywords": [
+   "pigmentation",
+   "sun damage"
+  ],
+  "related": [
+   "picosure-face",
+   "picosure-face-course-of-six",
+   "picosure-neck-decolletage"
+  ]
+ },
+ {
+  "slug": "picosure-small-area",
+  "name": "Small Area — One Session",
+  "fullName": "Small Area — One Session – Pico Sure Laser",
+  "category": "picosure",
+  "price": 250.0,
+  "priceFrom": false,
+  "priceLabel": "£250",
+  "duration": 30,
+  "durationLabel": "30 minutes",
+  "downtimeDays": 0,
+  "downtimeLabel": "Generally minimal",
+  "resultsLabel": null,
+  "resultLabel": null,
+  "consultation": "Required",
+  "summary": "This targeted, single-session PicoSure® treatment focuses on a small area, such as the cheeks, upper lip or a defined patch of pigmentation.",
+  "keywords": [
+   "pigmentation",
+   "sun damage"
+  ],
+  "related": [
+   "picosure-face",
+   "picosure-face-course-of-six",
+   "picosure-neck-decolletage"
+  ]
+ },
+ {
+  "slug": "picosure-tattoo-removal",
+  "name": "Tattoo Removal",
+  "fullName": "Tattoo Removal – Pico Sure Laser",
+  "category": "picosure",
+  "price": 250.0,
+  "priceFrom": true,
+  "priceLabel": "From £250",
+  "duration": 60,
+  "durationLabel": "1 hour",
+  "downtimeDays": 0,
+  "downtimeLabel": null,
+  "resultsLabel": null,
+  "resultLabel": null,
+  "consultation": "Required",
+  "summary": "PicoSure® is an advanced laser technology designed to progressively remove unwanted tattoos, targeting ink particles beneath the surface of the skin.",
+  "keywords": [],
+  "related": [
+   "picosure-face",
+   "picosure-carbon-peel",
+   "picosure-face-course-of-six"
+  ]
+ },
+ {
+  "slug": "laser-hair-removal-patch-test",
+  "name": "Free Patch Test and Consultation",
+  "fullName": "Free Patch Test and Consultation – Laser Hair Removal",
+  "category": "laser-hair-removal",
+  "price": 0.0,
+  "priceFrom": false,
+  "priceLabel": "Free",
+  "duration": 30,
+  "durationLabel": "30 minutes",
+  "downtimeDays": 0,
+  "downtimeLabel": "None",
+  "resultsLabel": null,
+  "resultLabel": null,
+  "consultation": null,
+  "summary": "Our complimentary patch test and consultation is the first step towards smoother skin and long-lasting hair reduction.",
+  "keywords": [],
+  "related": [
+   "laser-hair-removal-large-area",
+   "laser-hair-removal-medium-area",
+   "laser-hair-removal-small-area"
+  ]
+ },
+ {
+  "slug": "laser-hair-removal-large-area",
+  "name": "Large Area — Single Session",
+  "fullName": "Large Area — Single Session – Laser Hair Removal",
+  "category": "laser-hair-removal",
+  "price": 75.0,
+  "priceFrom": false,
+  "priceLabel": "£75 per session",
+  "duration": 50,
+  "durationLabel": "50 minutes",
+  "downtimeDays": 0,
+  "downtimeLabel": "Generally minimal",
+  "resultsLabel": null,
+  "resultLabel": null,
+  "consultation": "Required",
+  "summary": "This laser hair removal treatment focuses on a single large area of the body, such as the full legs, back or chest.",
+  "keywords": [],
+  "related": [
+   "laser-hair-removal-medium-area",
+   "laser-hair-removal-small-area",
+   "anti-wrinkle-one-area"
+  ]
+ },
+ {
+  "slug": "laser-hair-removal-medium-area",
+  "name": "Medium Area — Single Session",
+  "fullName": "Medium Area — Single Session – Laser Hair Removal",
+  "category": "laser-hair-removal",
+  "price": 47.0,
+  "priceFrom": false,
+  "priceLabel": "£47 per session",
+  "duration": 40,
+  "durationLabel": "40 minutes",
+  "downtimeDays": 0,
+  "downtimeLabel": "Generally minimal",
+  "resultsLabel": null,
+  "resultLabel": null,
+  "consultation": "Required",
+  "summary": "This targeted laser hair removal treatment focuses on a single medium-sized area, such as the lower arms or bikini line.",
+  "keywords": [],
+  "related": [
+   "laser-hair-removal-large-area",
+   "laser-hair-removal-small-area",
+   "anti-wrinkle-one-area"
+  ]
+ },
+ {
+  "slug": "laser-hair-removal-small-area",
+  "name": "Small Area — Single Session",
+  "fullName": "Small Area — Single Session – Laser Hair Removal",
+  "category": "laser-hair-removal",
+  "price": 36.0,
+  "priceFrom": false,
+  "priceLabel": "£36 per session",
+  "duration": 30,
+  "durationLabel": "30 minutes",
+  "downtimeDays": 0,
+  "downtimeLabel": "Generally minimal",
+  "resultsLabel": null,
+  "resultLabel": null,
+  "consultation": "Required",
+  "summary": "This targeted laser hair removal treatment focuses on a single small area, such as the upper lip, chin or underarms.",
+  "keywords": [],
+  "related": [
+   "laser-hair-removal-large-area",
+   "laser-hair-removal-medium-area",
+   "anti-wrinkle-one-area"
+  ]
+ },
+ {
+  "slug": "alopecia-hair-treatment",
+  "name": "Alopecia Hair Treatment",
+  "fullName": "Alopecia Hair Treatment",
+  "category": "hair-loss",
+  "price": 280.0,
+  "priceFrom": false,
+  "priceLabel": "£280",
+  "duration": 90,
+  "durationLabel": "1 hour 30 minutes",
+  "downtimeDays": 0,
+  "downtimeLabel": null,
+  "resultsLabel": null,
+  "resultLabel": null,
+  "consultation": "Required",
+  "summary": "Our Alopecia Hair Treatment focuses on stimulating existing hair follicles and supporting the health of the surrounding scalp, with a personalised treatment plan designed around your individual experience of hair loss.",
+  "keywords": [],
+  "related": [
+   "male-pattern-baldness",
+   "prp-hair-treatment",
+   "anti-wrinkle-one-area"
+  ]
+ },
+ {
+  "slug": "male-pattern-baldness",
+  "name": "Male Pattern Baldness",
+  "fullName": "Male Pattern Baldness",
+  "category": "hair-loss",
+  "price": 280.0,
+  "priceFrom": false,
+  "priceLabel": "£280",
+  "duration": 60,
+  "durationLabel": "1 hour",
+  "downtimeDays": 0,
+  "downtimeLabel": null,
+  "resultsLabel": null,
+  "resultLabel": null,
+  "consultation": "Required",
+  "summary": "Our regenerative treatment for male pattern hair loss is designed to help slow progressive thinning, support existing hair follicles and encourage healthier hair growth.",
+  "keywords": [
+   "crow"
+  ],
+  "related": [
+   "alopecia-hair-treatment",
+   "prp-hair-treatment",
+   "custom-anti-wrinkle-injections"
+  ]
+ },
+ {
+  "slug": "prp-hair-treatment",
+  "name": "PRP Hair Treatment",
+  "fullName": "PRP Hair Treatment",
+  "category": "hair-loss",
+  "price": 400.0,
+  "priceFrom": false,
+  "priceLabel": "£400",
+  "duration": 90,
+  "durationLabel": "1 hour 30 minutes",
+  "downtimeDays": 1,
+  "downtimeLabel": "1 day",
+  "resultsLabel": "12+ weeks",
+  "resultLabel": null,
+  "consultation": "Required",
+  "summary": "Platelet-rich plasma (PRP) is a regenerative treatment that uses your body's own biological resources to stimulate hair growth, support scalp health and improve hair density.",
+  "keywords": [],
+  "related": [
+   "alopecia-hair-treatment",
+   "male-pattern-baldness",
+   "anti-wrinkle-one-area"
+  ]
+ },
+ {
+  "slug": "body-fat-burning-mesotherapy",
+  "name": "Body Fat Burning Mesotherapy (One Area 20×20 cm)",
+  "fullName": "Body Fat Burning Mesotherapy (One Area 20×20 cm)",
+  "category": "body",
+  "price": 200.0,
+  "priceFrom": false,
+  "priceLabel": "£200",
+  "duration": 45,
+  "durationLabel": "45 minutes",
+  "downtimeDays": 1,
+  "downtimeLabel": "1 day",
+  "resultsLabel": "12+ weeks",
+  "resultLabel": null,
+  "consultation": "Required",
+  "summary": "Body Mesotherapy is a minimally invasive injectable treatment designed to address localised fat deposits, refine body contours and improve the appearance of uneven skin texture and cellulite.",
+  "keywords": [
+   "cellulite"
+  ],
+  "related": [
+   "cellulite-mesotherapy",
+   "rf-ultrasound-tightening",
+   "coolsculpting"
+  ]
+ },
+ {
+  "slug": "cellulite-mesotherapy",
+  "name": "Cellulite Mesotherapy (One Area 20x20 cm)",
+  "fullName": "Cellulite Mesotherapy (One Area 20x20 cm)",
+  "category": "body",
+  "price": 200.0,
+  "priceFrom": false,
+  "priceLabel": "£200",
+  "duration": 40,
+  "durationLabel": "40 minutes",
+  "downtimeDays": 0,
+  "downtimeLabel": null,
+  "resultsLabel": null,
+  "resultLabel": null,
+  "consultation": "Required",
+  "summary": "Cellulite Mesotherapy is a targeted injectable treatment designed to improve the appearance of cellulite, refine uneven skin texture and support a smoother, firmer skin appearance.",
+  "keywords": [
+   "cellulite"
+  ],
+  "related": [
+   "body-fat-burning-mesotherapy",
+   "rf-ultrasound-tightening",
+   "coolsculpting"
+  ]
+ },
+ {
+  "slug": "coolsculpting",
+  "name": "CoolSculpting",
+  "fullName": "CoolSculpting",
+  "category": "body",
+  "price": 800.0,
+  "priceFrom": false,
+  "priceLabel": "£800",
+  "duration": 60,
+  "durationLabel": "1 hour",
+  "downtimeDays": 0,
+  "downtimeLabel": "None",
+  "resultsLabel": "16+ weeks",
+  "resultLabel": null,
+  "consultation": "Required",
+  "summary": "CoolSculpting® is a non-invasive body contouring treatment that uses controlled cooling to target stubborn fat cells in selected areas of the body.",
+  "keywords": [],
+  "related": [
+   "body-fat-burning-mesotherapy",
+   "cellulite-mesotherapy",
+   "fat-freezing-abolten"
+  ]
+ },
+ {
+  "slug": "fat-freezing-abolten",
+  "name": "Fat Freezing Treatment (Abdomen, Losing Centimetres)",
+  "fullName": "Fat Freezing Treatment (Abdomen, Losing Centimetres)",
+  "category": "body",
+  "price": 200.0,
+  "priceFrom": false,
+  "priceLabel": "£200",
+  "duration": 60,
+  "durationLabel": "1 hour",
+  "downtimeDays": 0,
+  "downtimeLabel": "None",
+  "resultsLabel": "8+ weeks",
+  "resultLabel": null,
+  "consultation": "Required",
+  "summary": "Fat Freezing is a non-invasive body contouring treatment that uses controlled cooling to target stubborn fat deposits in the abdominal area.",
+  "keywords": [],
+  "related": [
+   "body-fat-burning-mesotherapy",
+   "cellulite-mesotherapy",
+   "coolsculpting"
+  ]
+ },
+ {
+  "slug": "rf-ultrasound-tightening",
+  "name": "Radiofrequency & Ultrasound for Skin Tightening and Anti-Cellulite",
+  "fullName": "Radiofrequency & Ultrasound for Skin Tightening and Anti-Cellulite",
+  "category": "body",
+  "price": 250.0,
+  "priceFrom": false,
+  "priceLabel": "£250",
+  "duration": 60,
+  "durationLabel": "1 hour",
+  "downtimeDays": 0,
+  "downtimeLabel": "None",
+  "resultsLabel": "12+ weeks",
+  "resultLabel": null,
+  "consultation": "Required",
+  "summary": "This non-invasive body treatment combines radiofrequency and ultrasound technology to improve skin firmness, soften the appearance of cellulite and refine uneven skin texture.",
+  "keywords": [
+   "cellulite",
+   "sagging"
+  ],
+  "related": [
+   "body-fat-burning-mesotherapy",
+   "cellulite-mesotherapy",
+   "coolsculpting"
+  ]
+ },
+ {
+  "slug": "ultrasound-mesotherapy-combined",
+  "name": "Ultrasound Lift & Tighten Face/Body Combined with Mesotherapy",
+  "fullName": "Ultrasound Lift & Tighten Face/Body Combined with Mesotherapy",
+  "category": "body",
+  "price": 350.0,
+  "priceFrom": false,
+  "priceLabel": "£350",
+  "duration": 90,
+  "durationLabel": "1 hour 30 minutes",
+  "downtimeDays": 1,
+  "downtimeLabel": "1 day",
+  "resultsLabel": "12+ weeks",
+  "resultLabel": null,
+  "consultation": "Required",
+  "summary": "This advanced combination treatment brings together ultrasound technology and mesotherapy to enhance skin firmness, improve texture and refine facial and body contours.",
+  "keywords": [
+   "laxity"
+  ],
+  "related": [
+   "ultrasound-lift-tighten",
+   "body-fat-burning-mesotherapy",
+   "cellulite-mesotherapy"
+  ]
+ },
+ {
+  "slug": "ultrasound-lift-tighten",
+  "name": "Ultrasound Lift & Tighten Face/Body",
+  "fullName": "Ultrasound Lift & Tighten Face/Body",
+  "category": "body",
+  "price": 190.0,
+  "priceFrom": false,
+  "priceLabel": "£190",
+  "duration": 60,
+  "durationLabel": "1 hour",
+  "downtimeDays": 1,
+  "downtimeLabel": "1 day",
+  "resultsLabel": "12+ weeks",
+  "resultLabel": null,
+  "consultation": "Required",
+  "summary": "Ultrasound Lift & Tighten is a non-invasive treatment designed to lift and firm the skin, improve elasticity and enhance natural facial and body contours.",
+  "keywords": [
+   "fine lines",
+   "jowl",
+   "laxity"
+  ],
+  "related": [
+   "ultrasound-mesotherapy-combined",
+   "jalupro-young-eye",
+   "profhilo-two-sessions"
+  ]
+ }
+]

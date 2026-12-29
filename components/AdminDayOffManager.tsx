@@ -171,7 +171,9 @@ export function AdminDayOffManager({
       }
       setShowModal(false);
     } catch (err) {
-      setFormError(err instanceof Error ? err.message : "Could not save changes.");
+      setFormError(
+        err instanceof Error ? err.message : "Could not save changes.",
+      );
     } finally {
       setSaving(false);
     }
@@ -199,9 +201,9 @@ export function AdminDayOffManager({
       }
     >
       {embedded ? (
-        <div className="flex flex-col gap-3 rounded-xl border border-default-200 bg-content1/80 p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between dark:border-default-100/20">
+        <div className="flex flex-col gap-3 rounded-3xl border border-default-200 bg-content1/80 p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between dark:border-default-100/20">
           <div>
-            <h2 className="text-base font-semibold text-foreground sm:text-lg">
+            <h2 className="text-base font-medium text-foreground sm:text-lg">
               Day off periods
             </h2>
             <p className="mt-0.5 text-sm text-default-500">
@@ -221,12 +223,12 @@ export function AdminDayOffManager({
           </Button>
         </div>
       ) : (
-        <div className="mt-6 flex flex-col items-start justify-between gap-4 rounded-3xl bg-gradient-to-r from-blue-600 to-purple-600 p-8 text-white shadow-xl md:flex-row md:items-center">
+        <div className="mt-4 sm:mt-6 flex flex-col items-start justify-between gap-4 rounded-3xl bg-egp-green dark:bg-brand-600 p-5 sm:p-8 text-white md:flex-row md:items-center">
           <div>
-            <h2 className="mb-2 text-2xl font-extrabold tracking-tight sm:text-3xl md:text-4xl">
+            <h2 className="mb-2 text-2xl font-light tracking-[-0.02em] sm:text-3xl md:text-4xl">
               Day Off Periods
             </h2>
-            <p className="text-blue-100">
+            <p className="text-brand-100">
               Manage your business&apos;s non-working days and holiday periods
             </p>
           </div>
@@ -247,6 +249,7 @@ export function AdminDayOffManager({
 
       {/* Main Content */}
       <Card
+        shadow="none"
         className={
           embedded
             ? "overflow-hidden border border-default-200 bg-content1 shadow-sm dark:border-default-100/20"
@@ -254,14 +257,14 @@ export function AdminDayOffManager({
         }
       >
         {loading ? (
-          <div className="flex flex-col items-center justify-center gap-4 py-16">
+          <div className="flex flex-col items-center justify-center gap-4 py-10 sm:py-16">
             <Spinner color="primary" size="lg" />
             <p className="text-sm text-default-500">Loading periods…</p>
           </div>
         ) : (
           <>
             {error ? (
-              <div className="border-l-4 border-danger bg-danger-50 p-4 text-danger-700 dark:bg-danger-900/30 dark:text-danger-300">
+              <div className="border-l-4 border-danger bg-danger-50 p-4 text-danger-700 dark:bg-danger-100 dark:text-danger-700">
                 <p>{error}</p>
               </div>
             ) : null}
@@ -270,22 +273,22 @@ export function AdminDayOffManager({
               <table className="table w-full">
                 <thead>
                   <tr className="bg-gray-50 dark:bg-gray-700/50 border-b border-gray-100 dark:border-gray-700">
-                    <th className="px-6 py-4 text-left text-sm font-semibold text-gray-600 dark:text-gray-300">
+                    <th className="px-4 sm:px-6 py-4 text-left text-sm font-semibold text-gray-600 dark:text-gray-300">
                       Title
                     </th>
-                    <th className="px-6 py-4 text-left text-sm font-semibold text-gray-600 dark:text-gray-300">
+                    <th className="px-4 sm:px-6 py-4 text-left text-sm font-semibold text-gray-600 dark:text-gray-300">
                       Period
                     </th>
-                    <th className="px-6 py-4 text-left text-sm font-semibold text-gray-600 dark:text-gray-300">
+                    <th className="px-4 sm:px-6 py-4 text-left text-sm font-semibold text-gray-600 dark:text-gray-300">
                       Status
                     </th>
-                    <th className="px-6 py-4 text-left text-sm font-semibold text-gray-600 dark:text-gray-300">
+                    <th className="px-4 sm:px-6 py-4 text-left text-sm font-semibold text-gray-600 dark:text-gray-300">
                       Message
                     </th>
-                    <th className="px-6 py-4 text-left text-sm font-semibold text-gray-600 dark:text-gray-300">
+                    <th className="px-4 sm:px-6 py-4 text-left text-sm font-semibold text-gray-600 dark:text-gray-300">
                       Recurring
                     </th>
-                    <th className="px-6 py-4 text-right text-sm font-semibold text-gray-600 dark:text-gray-300">
+                    <th className="px-4 sm:px-6 py-4 text-right text-sm font-semibold text-gray-600 dark:text-gray-300">
                       Actions
                     </th>
                   </tr>
@@ -293,7 +296,10 @@ export function AdminDayOffManager({
                 <tbody className="divide-y divide-gray-100 dark:divide-gray-700">
                   {periods.length === 0 && !loading && (
                     <tr>
-                      <td className="px-6 py-12 text-center" colSpan={6}>
+                      <td
+                        className="px-4 sm:px-6 py-8 sm:py-12 text-center"
+                        colSpan={6}
+                      >
                         <div className="flex flex-col items-center justify-center text-gray-400 dark:text-gray-500">
                           <svg
                             className="h-12 w-12 mb-4"
@@ -324,7 +330,7 @@ export function AdminDayOffManager({
                       key={p.id}
                       className="hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors"
                     >
-                      <td className="px-6 py-4">
+                      <td className="px-4 sm:px-6 py-4">
                         <div className="font-medium text-gray-900 dark:text-white">
                           {p.title}
                         </div>
@@ -334,7 +340,7 @@ export function AdminDayOffManager({
                           </div>
                         )}
                       </td>
-                      <td className="px-6 py-4">
+                      <td className="px-4 sm:px-6 py-4">
                         <div className="text-sm">
                           <span className="text-gray-700 dark:text-gray-300">
                             {p.start_date}
@@ -345,7 +351,7 @@ export function AdminDayOffManager({
                           </span>
                         </div>
                       </td>
-                      <td className="px-6 py-4">
+                      <td className="px-4 sm:px-6 py-4">
                         {p.show_banner ? (
                           <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300">
                             Active Banner
@@ -356,14 +362,14 @@ export function AdminDayOffManager({
                           </span>
                         )}
                       </td>
-                      <td className="px-6 py-4">
+                      <td className="px-4 sm:px-6 py-4">
                         <div className="max-w-xs truncate text-sm text-gray-500 dark:text-gray-400">
                           {p.banner_message || "-"}
                         </div>
                       </td>
-                      <td className="px-6 py-4">
+                      <td className="px-4 sm:px-6 py-4">
                         {p.is_recurring ? (
-                          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300">
+                          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-brand-100 text-brand-800 dark:bg-brand-900/30 dark:text-brand-300">
                             {p.recurrence_type}
                           </span>
                         ) : (
@@ -372,16 +378,16 @@ export function AdminDayOffManager({
                           </span>
                         )}
                       </td>
-                      <td className="px-6 py-4 text-right">
+                      <td className="px-4 sm:px-6 py-4 text-right">
                         <div className="flex items-center justify-end gap-2">
                           <button
                             aria-label="Edit"
-                            className="rounded-full p-2 hover:bg-blue-100 dark:hover:bg-blue-900 group transition-colors"
+                            className="rounded-full p-2 hover:bg-brand-100 dark:hover:bg-brand-900 group transition-colors"
                             title="Edit"
                             onClick={() => openEdit(p)}
                           >
                             <svg
-                              className="w-5 h-5 text-blue-600 group-hover:text-blue-800 dark:text-blue-400 dark:group-hover:text-blue-200"
+                              className="w-5 h-5 text-brand-600 group-hover:text-brand-800 dark:text-brand-400 dark:group-hover:text-brand-200"
                               fill="none"
                               stroke="currentColor"
                               viewBox="0 0 24 24"
@@ -429,14 +435,14 @@ export function AdminDayOffManager({
       </Card>
       {showModal && (
         <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-start lg:items-center justify-center z-50 animate-fade-in p-2 sm:p-4 md:p-6 lg:p-8 overflow-y-auto">
-          <div className=" w-full max-w-3xl xl:max-w-4xl bg-white dark:bg-gray-800 rounded-2xl shadow-2xl transform transition-all animate-fade-in-up overflow-hidden max-h-[90vh] sm:max-h-[85vh] lg:max-h-none lg:overflow-visible flex flex-col mt-6 lg:mt-0">
+          <div className="w-full max-w-3xl xl:max-w-4xl bg-white dark:bg-gray-800 rounded-4xl shadow-2xl transition-all animate-fade-in-up overflow-hidden max-h-[90vh] sm:max-h-[85vh] lg:max-h-none lg:overflow-visible flex flex-col mt-6 lg:mt-0">
             {/* Header */}
-            <div className="bg-white dark:bg-gray-800 px-6 py-3 text-gray-900 dark:text-white sticky top-0 z-10 border-b border-gray-200 dark:border-gray-700">
+            <div className="bg-white dark:bg-gray-800 px-4 sm:px-6 py-3 text-gray-900 dark:text-white sticky top-0 z-10 border-b border-gray-200 dark:border-gray-700">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="w-7 h-7 rounded-md bg-blue-600/10 flex items-center justify-center">
+                  <div className="w-7 h-7 rounded-2xl bg-brand-600/10 flex items-center justify-center">
                     <svg
-                      className="w-4 h-4 text-blue-600"
+                      className="w-4 h-4 text-brand-600"
                       fill="none"
                       stroke="currentColor"
                       viewBox="0 0 24 24"
@@ -450,7 +456,7 @@ export function AdminDayOffManager({
                     </svg>
                   </div>
                   <div>
-                    <h3 className="text-base sm:text-lg font-semibold">
+                    <h3 className="text-base sm:text-lg font-medium">
                       {editingId
                         ? "Edit Day Off Period"
                         : "Add New Day Off Period"}
@@ -464,7 +470,7 @@ export function AdminDayOffManager({
                 </div>
                 <button
                   aria-label="Close"
-                  className="w-8 h-8 rounded-md bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 flex items-center justify-center transition-all duration-200"
+                  className="w-8 h-8 rounded-full bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 flex items-center justify-center transition-all duration-200"
                   onClick={() => setShowModal(false)}
                 >
                   <svg
@@ -485,7 +491,7 @@ export function AdminDayOffManager({
             </div>
 
             {/* Content */}
-            <div className="p-5 space-y-4 lg:space-y-0 lg:grid lg:grid-cols-2 lg:gap-4 overflow-y-auto lg:overflow-visible">
+            <div className="p-4 sm:p-5 space-y-4 lg:space-y-0 lg:grid lg:grid-cols-2 lg:gap-4 overflow-y-auto lg:overflow-visible">
               {/* Left column: Basic Information */}
               <div className="space-y-3">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -494,7 +500,7 @@ export function AdminDayOffManager({
                       Title <span className="text-red-500">*</span>
                     </label>
                     <input
-                      className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-200 text-sm"
+                      className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white rounded-2xl shadow-sm focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition-all duration-200 text-sm"
                       placeholder="e.g., Christmas Holiday"
                       type="text"
                       value={form.title}
@@ -508,7 +514,7 @@ export function AdminDayOffManager({
                       Description
                     </label>
                     <input
-                      className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-200 text-sm"
+                      className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white rounded-2xl shadow-sm focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition-all duration-200 text-sm"
                       placeholder="Optional description"
                       type="text"
                       value={form.description}
@@ -525,7 +531,7 @@ export function AdminDayOffManager({
                       Start Date <span className="text-red-500">*</span>
                     </label>
                     <input
-                      className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-200 text-sm"
+                      className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white rounded-2xl shadow-sm focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition-all duration-200 text-sm"
                       min={new Date().toISOString().split("T")[0]}
                       type="date"
                       value={form.start_date}
@@ -539,7 +545,7 @@ export function AdminDayOffManager({
                       End Date <span className="text-red-500">*</span>
                     </label>
                     <input
-                      className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-200 text-sm"
+                      className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white rounded-2xl shadow-sm focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition-all duration-200 text-sm"
                       min={
                         form.start_date ||
                         new Date().toISOString().split("T")[0]
@@ -555,10 +561,10 @@ export function AdminDayOffManager({
 
                 {/* Info message about today's date */}
                 {!editingId && (
-                  <div className="p-3 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg">
+                  <div className="p-3 bg-brand-50 dark:bg-brand-900/20 border border-brand-200 dark:border-brand-800 rounded-2xl">
                     <div className="flex items-start gap-2">
                       <svg
-                        className="w-4 h-4 text-blue-600 dark:text-blue-400 mt-0.5 flex-shrink-0"
+                        className="w-4 h-4 text-brand-600 dark:text-brand-400 mt-0.5 flex-shrink-0"
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"
@@ -570,7 +576,7 @@ export function AdminDayOffManager({
                           strokeWidth={2}
                         />
                       </svg>
-                      <div className="text-xs text-blue-700 dark:text-blue-300">
+                      <div className="text-xs text-brand-700 dark:text-brand-300">
                         <p className="font-medium mb-1">
                           Today's date automatically disabled
                         </p>
@@ -586,17 +592,17 @@ export function AdminDayOffManager({
               </div>
               {/* Right column: Settings */}
               <div className="space-y-3">
-                <div className="bg-gray-50 dark:bg-gray-700/50 rounded-lg p-3 space-y-3">
-                  <h4 className="text-xs font-semibold text-gray-900 dark:text-white">
+                <div className="bg-gray-50 dark:bg-gray-700/50 rounded-2xl p-3 space-y-3">
+                  <h4 className="text-xs font-medium text-gray-900 dark:text-white">
                     Settings
                   </h4>
 
                   <div className="space-y-2">
-                    <div className="flex items-center justify-between p-2 bg-white dark:bg-gray-600 rounded-lg border border-gray-200 dark:border-gray-500">
+                    <div className="flex items-center justify-between p-2 bg-white dark:bg-gray-600 rounded-2xl border border-gray-200 dark:border-gray-500">
                       <div className="flex items-center gap-2">
-                        <div className="w-6 h-6 rounded-full bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center">
+                        <div className="w-6 h-6 rounded-full bg-brand-100 dark:bg-brand-900/30 flex items-center justify-center">
                           <svg
-                            className="w-3 h-3 text-blue-600 dark:text-blue-400"
+                            className="w-3 h-3 text-brand-600 dark:text-brand-400"
                             fill="none"
                             stroke="currentColor"
                             viewBox="0 0 24 24"
@@ -631,7 +637,7 @@ export function AdminDayOffManager({
                       />
                     </div>
 
-                    <div className="flex items-center justify-between p-2 bg-white dark:bg-gray-600 rounded-lg border border-gray-200 dark:border-gray-500">
+                    <div className="flex items-center justify-between p-2 bg-white dark:bg-gray-600 rounded-2xl border border-gray-200 dark:border-gray-500">
                       <div className="flex items-center gap-2">
                         <div className="w-6 h-6 rounded-full bg-green-100 dark:bg-green-900/30 flex items-center justify-center">
                           <svg
@@ -672,7 +678,7 @@ export function AdminDayOffManager({
                   </div>
 
                   {form.show_banner && (
-                    <div className="p-2 bg-white dark:bg-gray-600 rounded-lg border border-gray-200 dark:border-gray-500">
+                    <div className="p-2 bg-white dark:bg-gray-600 rounded-2xl border border-gray-200 dark:border-gray-500">
                       <label className="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1">
                         Banner Message
                       </label>
@@ -692,7 +698,7 @@ export function AdminDayOffManager({
                   )}
 
                   {form.is_recurring && (
-                    <div className="p-2 bg-white dark:bg-gray-600 rounded-lg border border-gray-200 dark:border-gray-500">
+                    <div className="p-2 bg-white dark:bg-gray-600 rounded-2xl border border-gray-200 dark:border-gray-500">
                       <label className="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1">
                         Recurrence Type
                       </label>
@@ -718,8 +724,8 @@ export function AdminDayOffManager({
               </div>
 
               {/* Preview - full width, draggable horizontally on small screens */}
-              <div className="lg:col-span-2 bg-gray-50 dark:bg-gray-700/50 rounded-lg p-3">
-                <h4 className="text-xs font-semibold text-gray-900 dark:text-white mb-2">
+              <div className="lg:col-span-2 bg-gray-50 dark:bg-gray-700/50 rounded-2xl p-3">
+                <h4 className="text-xs font-medium text-gray-900 dark:text-white mb-2">
                   Preview
                 </h4>
                 <DraggableScroll>
@@ -733,7 +739,7 @@ export function AdminDayOffManager({
               </div>
 
               {formError && (
-                <div className="lg:col-span-2 p-3 bg-red-50 dark:bg-red-900/30 border-l-4 border-red-500 text-red-700 dark:text-red-300 rounded-lg">
+                <div className="lg:col-span-2 p-3 bg-red-50 dark:bg-red-900/30 border-l-4 border-red-500 text-red-700 dark:text-red-300 rounded-2xl">
                   <div className="flex items-center gap-2">
                     <svg
                       className="w-3 h-3"
@@ -756,14 +762,14 @@ export function AdminDayOffManager({
               {/* Action Buttons */}
               <div className="lg:col-span-2 flex justify-end gap-3 pt-3 border-t border-gray-200 dark:border-gray-700">
                 <button
-                  className="px-5 py-2 text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 rounded-lg font-medium transition-all duration-200 text-sm"
+                  className="px-4 sm:px-5 py-2 text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 rounded-full font-medium transition-all duration-200 text-sm"
                   disabled={saving}
                   onClick={() => setShowModal(false)}
                 >
                   Cancel
                 </button>
                 <button
-                  className="px-5 py-2 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white rounded-lg font-semibold shadow-lg hover:shadow-xl transition-all duration-200 disabled:opacity-50 text-sm min-w-[140px]"
+                  className="px-4 sm:px-5 py-2 bg-egp-green hover:bg-egp-green-darker dark:bg-brand-600 text-white rounded-full font-semibold transition-all duration-200 disabled:opacity-50 text-sm min-w-[140px]"
                   disabled={saving}
                   onClick={handleSave}
                 >
@@ -819,9 +825,9 @@ export function AdminDayOffManager({
       {/* Delete Confirmation Modal */}
       {deleteConfirm && (
         <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 animate-fade-in">
-          <div className="w-full max-w-md bg-white dark:bg-gray-800 rounded-3xl shadow-2xl transform transition-all animate-fade-in-up">
-            <div className="p-8">
-              <div className="flex items-center mb-6">
+          <div className="w-full max-w-md bg-white dark:bg-gray-800 rounded-3xl shadow-2xl transition-all animate-fade-in-up">
+            <div className="p-5 sm:p-8">
+              <div className="flex items-center mb-4 sm:mb-6">
                 <div className="w-12 h-12 rounded-full bg-red-100 dark:bg-red-900/30 flex items-center justify-center mr-4">
                   <svg
                     className="w-6 h-6 text-red-600 dark:text-red-300"
@@ -837,12 +843,12 @@ export function AdminDayOffManager({
                     />
                   </svg>
                 </div>
-                <h3 className="text-xl font-bold text-gray-900 dark:text-white">
+                <h3 className="text-xl font-light tracking-[-0.02em] text-gray-900 dark:text-white">
                   Confirm Deletion
                 </h3>
               </div>
 
-              <p className="text-gray-500 dark:text-gray-400 mb-6">
+              <p className="text-gray-500 dark:text-gray-400 mb-4 sm:mb-6">
                 Are you sure you want to delete this day off period? This action
                 cannot be undone.
               </p>

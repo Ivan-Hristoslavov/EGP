@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 
-import PrivacyPageClient from "./privacy-client";
-
+import { LegalPage } from "@/components/site/LegalPage";
 import { getAdminProfile } from "@/lib/admin-profile";
 import { canonicalUrl } from "@/lib/seo";
+
+export const revalidate = 300;
 
 export async function generateMetadata(): Promise<Metadata> {
   const profile = await getAdminProfile();
@@ -11,7 +12,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const canonical = canonicalUrl("/privacy");
 
   return {
-    title: `Privacy Policy | ${companyName} - Aesthetic Clinic London`,
+    title: "Privacy Policy",
     description: `Privacy policy for ${companyName} aesthetic services. How we collect, use, and protect your personal information.`,
     alternates: {
       canonical,
@@ -27,5 +28,5 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default function PrivacyPage() {
-  return <PrivacyPageClient />;
+  return <LegalPage page="privacy" title="Privacy Policy" />;
 }

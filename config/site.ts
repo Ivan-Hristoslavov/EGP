@@ -3,9 +3,10 @@ export type SiteConfig = typeof siteConfig;
 export const siteConfig = {
   name: "EGP Aesthetics London",
   shortName: "EGP Aesthetics",
-  tagline: "Transform Your Natural Beauty",
+  tagline: "At EGP Aesthetics, experience is everything.",
+  // The clinic's own sentences: shown by search engines and in shared links.
   description:
-    "Premier aesthetic clinic in London offering advanced facial treatments, anti-wrinkle injections, dermal fillers, and body contouring. Expert practitioners, proven results.",
+    "Welcome to EGP Aesthetics, a family-run clinic founded by sisters Eli and Galina, both advanced Aesthetic Nurses.",
 
   // URLs
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://egpaesthetics.co.uk",
@@ -94,10 +95,9 @@ export const siteConfig = {
   // SEO Defaults
   seo: {
     titleTemplate: "%s | EGP Aesthetics London",
-    defaultTitle:
-      "EGP Aesthetics London | Aesthetic Clinic London — Botox, Fillers & Body Treatments",
+    defaultTitle: "EGP Aesthetics London | Aesthetic Clinic in London SW8",
     defaultDescription:
-      "Award-focused aesthetic clinic in London: anti-wrinkle injections, dermal fillers, skin boosters, body contouring and personalised consultations. Book online.",
+      "Welcome to EGP Aesthetics, a family-run clinic founded by sisters Eli and Galina, both advanced Aesthetic Nurses.",
     keywords: [
       "aesthetic clinic london",
       "medical aesthetics london",
@@ -170,19 +170,6 @@ export const siteConfig = {
       description: "Body contouring and skin concerns",
     },
   ],
-
-  // Trust Indicators
-  trust: {
-    yearEstablished: process.env.NEXT_PUBLIC_YEAR_ESTABLISHED || "2020",
-    treatmentsPerformed: process.env.NEXT_PUBLIC_TREATMENTS_COUNT || "1000+",
-    satisfactionRate: process.env.NEXT_PUBLIC_SATISFACTION_RATE || "100%",
-    certifications: [
-      "Fully Insured",
-      "Qualified Practitioners",
-      "Safe & Clean Environment",
-      "Professional Standards",
-    ],
-  },
 
   // Urgent Contact & Support
   urgentContact: {

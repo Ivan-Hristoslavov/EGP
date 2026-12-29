@@ -1,7 +1,13 @@
 "use client";
 import { Button, Card, CardBody, Chip, Spinner } from "@heroui/react";
 import { useState } from "react";
-import { CheckCircle, AlertCircle, Star, Trash2 } from "lucide-react";
+import {
+  AlertCircle,
+  CheckCircle,
+  RefreshCw,
+  Star,
+  Trash2,
+} from "lucide-react";
 
 import { ConfirmationModal } from "@/components/ConfirmationModal";
 import { useToast } from "@/components/Toast";
@@ -100,7 +106,7 @@ export function AdminReviewsManager() {
 
   if (isLoading) {
     return (
-      <div className="flex items-center justify-center py-12">
+      <div className="flex items-center justify-center py-8 sm:py-12">
         <Spinner size="lg" />
         <span className="ml-3 text-default-500">Loading reviews...</span>
       </div>
@@ -109,11 +115,14 @@ export function AdminReviewsManager() {
 
   if (error) {
     return (
-      <Card className="border-danger-200 dark:border-danger-800 bg-danger-50 dark:bg-danger-900/20">
+      <Card
+        shadow="none"
+        className="border-danger-200 dark:border-danger-200 bg-danger-50 dark:bg-danger-100"
+      >
         <CardBody className="p-4">
           <div className="flex items-center">
             <AlertCircle className="w-5 h-5 text-danger-500 mr-2" />
-            <span className="text-danger-700 dark:text-danger-300">
+            <span className="text-danger-700 dark:text-danger-700">
               {error}
             </span>
           </div>
@@ -123,69 +132,68 @@ export function AdminReviewsManager() {
   }
 
   return (
-    <div className="w-full space-y-6">
+    <div className="w-full space-y-4 sm:space-y-6">
       {/* Stats Cards */}
       <div className="grid grid-cols-3 gap-2 sm:gap-4 md:grid-cols-4">
-        <Card className="border border-divider hover:shadow-lg transition-shadow">
+        <Card shadow="none" className="hover:shadow-lg transition-shadow">
           <CardBody className="p-3 sm:p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="mb-1 text-xl font-bold sm:text-2xl">{totalReviews}</p>
-                <p className="text-[11px] leading-tight text-default-500 sm:text-xs">Total Reviews</p>
+                <p className="mb-1 text-xl font-light tracking-[-0.02em] sm:text-2xl">
+                  {totalReviews}
+                </p>
+                <p className="text-[11px] leading-tight text-default-500 sm:text-xs">
+                  Total Reviews
+                </p>
               </div>
-              <div className="hidden p-3 sm:block bg-primary-100 dark:bg-primary-900/20 rounded-xl">
-                <Star className="w-5 h-5 text-primary-600 dark:text-primary-400" />
+              <div className="hidden p-3 sm:block bg-primary-100 dark:bg-primary-100 rounded-2xl">
+                <Star className="w-5 h-5 text-primary-600 dark:text-primary-600" />
               </div>
             </div>
           </CardBody>
         </Card>
 
-        <Card className="border border-divider hover:shadow-lg transition-shadow">
+        <Card shadow="none" className="hover:shadow-lg transition-shadow">
           <CardBody className="p-3 sm:p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="mb-1 text-xl font-bold sm:text-2xl">{approvedReviews}</p>
-                <p className="text-[11px] leading-tight text-default-500 sm:text-xs">Approved</p>
+                <p className="mb-1 text-xl font-light tracking-[-0.02em] sm:text-2xl">
+                  {approvedReviews}
+                </p>
+                <p className="text-[11px] leading-tight text-default-500 sm:text-xs">
+                  Approved
+                </p>
               </div>
-              <div className="hidden p-3 sm:block bg-success-100 dark:bg-success-900/20 rounded-xl">
-                <CheckCircle className="w-5 h-5 text-success-600 dark:text-success-400" />
+              <div className="hidden p-3 sm:block bg-success-100 dark:bg-success-100 rounded-2xl">
+                <CheckCircle className="w-5 h-5 text-success-600 dark:text-success-600" />
               </div>
             </div>
           </CardBody>
         </Card>
 
-        <Card className="border border-divider hover:shadow-lg transition-shadow">
+        <Card shadow="none" className="hover:shadow-lg transition-shadow">
           <CardBody className="p-3 sm:p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="mb-1 text-xl font-bold sm:text-2xl">{pendingReviews}</p>
-                <p className="text-[11px] leading-tight text-default-500 sm:text-xs">Pending</p>
+                <p className="mb-1 text-xl font-light tracking-[-0.02em] sm:text-2xl">
+                  {pendingReviews}
+                </p>
+                <p className="text-[11px] leading-tight text-default-500 sm:text-xs">
+                  Pending
+                </p>
               </div>
-              <div className="hidden p-3 sm:block bg-warning-100 dark:bg-warning-900/20 rounded-xl">
-                <AlertCircle className="w-5 h-5 text-warning-600 dark:text-warning-400" />
+              <div className="hidden p-3 sm:block bg-warning-100 dark:bg-warning-100 rounded-2xl">
+                <AlertCircle className="w-5 h-5 text-warning-600 dark:text-warning-600" />
               </div>
             </div>
           </CardBody>
         </Card>
 
-        <div className="col-span-3 flex items-center justify-center md:col-span-1">
+        <div className="col-span-3 flex items-center md:col-span-1">
           <Button
-            color="primary"
-            startContent={
-              <svg
-                className="w-5 h-5"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                />
-              </svg>
-            }
+            className="min-h-[44px] w-full bg-white dark:bg-gray-800"
+            radius="full"
+            startContent={<RefreshCw className="h-4 w-4" />}
             onPress={() => refetch()}
           >
             Refresh
@@ -195,8 +203,8 @@ export function AdminReviewsManager() {
 
       {/* Reviews Grid */}
       {reviews.length === 0 ? (
-        <Card className="border border-divider">
-          <CardBody className="p-12 text-center">
+        <Card shadow="none">
+          <CardBody className="p-8 sm:p-12 text-center">
             <div className="w-16 h-16 mx-auto mb-4 bg-default-100 rounded-full flex items-center justify-center">
               <svg
                 className="w-8 h-8 text-default-400"
@@ -212,7 +220,7 @@ export function AdminReviewsManager() {
                 />
               </svg>
             </div>
-            <h3 className="text-lg font-semibold mb-2">No reviews yet</h3>
+            <h3 className="text-lg font-medium mb-2">No reviews yet</h3>
             <p className="text-default-500">
               Customer reviews will appear here once they're submitted.
             </p>
@@ -223,16 +231,17 @@ export function AdminReviewsManager() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {currentReviews.map((review) => (
               <Card
+                shadow="none"
                 key={review.id}
                 className="border border-divider hover:shadow-lg transition-shadow"
               >
-                <CardBody className="p-6">
+                <CardBody className="p-4 sm:p-6">
                   {/* Header */}
                   <div className="flex items-start justify-between mb-4">
                     <div className="flex-1">
                       <div className="flex items-center gap-3 mb-2">
                         <div className="relative">
-                          <div className="w-12 h-12 bg-gradient-to-br from-primary-500 to-secondary-500 rounded-2xl flex items-center justify-center shadow-lg">
+                          <div className="w-12 h-12 bg-egp-green dark:bg-brand-600 rounded-full flex items-center justify-center">
                             <span className="text-white font-bold text-lg">
                               {review.customer_name.charAt(0).toUpperCase()}
                             </span>
@@ -240,7 +249,9 @@ export function AdminReviewsManager() {
                           <div className="absolute -bottom-1 -right-1 w-4 h-4 bg-success-500 rounded-full border-2 border-background" />
                         </div>
                         <div>
-                          <h3 className="font-bold">{review.customer_name}</h3>
+                          <h3 className="font-medium">
+                            {review.customer_name}
+                          </h3>
                           <p className="text-xs text-default-500">
                             {new Date(review.created_at).toLocaleDateString(
                               "en-GB",
@@ -300,12 +311,12 @@ export function AdminReviewsManager() {
                   )}
 
                   {/* Actions */}
-                  <div className="flex items-center gap-2 pt-4 border-t border-divider">
+                  <div className="flex items-center gap-2 pt-2 border-t border-divider">
                     {!review.is_approved && (
                       <Button
+                        radius="full"
                         className="flex-1"
-                        color="success"
-                        size="sm"
+                        color="primary"
                         startContent={<CheckCircle className="w-4 h-4" />}
                         onPress={() => handleApproveClick(review)}
                       >
@@ -313,9 +324,9 @@ export function AdminReviewsManager() {
                       </Button>
                     )}
                     <Button
-                      className={!review.is_approved ? "" : "flex-1"}
-                      color="danger"
-                      size="sm"
+                      radius="full"
+                      className="ml-auto text-danger"
+                      variant="light"
                       startContent={<Trash2 className="w-4 h-4" />}
                       onPress={() => handleDeleteClick(review)}
                     >
@@ -329,8 +340,9 @@ export function AdminReviewsManager() {
 
           {/* Pagination */}
           {totalPages > 1 && (
-            <div className="flex items-center justify-center gap-2 mt-8">
+            <div className="flex items-center justify-center gap-2 mt-5 sm:mt-8">
               <Button
+                radius="full"
                 isDisabled={currentPage === 1}
                 size="sm"
                 variant="bordered"
@@ -344,6 +356,7 @@ export function AdminReviewsManager() {
                 {Array.from({ length: totalPages }, (_, i) => i + 1).map(
                   (page) => (
                     <Button
+                      radius="full"
                       key={page}
                       color={currentPage === page ? "primary" : "default"}
                       size="sm"
@@ -357,6 +370,7 @@ export function AdminReviewsManager() {
               </div>
 
               <Button
+                radius="full"
                 isDisabled={currentPage === totalPages}
                 size="sm"
                 variant="bordered"

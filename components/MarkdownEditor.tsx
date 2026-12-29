@@ -74,7 +74,7 @@ export function MarkdownEditor({
   return (
     <div className={`space-y-3 ${className}`}>
       {/* Formatting Toolbar */}
-      <div className="flex flex-wrap gap-1 p-2 bg-gray-50 dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700">
+      <div className="flex flex-wrap gap-1 p-2 bg-gray-50 dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700">
         {/* Text Formatting */}
         <button
           className={formatButtonClass}
@@ -191,7 +191,7 @@ export function MarkdownEditor({
       {/* TextArea */}
       <textarea
         ref={textareaRef}
-        className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white rounded-lg shadow-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors duration-300 font-mono text-sm"
+        className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white rounded-xl shadow-sm focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition-colors duration-300 font-mono text-sm"
         placeholder={placeholder}
         rows={rows}
         value={value}

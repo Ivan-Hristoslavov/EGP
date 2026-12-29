@@ -1,6 +1,22 @@
 "use client";
 
-import { Button, Card, CardBody, Chip, Input, Modal, ModalBody, ModalContent, ModalFooter, ModalHeader, Select, SelectItem, Spinner, Switch, Textarea } from "@heroui/react";
+import {
+  Button,
+  Card,
+  CardBody,
+  Chip,
+  Input,
+  Modal,
+  ModalBody,
+  ModalContent,
+  ModalFooter,
+  ModalHeader,
+  Select,
+  SelectItem,
+  Spinner,
+  Switch,
+  Textarea,
+} from "@heroui/react";
 import { useState, useEffect } from "react";
 import {
   Plus,
@@ -13,8 +29,8 @@ import {
   ChevronUp,
 } from "lucide-react";
 
-
 import { useConfirmation } from "@/hooks/useConfirmation";
+import { useToast } from "@/components/Toast";
 import { ConfirmationModal } from "@/components/ConfirmationModal";
 import { formLayout, inputClassNames } from "@/config/design-system";
 
@@ -33,6 +49,7 @@ interface AboutSection {
 
 export default function AdminAboutPage() {
   const { confirm, modalProps } = useConfirmation();
+  const { showError } = useToast();
   const [sections, setSections] = useState<AboutSection[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -174,7 +191,10 @@ export default function AdminAboutPage() {
       setIsModalOpen(false);
     } catch (error) {
       console.error("Error adding section:", error);
-      alert(error instanceof Error ? error.message : "Unable to add section.");
+      showError(
+        "Section not added",
+        error instanceof Error ? error.message : "Unable to add section.",
+      );
     } finally {
       setIsSavingSection(false);
     }
@@ -224,7 +244,8 @@ export default function AdminAboutPage() {
       setIsModalOpen(false);
     } catch (error) {
       console.error("Error updating section:", error);
-      alert(
+      showError(
+        "Section not saved",
         error instanceof Error ? error.message : "Unable to update section.",
       );
     } finally {
@@ -343,8 +364,8 @@ export default function AdminAboutPage() {
 
   return (
     <div className="w-full">
-      <div className="mb-6 flex w-full justify-end">
-        <Button color="primary" onPress={openAddModal}>
+      <div className="mb-4 sm:mb-6 flex w-full justify-end">
+        <Button radius="full" color="primary" onPress={openAddModal}>
           <Plus className="w-5 h-5 mr-2" />
           Add Section
         </Button>
@@ -353,7 +374,7 @@ export default function AdminAboutPage() {
       {/* Sections List */}
       <div>
         {sections.length === 0 ? (
-          <div className="text-center py-12">
+          <div className="text-center py-8 sm:py-12">
             <AlertCircle className="w-16 h-16 text-gray-400 mx-auto mb-4" />
             <p className="text-gray-600 dark:text-gray-400">
               No sections found
@@ -370,6 +391,7 @@ export default function AdminAboutPage() {
 
               return (
                 <Card
+                  shadow="none"
                   key={section.id}
                   className="hover:shadow-md transition-all"
                 >
@@ -390,13 +412,14 @@ export default function AdminAboutPage() {
                           </span>
                         </div>
                         {section.heading && (
-                          <h3 className="text-base font-bold text-foreground mb-1 line-clamp-2">
+                          <h3 className="text-base font-medium text-foreground mb-1 line-clamp-2">
                             {section.heading}
                           </h3>
                         )}
                       </div>
                       <div className="flex gap-1 ml-2 flex-shrink-0">
                         <Button
+                          radius="full"
                           isIconOnly
                           size="sm"
                           variant="light"
@@ -405,6 +428,7 @@ export default function AdminAboutPage() {
                           <Edit className="w-4 h-4" />
                         </Button>
                         <Button
+                          radius="full"
                           isIconOnly
                           color="danger"
                           size="sm"
@@ -422,6 +446,7 @@ export default function AdminAboutPage() {
                       </p>
                       {section.content.length > 150 && (
                         <Button
+                          radius="full"
                           className="mt-1 -ml-2"
                           size="sm"
                           variant="light"
@@ -488,7 +513,7 @@ export default function AdminAboutPage() {
                       <div className="mb-3">
                         <img
                           alt={section.heading || section.section_type}
-                          className="w-full h-32 object-cover rounded-md border border-divider"
+                          className="w-full h-32 object-cover rounded-2xl border border-divider"
                           src={section.image_url}
                         />
                       </div>
@@ -515,7 +540,7 @@ export default function AdminAboutPage() {
           {(onClose) => (
             <>
               <ModalHeader className="border-b border-divider bg-default-100">
-                <h2 className="text-2xl font-bold text-foreground">
+                <h2 className="text-2xl font-light tracking-[-0.02em] text-foreground">
                   {editingSection ? "Edit Section" : "Add New Section"}
                 </h2>
               </ModalHeader>
@@ -595,6 +620,7 @@ export default function AdminAboutPage() {
                         onValueChange={setNewBullet}
                       />
                       <Button
+                        radius="full"
                         isIconOnly
                         color="primary"
                         size="lg"
@@ -627,7 +653,7 @@ export default function AdminAboutPage() {
                     </p>
                     <div className="space-y-3">
                       {imagePreview && (
-                        <div className="relative w-full h-48 border border-gray-300 dark:border-gray-600 rounded-xl overflow-hidden">
+                        <div className="relative w-full h-48 border border-gray-300 dark:border-gray-600 rounded-3xl overflow-hidden">
                           <img
                             alt="Preview"
                             className="w-full h-full object-cover"
@@ -643,8 +669,8 @@ export default function AdminAboutPage() {
                         </div>
                       )}
                       <div className="flex items-center justify-center w-full">
-                        <label className="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed border-divider rounded-xl cursor-pointer bg-default-100 hover:bg-default-200/80 dark:hover:bg-default-50/10 transition-colors group">
-                          <div className="flex flex-col items-center justify-center pt-5 pb-6">
+                        <label className="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed border-divider rounded-2xl cursor-pointer bg-default-100 hover:bg-default-200/80 dark:hover:bg-default-50/10 transition-colors group">
+                          <div className="flex flex-col items-center justify-center pt-4 sm:pt-5 pb-4 sm:pb-6">
                             <Upload className="w-8 h-8 mb-2 text-default-400 group-hover:text-primary transition-colors" />
                             <p className="mb-2 text-sm text-default-500">
                               <span className="font-semibold text-primary">
@@ -724,10 +750,11 @@ export default function AdminAboutPage() {
                 </div>
               </ModalBody>
               <ModalFooter className="border-t border-divider">
-                <Button variant="light" onPress={onClose}>
+                <Button radius="full" variant="light" onPress={onClose}>
                   Cancel
                 </Button>
                 <Button
+                  radius="full"
                   color="primary"
                   isLoading={isSavingSection}
                   onPress={

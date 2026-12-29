@@ -95,7 +95,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
       case "warning":
         return "bg-yellow-50 dark:bg-yellow-900/20 border-yellow-200 dark:border-yellow-800 text-yellow-800 dark:text-yellow-300";
       case "info":
-        return "bg-blue-50 dark:bg-blue-900/20 border-blue-200 dark:border-blue-800 text-blue-800 dark:text-blue-300";
+        return "bg-brand-50 dark:bg-gray-800 border-brand-200 dark:border-gray-600 text-brand-800 dark:text-gray-100";
       default:
         return "bg-gray-50 dark:bg-gray-900/20 border-gray-200 dark:border-gray-800 text-gray-800 dark:text-gray-300";
     }
@@ -154,7 +154,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
       case "info":
         return (
           <svg
-            className="w-5 h-5 text-blue-600 dark:text-blue-400"
+            className="w-5 h-5 text-brand-700 dark:text-sand"
             fill="none"
             stroke="currentColor"
             viewBox="0 0 24 24"
@@ -179,31 +179,29 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
       {children}
 
       {/* Toast Container — z above HeaderAesthetics (9998) and desktop mega menu portal (9999); below mobile menu (99999) and book checkout (100000). */}
-      <div className="fixed top-[max(1rem,env(safe-area-inset-top))] right-[max(1rem,env(safe-area-inset-right))] z-[10050] space-y-3 max-w-sm w-full">
+      <div className="fixed top-[max(1rem,env(safe-area-inset-top))] right-[max(0.75rem,env(safe-area-inset-right))] z-[10050] w-[calc(100vw-1.5rem)] max-w-sm space-y-2">
         {toasts.map((toast) => (
           <div
             key={toast.id}
             className={`
-              transform transition-all duration-500 ease-out
               animate-in slide-in-from-right-full
               ${getToastStyles(toast.type)}
-              border rounded-xl shadow-lg backdrop-blur-sm p-4
-              hover:scale-105 cursor-pointer
+              cursor-pointer rounded-3xl border py-2.5 pl-5 pr-2 shadow-lg backdrop-blur-sm
             `}
             onClick={() => removeToast(toast.id)}
           >
-            <div className="flex items-start space-x-3">
+            <div className="flex items-center gap-3">
               <div className="flex-shrink-0">{getToastIcon(toast.type)}</div>
               <div className="flex-1 min-w-0">
-                <h4 className="text-sm font-semibold leading-5">
+                <h4 className="m-0 text-[15px] font-medium leading-5">
                   {toast.title}
                 </h4>
-                <p className="text-sm mt-1 leading-5 opacity-90">
-                  {toast.message}
-                </p>
+                <p className="m-0 mt-0.5 text-sm leading-5">{toast.message}</p>
               </div>
               <button
-                className="flex-shrink-0 ml-2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors"
+                aria-label="Dismiss"
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full opacity-70 transition-opacity hover:opacity-100"
+                type="button"
                 onClick={(e) => {
                   e.stopPropagation();
                   removeToast(toast.id);

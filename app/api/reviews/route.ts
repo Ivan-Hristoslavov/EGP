@@ -1,24 +1,28 @@
 import { NextRequest, NextResponse } from "next/server";
 
+import { requireAdmin } from "@/lib/admin-auth";
+import { isGenuineReview } from "@/lib/public-reviews";
+import { supabaseAdmin } from "@/lib/supabase";
 import { createClient } from "@/lib/supabase/server";
 
 export async function GET(request: NextRequest) {
-  try {
-    const supabase = createClient();
-    const { searchParams } = new URL(request.url);
-    const isAdminMode = searchParams.get("all") === "1";
+  const isAdminMode = new URL(request.url).searchParams.get("all") === "1";
 
-    let query = supabase
+  // Unapproved reviews and email addresses are for the admin panel only.
+  if (isAdminMode) {
+    const denied = await requireAdmin();
+
+    if (denied) return denied;
+  }
+
+  try {
+    const query = supabaseAdmin
       .from("reviews")
       .select("*")
       .order("created_at", { ascending: false });
-
-    // If not in admin mode, only return approved reviews
-    if (!isAdminMode) {
-      query = query.eq("is_approved", true);
-    }
-
-    const { data: reviews, error } = await query;
+    const { data, error } = isAdminMode
+      ? await query
+      : await query.eq("is_approved", true);
 
     if (error) {
       console.error("Error fetching reviews:", error);
@@ -28,6 +32,12 @@ export async function GET(request: NextRequest) {
         { status: 500 },
       );
     }
+
+    const reviews = isAdminMode
+      ? data
+      : (data ?? [])
+          .filter(isGenuineReview)
+          .map(({ customer_email: _email, ...review }) => review);
 
     return NextResponse.json({ reviews });
   } catch (error) {

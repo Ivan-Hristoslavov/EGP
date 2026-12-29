@@ -103,7 +103,7 @@ export function CalendarMonthGrid({
             <div
               key={`day-${day}-${index}`}
               className={clsx(
-                "group relative flex min-h-[6.5rem] flex-col rounded-md bg-content1 p-1.5 outline-none transition-colors duration-200 sm:min-h-[8.5rem] sm:p-2",
+                "group relative flex min-h-[6.5rem] flex-col rounded-xl bg-content1 p-1.5 outline-none transition-colors duration-200 sm:min-h-[8.5rem] sm:p-2",
                 "focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background",
                 "hover:bg-default-100/60 dark:hover:bg-default-50/10",
                 "data-[today]:bg-primary/5 data-[today]:shadow-[inset_0_0_0_1px] data-[today]:shadow-primary/25",
@@ -165,9 +165,7 @@ export function CalendarMonthGrid({
                         aria-hidden
                         className={clsx(
                           "absolute inset-y-0 left-0 w-1 rounded-l",
-                          practitioner
-                            ? practitioner.color.dot
-                            : "bg-slate-400",
+                          practitioner ? practitioner.color.dot : "bg-gray-400",
                         )}
                       />
                       {formatTime(booking.time)}
@@ -202,7 +200,7 @@ export function CalendarMonthGrid({
                 ))}
                 {dayBookings.length > 3 ? (
                   <button
-                    className="mt-auto rounded-md py-1 text-center text-[10px] font-semibold text-primary transition-colors hover:bg-primary/10 sm:text-xs"
+                    className="mt-auto rounded-full py-1 text-center text-[10px] font-semibold text-primary transition-colors hover:bg-primary/10 sm:text-xs"
                     title={`See all ${dayBookings.length} bookings`}
                     type="button"
                     onClick={(e) => {

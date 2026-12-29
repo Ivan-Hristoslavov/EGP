@@ -3,6 +3,7 @@ import { MetadataRoute } from "next";
 import { createClient } from "@/lib/supabase/server";
 import { supabaseAdmin } from "@/lib/supabase";
 import { siteConfig } from "@/config/site";
+import { TREATMENT_CATEGORIES, treatmentEntries } from "@/lib/treatments";
 
 const baseUrl = () => siteConfig.url.replace(/\/$/, "");
 
@@ -43,9 +44,6 @@ async function isPressPageEnabled(): Promise<boolean> {
   }
 }
 
-// Service slugs that have their own page which redirects elsewhere.
-const REDIRECTED_SERVICE_SLUGS = new Set(["anti-wrinkle-injections"]);
-
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticEntries: MetadataRoute.Sitemap = [
     entry("/", { changeFrequency: "weekly", priority: 1 }),
@@ -54,27 +52,23 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     entry("/blog", { changeFrequency: "weekly", priority: 0.75 }),
     entry("/find-us", { changeFrequency: "monthly", priority: 0.7 }),
     entry("/book", { changeFrequency: "weekly", priority: 0.95 }),
-    entry("/book/new", { changeFrequency: "weekly", priority: 0.85 }),
-    entry("/book-consultation", { changeFrequency: "monthly", priority: 0.8 }),
     entry("/conditions", { changeFrequency: "weekly", priority: 0.85 }),
+    entry("/reviews", { changeFrequency: "monthly", priority: 0.5 }),
     entry("/gdpr", { changeFrequency: "yearly", priority: 0.25 }),
     entry("/terms", { changeFrequency: "yearly", priority: 0.35 }),
     entry("/privacy", { changeFrequency: "yearly", priority: 0.35 }),
-    entry("/services/face", { changeFrequency: "monthly", priority: 0.8 }),
-    entry("/services/body", { changeFrequency: "monthly", priority: 0.8 }),
-    entry("/services/fillers", { changeFrequency: "monthly", priority: 0.8 }),
-    entry("/services/anti-wrinkle", {
-      changeFrequency: "monthly",
-      priority: 0.85,
-    }),
-    entry("/services/baby-botox", {
-      changeFrequency: "monthly",
-      priority: 0.75,
-    }),
-    entry("/services/free-discovery-consultation", {
-      changeFrequency: "monthly",
-      priority: 0.75,
-    }),
+    ...TREATMENT_CATEGORIES.map((category) =>
+      entry(`/services/${category.slug}`, {
+        changeFrequency: "monthly",
+        priority: 0.85,
+      }),
+    ),
+    ...treatmentEntries.map((treatment) =>
+      entry(`/services/${treatment.slug}`, {
+        changeFrequency: "monthly",
+        priority: 0.8,
+      }),
+    ),
   ];
 
   const faceConditions = [
@@ -149,7 +143,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       .eq("is_active", true);
 
     for (const s of services || []) {
-      if (!s.slug || REDIRECTED_SERVICE_SLUGS.has(s.slug)) continue;
+      if (!s.slug) continue;
       const last = s.updated_at;
 
       dynamic.push(
@@ -170,7 +164,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     conditionsFromDb = (conditions || []).length > 0;
 
     for (const c of conditions || []) {
-      if (!c.slug) continue;
+      // Doubled dashes are duplicates that redirect to the clean address.
+      if (!c.slug || c.slug.includes("--")) continue;
       const last = c.updated_at;
 
       dynamic.push(

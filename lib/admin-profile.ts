@@ -46,6 +46,36 @@ export async function getAdminProfile(): Promise<AdminProfile | null> {
   }
 }
 
+/** Columns that may leave the server on public pages. */
+const PUBLIC_PROFILE_FIELDS = [
+  "id",
+  "name",
+  "email",
+  "business_email",
+  "phone",
+  "whatsapp",
+  "company_name",
+  "company_address",
+  "google_maps_address",
+  "how_to_find_us",
+  "how_to_reach_us",
+  "transport_options",
+  "nearby_landmarks",
+  "created_at",
+  "updated_at",
+] as const satisfies ReadonlyArray<keyof AdminProfile>;
+
+/** The part of the profile that client components may receive. */
+export function toPublicProfile(
+  profile: AdminProfile | null,
+): AdminProfile | null {
+  if (!profile) return null;
+
+  return Object.fromEntries(
+    PUBLIC_PROFILE_FIELDS.map((field) => [field, profile[field] ?? null]),
+  ) as unknown as AdminProfile;
+}
+
 export interface AdminContactInfo {
   phone: string;
   email: string;

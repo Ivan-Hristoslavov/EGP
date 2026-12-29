@@ -5,7 +5,7 @@ import type { AdminProfile } from "@/lib/admin-profile";
 
 import * as React from "react";
 import { HeroUIProvider } from "@heroui/system";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { ThemeProvider as NextThemesProvider } from "next-themes";
 
 import { AdminProfileProvider } from "@/components/AdminProfileContext";
@@ -31,12 +31,15 @@ export function Providers({
   initialAdminProfile = null,
 }: ProvidersProps) {
   const router = useRouter();
+  const isAdmin = usePathname()?.startsWith("/admin");
 
   return (
     <NextThemesProvider
       attribute="class"
       defaultTheme="light"
       enableSystem={true}
+      // The public site has one, light, design; dark mode belongs to the admin.
+      forcedTheme={isAdmin ? undefined : "light"}
       themes={["light", "dark"]}
       {...themeProps}
     >

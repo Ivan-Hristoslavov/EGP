@@ -153,10 +153,10 @@ export function DeleteCustomerModal({
 
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
-      <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto transition-colors duration-300">
-        <div className="p-8">
+      <div className="bg-white dark:bg-gray-800 rounded-4xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto transition-colors duration-300">
+        <div className="p-5 sm:p-8">
           {/* Header */}
-          <div className="flex items-center justify-between mb-6">
+          <div className="flex items-center justify-between mb-4 sm:mb-6">
             <div className="flex items-center">
               <div className="w-12 h-12 bg-red-100 dark:bg-red-900/20 rounded-full flex items-center justify-center mr-4">
                 <svg
@@ -203,7 +203,7 @@ export function DeleteCustomerModal({
           </div>
 
           {/* Customer Info */}
-          <div className="bg-gray-50 dark:bg-gray-700 rounded-xl p-6 mb-6">
+          <div className="bg-gray-50 dark:bg-gray-700 rounded-3xl p-4 sm:p-6 mb-4 sm:mb-6">
             <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4 transition-colors duration-300">
               Customer Information
             </h3>
@@ -236,7 +236,7 @@ export function DeleteCustomerModal({
           </div>
 
           {/* Data to be deleted */}
-          <div className="bg-red-50 dark:bg-red-900/10 rounded-xl p-6 mb-6 border border-red-200 dark:border-red-800">
+          <div className="bg-red-50 dark:bg-red-900/10 rounded-3xl p-4 sm:p-6 mb-4 sm:mb-6 border border-red-200 dark:border-red-800">
             <h3 className="text-lg font-semibold text-red-800 dark:text-red-200 mb-4 transition-colors duration-300">
               Data That Will Be Deleted
             </h3>
@@ -294,7 +294,7 @@ export function DeleteCustomerModal({
                   (dataSummary.bookings.count > 0 ||
                     dataSummary.payments.count > 0 ||
                     dataSummary.invoices.count > 0) && (
-                    <div className="mt-4 p-3 bg-red-100 dark:bg-red-900/20 rounded-lg border border-red-200 dark:border-red-800">
+                    <div className="mt-4 p-3 bg-red-100 dark:bg-red-900/20 rounded-2xl border border-red-200 dark:border-red-800">
                       <div className="flex items-start">
                         <svg
                           className="w-5 h-5 text-red-600 dark:text-red-400 mt-0.5 mr-2 flex-shrink-0"
@@ -336,7 +336,7 @@ export function DeleteCustomerModal({
             )}
 
             {/* Warning message */}
-            <div className="mt-4 p-3 bg-red-100 dark:bg-red-900/20 rounded-lg border border-red-200 dark:border-red-800">
+            <div className="mt-4 p-3 bg-red-100 dark:bg-red-900/20 rounded-2xl border border-red-200 dark:border-red-800">
               <div className="flex items-start">
                 <svg
                   className="w-5 h-5 text-red-600 dark:text-red-400 mt-0.5 mr-2 flex-shrink-0"
@@ -364,12 +364,12 @@ export function DeleteCustomerModal({
           </div>
 
           {/* Confirmation */}
-          <div className="mb-6">
+          <div className="mb-4 sm:mb-6">
             <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2 transition-colors duration-300">
               Type "DELETE" to confirm
             </label>
             <input
-              className={`block w-full border rounded-lg p-3 transition-colors duration-300 ${
+              className={`block w-full border rounded-2xl p-3 transition-colors duration-300 ${
                 error
                   ? "border-red-500 dark:border-red-400 bg-red-50 dark:bg-red-900/10 text-red-900 dark:text-red-100"
                   : "border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-red-500 focus:border-red-500"
@@ -390,14 +390,14 @@ export function DeleteCustomerModal({
           {/* Action Buttons */}
           <div className="flex justify-end space-x-3">
             <button
-              className="px-6 py-3 text-sm font-medium text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-600 transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="px-4 sm:px-6 py-3 text-sm font-medium text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-full hover:bg-gray-50 dark:hover:bg-gray-600 transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
               disabled={isDeleting}
               onClick={onClose}
             >
               Cancel
             </button>
             <button
-              className="px-6 py-3 text-sm font-medium text-white bg-red-600 hover:bg-red-700 rounded-lg transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed flex items-center"
+              className="px-4 sm:px-6 py-3 text-sm font-medium text-white bg-red-600 hover:bg-red-700 rounded-full transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed flex items-center"
               disabled={
                 isDeleting || confirmationText !== "DELETE" || countdown > 0
               }

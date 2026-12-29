@@ -10,7 +10,7 @@ export default function ThemeToggleButton({
 }: {
   className?: string;
 } = {}) {
-  const { theme, setTheme } = useTheme();
+  const { resolvedTheme: theme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
 
   // Prevent hydration mismatch
@@ -20,7 +20,7 @@ export default function ThemeToggleButton({
 
   if (!mounted) {
     return (
-      <div className="p-2 rounded-full bg-white dark:bg-gray-800 border-2 border-[#E6DDD1] dark:border-[#CFC4B6] w-9 h-9" />
+      <div className="h-11 w-11 shrink-0 rounded-full bg-egp-beige dark:bg-gray-700" />
     );
   }
 
@@ -30,15 +30,15 @@ export default function ThemeToggleButton({
         theme === "light" ? "Switch to dark mode" : "Switch to light mode"
       }
       className={clsx(
-        "p-2 rounded-full bg-white dark:bg-gray-800 border-2 border-[#E6DDD1] dark:border-[#CFC4B6] hover:border-[#D4C9BC] dark:hover:border-[#E6DDD1] transition-all shadow-md hover:shadow-lg active:scale-95",
+        "flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-egp-beige text-ink transition-[background-color,transform] duration-300 ease-egp hover:bg-sand active:scale-95 dark:bg-gray-700 dark:text-sand dark:hover:bg-gray-600",
         className,
       )}
       onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
     >
       {theme === "light" ? (
-        <Moon className="w-5 h-5 text-gray-900 dark:text-[#d8c5a7]" />
+        <Moon className="w-5 h-5" />
       ) : (
-        <Sun className="w-5 h-5 text-gray-900 dark:text-[#d8c5a7]" />
+        <Sun className="w-5 h-5" />
       )}
     </button>
   );

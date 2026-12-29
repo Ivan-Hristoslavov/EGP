@@ -142,15 +142,12 @@ export default function AdminSocialPage() {
   ];
 
   return (
-    <div className="p-4 sm:p-6 max-w-2xl">
-      <h1 className="text-xl sm:text-2xl font-bold text-foreground mb-2">
-        Social Media
-      </h1>
-      <p className="text-sm text-default-500 mb-6">
+    <div className="max-w-3xl">
+      <p className="mb-3 px-2 text-sm text-default-600">
         These links appear in the footer, floating contact buttons, and anywhere
         social icons are shown.
       </p>
-      <Card className="border border-divider">
+      <Card shadow="none">
         <CardBody className="p-4 sm:p-6">
           <div className={formLayout.gridFields}>
             {fields.map(({ key, label, icon, placeholder }) => (
@@ -171,6 +168,7 @@ export default function AdminSocialPage() {
             ))}
           </div>
           <Button
+            radius="full"
             className="mt-4 min-h-[44px] w-full sm:w-auto"
             color="primary"
             isDisabled={saving}

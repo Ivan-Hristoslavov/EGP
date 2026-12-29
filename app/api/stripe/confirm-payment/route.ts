@@ -45,7 +45,6 @@ export async function POST(request: NextRequest) {
 
       console.log("=== Payment Confirmed - Processing Booking ===");
       console.log("PaymentIntent ID:", paymentIntentId);
-      console.log("Metadata received:", JSON.stringify(metadata, null, 2));
 
       const services = metadata.services ? JSON.parse(metadata.services) : [];
       const selectedDate = metadata.selectedDate;
@@ -135,12 +134,6 @@ export async function POST(request: NextRequest) {
           ? metadata.customerPhone.trim()
           : null;
 
-      console.log("Customer data from metadata:", {
-        customerName,
-        customerEmail,
-        customerPhone,
-      });
-
       // Try to get email from Stripe customer if not in metadata
       let finalCustomerEmail = customerEmail;
 
@@ -156,7 +149,6 @@ export async function POST(request: NextRequest) {
             stripeCustomer.email
           ) {
             finalCustomerEmail = stripeCustomer.email.toLowerCase();
-            console.log("Got email from Stripe customer:", finalCustomerEmail);
           }
         } catch (error) {
           console.warn("Could not retrieve customer email from Stripe:", error);

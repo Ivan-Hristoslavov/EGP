@@ -1,247 +1,301 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 
-import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import Image from "next/image";
 
+import { ConsultationPanel } from "@/components/site/ConsultationPanel";
 import { siteConfig } from "@/config/site";
-import { createClient } from "@/lib/supabase/server";
-import ImageWithSkeleton from "@/components/ImageWithSkeleton";
-import { typography, textColors } from "@/config/typography";
+import copy from "@/content/about.json";
+import { editedSinceRedesign } from "@/lib/cms-freshness";
 import {
   aboutContentLooksLikeHtml,
   sanitizeAboutBodyHtml,
 } from "@/lib/sanitize-about-html";
+import { createClient } from "@/lib/supabase/server";
 
-/** CMS content must not be frozen at build time (unlike `next dev`, production would serve stale HTML until redeploy). */
 export const dynamic = "force-dynamic";
 
-type AboutContentSection = {
+interface AboutSection {
   id: string;
-  section_type: string;
-  heading?: string;
-  content?: string;
-  image_url?: string;
-  bullet_points?: string[];
-};
-
-// Split long content into paragraphs
-function contentToParagraphs(content: string | undefined): string[] {
-  if (!content?.trim()) return [];
-
-  return content
-    .split(/\n\n+/)
-    .map((p) => p.trim())
-    .filter(Boolean);
+  heading?: string | null;
+  content?: string | null;
+  image_url?: string | null;
+  bullet_points?: string[] | null;
 }
 
-const aboutBodyClassName = `${typography.lead} ${textColors.body} leading-relaxed max-w-xl space-y-4 [&_a]:text-[#464C45] [&_a]:underline dark:[&_a]:text-[#c9c1b0] [&_ul]:list-disc [&_ul]:pl-6 [&_ol]:list-decimal [&_ol]:pl-6`;
+const defaults: AboutSection[] = copy.sections.map((section) => ({
+  id: section.heading,
+  heading: section.heading,
+  content: section.text.join("\n\n"),
+}));
 
-function AboutSectionBody({ content }: { content?: string }) {
-  if (!content?.trim()) return null;
-
-  if (aboutContentLooksLikeHtml(content)) {
-    const html = sanitizeAboutBodyHtml(content);
-
-    return (
-      <div
-        dangerouslySetInnerHTML={{ __html: html }}
-        className={`${aboutBodyClassName} [&_h1]:text-2xl [&_h1]:sm:text-3xl [&_h1]:font-bold [&_h1]:text-gray-900 [&_h1]:dark:text-white [&_h2]:text-xl [&_h2]:sm:text-2xl [&_h2]:font-bold [&_h2]:text-gray-900 [&_h2]:dark:text-white [&_h3]:text-lg [&_h3]:font-semibold [&_h3]:text-gray-900 [&_h3]:dark:text-white`}
-      />
-    );
-  }
-
-  const paras = contentToParagraphs(content);
-
-  if (paras.length > 0) {
-    return (
-      <div className={aboutBodyClassName}>
-        {paras.map((para, i) => (
-          <p key={i}>{para}</p>
-        ))}
-      </div>
-    );
-  }
-
-  return (
-    <div className={aboutBodyClassName}>
-      <p>{content}</p>
-    </div>
-  );
-}
-
-async function getAboutContent(): Promise<AboutContentSection[]> {
+/** Sections edited in the admin panel since the redesign, or the built-in copy. */
+async function getSections(): Promise<AboutSection[]> {
   try {
-    const supabase = createClient();
-    const { data, error } = await supabase
+    const { data, error } = await createClient()
       .from("about_content")
       .select("*")
       .eq("is_active", true)
       .order("order", { ascending: true });
 
-    if (error) {
-      console.error("Error fetching about content:", error);
+    if (error) throw error;
+    const edited = (data ?? []).filter(editedSinceRedesign);
 
-      return [];
-    }
-
-    return (data as AboutContentSection[]) ?? [];
+    return edited.length > 0 ? edited : defaults;
   } catch (error) {
-    console.error("Error in getAboutContent:", error);
+    console.error("Error fetching about content:", error);
 
-    return [];
+    return defaults;
   }
 }
 
 export async function generateMetadata(): Promise<Metadata> {
-  const sections = await getAboutContent();
-  const firstContent = sections[0]?.content;
-  const description = firstContent
-    ? firstContent.slice(0, 160).trim() + (firstContent.length > 160 ? "…" : "")
-    : "Learn about EGP Aesthetics London - our story, values, and commitment to exceptional aesthetic treatments.";
+  const text = ((await getSections())[0]?.content ?? "")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
 
   return {
     title: `About Us | ${siteConfig.name}`,
-    description,
-    alternates: {
-      canonical: `${siteConfig.url}/about`,
-    },
+    description: text.length > 160 ? `${text.slice(0, 159).trim()}…` : text,
+    alternates: { canonical: `${siteConfig.url}/about` },
   };
 }
 
-export default async function AboutPage() {
-  const sections = await getAboutContent();
-
-  // First section with image = full-viewport hero. Rest = stacked below.
-  const heroSection = sections.find(
-    (s) =>
-      s.image_url && (s.section_type === "hero" || s.section_type === "story"),
-  );
-  const otherSections = sections.filter((s) => s.id !== heroSection?.id);
-
-  const sectionLabel: Record<string, string> = {
-    hero: "About Us",
-    story: "Our Story",
-    why_choose_us: "Why Choose Us",
-    values: "Our Values",
-  };
+function Body({ section }: { section: AboutSection }) {
+  const content = section.content?.trim() ?? "";
 
   return (
-    <div className="min-h-screen bg-white dark:bg-gray-950">
-      {/* Full-viewport hero: text left, large image right */}
-      {heroSection && heroSection.image_url ? (
-        <section className="min-h-0 flex flex-col lg:flex-row lg:min-h-[85vh]">
-          {/* Left: text — content centered or scrollable */}
-          <div className="flex-1 flex flex-col min-h-0 lg:max-w-[50%]">
-            <div className="flex flex-col justify-center flex-1 px-6 py-12 sm:px-10 sm:py-16 lg:px-16 lg:py-20 xl:px-24 overflow-y-auto">
-              <Link
-                className="inline-flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors mb-8 lg:mb-10"
-                href="/"
-              >
-                <ArrowLeft className="w-4 h-4" />
-                Back
-              </Link>
+    <>
+      {aboutContentLooksLikeHtml(content) ? (
+        <div
+          dangerouslySetInnerHTML={{ __html: sanitizeAboutBodyHtml(content) }}
+          className="egp-lead [&_a]:underline [&_li]:mb-2 [&_ol]:list-decimal [&_ol]:pl-6 [&_p]:mb-5 [&_ul]:list-disc [&_ul]:pl-6"
+        />
+      ) : (
+        content
+          .split(/\n\n+/)
+          .filter(Boolean)
+          .map((text) => (
+            <p key={text} className="egp-lead m-0 mb-5 last:mb-0">
+              {text}
+            </p>
+          ))
+      )}
+      {section.bullet_points && section.bullet_points.length > 0 && (
+        <ul className="m-0 mt-6 flex list-none flex-col gap-2 p-0">
+          {section.bullet_points.map((point) => (
+            <li key={point} className="rounded-3xl bg-white px-6 py-4 text-ink">
+              {point}
+            </li>
+          ))}
+        </ul>
+      )}
+    </>
+  );
+}
 
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gray-500 dark:text-gray-400 mb-3">
-                {sectionLabel[heroSection.section_type] || "About"}
-              </p>
-              {heroSection.heading && (
-                <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white tracking-tight mb-6 md:mb-8 max-w-xl">
-                  {heroSection.heading}
-                </h1>
-              )}
-              <AboutSectionBody content={heroSection.content} />
-              <Link
-                className="inline-block mt-8 px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 bg-egp-green dark:bg-egp-green-dark text-white hover:opacity-90 shadow-md hover:shadow-lg w-auto min-w-0"
-                href="/#services"
-                style={{ width: "fit-content" }}
-              >
-                Our Services
-              </Link>
+const Photo = ({
+  src,
+  alt,
+  className,
+  children,
+}: {
+  src: string;
+  alt: string;
+  className: string;
+  children?: ReactNode;
+}) => (
+  <div className={className} data-reveal="wipe">
+    <Image
+      fill
+      alt={alt}
+      className="egp-drift object-cover"
+      quality={90}
+      sizes="(min-width: 1024px) 50vw, 100vw"
+      src={src}
+      unoptimized={src.startsWith("http")}
+    />
+    {children}
+  </div>
+);
+
+interface Person {
+  name: string;
+  role: string;
+  photo: string;
+  bio: string[];
+}
+
+const people: Person[] = copy.sisters.people;
+
+const Biography = ({ person }: { person: Person }) => (
+  <div>
+    <h3 className="m-0 text-[clamp(20px,1.8vw,24px)] font-light tracking-[-0.03em]">
+      {person.name}
+    </h3>
+    {person.role && (
+      <p className="m-0 mt-3 text-base text-muted">{person.role}</p>
+    )}
+    {person.bio.map((text) => (
+      <p key={text} className="egp-body m-0 mt-5 max-w-[40em]">
+        {text}
+      </p>
+    ))}
+  </div>
+);
+
+export default async function AboutPage() {
+  const pending = people.find((person) => person.bio.length === 0);
+  const written = people.find((person) => person.bio.length > 0) ?? people[0];
+  const [story, ...rest] = await getSections();
+  // One long text stands beside a photograph; the short ones pair up as panels.
+  const longest = rest.reduce<AboutSection | undefined>(
+    (best, item) =>
+      (item.content?.length ?? 0) > (best?.content?.length ?? 0) ? item : best,
+    undefined,
+  );
+  const split = longest ? rest.indexOf(longest) : 0;
+  const before = rest.slice(0, split);
+  const after = rest.slice(split + 1);
+  const tones = [
+    "egp-dark bg-egp-green text-white",
+    "bg-egp-beige",
+    "bg-egp-beige-lighter",
+  ];
+
+  return (
+    <>
+      <section className="egp-panel bg-egp-beige">
+        <div className="mx-auto grid max-w-[1440px] gap-[clamp(19px,2.56vw,46px)] p-[clamp(10px,1.2vw,18px)] lg:grid-cols-[1.15fr_1fr]">
+          <div className="flex flex-col justify-center pr-4 pl-[max(clamp(8px,1.76vw,14px),calc(47.7vw-590px))] pb-[clamp(16px,2.56vw,41px)] pt-[clamp(24px,3.84vw,59px)]">
+            <h1 className="egp-h1 egp-rise m-0">{story?.heading}</h1>
+            <div className="egp-rise mt-4 max-w-[34em] text-[clamp(17px,1.4vw,20px)] font-light [&_.egp-lead]:text-[length:inherit] [&_.egp-lead]:leading-[1.42]">
+              {story && <Body section={story} />}
             </div>
           </div>
+          <Photo
+            alt={
+              story?.image_url
+                ? (story.heading ?? "")
+                : "Eli and Galina outside in London"
+            }
+            className="egp-contour min-h-[clamp(299px,36vw,500px)]"
+            src={story?.image_url || "/images/site/sisters.jpg"}
+          />
+        </div>
+      </section>
 
-          {/* Right: image fits on screen with rounding */}
-          <div className="relative w-full lg:w-[50%] flex-shrink-0 flex items-center justify-center lg:min-h-[85vh] p-4 lg:p-6">
-            <div className="relative w-full max-h-[70vh] lg:max-h-[80vh] aspect-[3/4] lg:aspect-[4/5] rounded-2xl overflow-hidden bg-gray-100 dark:bg-gray-900 shadow-lg">
-              <ImageWithSkeleton
-                fill
-                priority
-                unoptimized
-                alt={heroSection.heading || "About EGP Aesthetics"}
-                className="object-cover"
-                containerClassName="absolute inset-0 w-full h-full"
-                sizes="(max-width: 1023px) 100vw, 50vw"
-                src={heroSection.image_url}
-              />
+      {before.map((section) => (
+        <section key={section.id} className="egp-section">
+          <div className="egp-wrap grid gap-x-12 gap-y-5 lg:grid-cols-[1fr_2fr]">
+            <h2 className="egp-h2 m-0" data-reveal="up">
+              {section.heading}
+            </h2>
+            <div
+              className="lg:columns-2 lg:gap-x-12"
+              data-reveal="up"
+              data-reveal-delay="1"
+            >
+              <Body section={section} />
             </div>
           </div>
         </section>
-      ) : sections.length > 0 ? (
-        /* No hero image: back link only; sections render below */
-        <div className="pt-8 px-6 sm:px-10 lg:px-16">
-          <Link
-            className="inline-flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors"
-            href="/"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            Back
-          </Link>
-        </div>
-      ) : null}
+      ))}
 
-      {/* Other sections: full width, stacked, minimal layout */}
-      {otherSections.length > 0 && (
-        <div className="w-full max-w-4xl mx-auto px-6 sm:px-10 lg:px-16 py-16 lg:py-24 space-y-20">
-          {otherSections.map((section) => {
-            const label =
-              sectionLabel[section.section_type] || section.section_type;
+      {longest && (
+        <section className="egp-panel bg-egp-beige-lighter">
+          <div className="egp-wrap grid gap-x-[clamp(22px,3.84vw,64px)] gap-y-6 md:gap-y-7 py-[clamp(30px,4.48vw,70px)] lg:grid-cols-[1fr_1.15fr]">
+            <div className="flex flex-col">
+              <h2 className="egp-h2 m-0" data-reveal="up">
+                {longest.heading}
+              </h2>
+              <Photo
+                alt={longest.image_url ? "" : "Treatment room at the clinic"}
+                className="egp-contour-end mt-6 md:mt-7 aspect-[4/3] lg:aspect-auto lg:flex-1"
+                src={longest.image_url || "/images/site/room.jpg"}
+              />
+            </div>
+            <div>
+              <Body section={longest} />
+            </div>
+          </div>
+        </section>
+      )}
+
+      {after.length > 0 && (
+        <div className="mx-auto grid max-w-[1240px] gap-3 px-[clamp(8px,2.96vw,30px)] py-[clamp(38px,4.48vw,70px)] md:grid-cols-2">
+          {after.map((section, index) => {
+            const wide = after.length % 2 === 1 && index === after.length - 1;
 
             return (
-              <article key={section.id} className="scroll-mt-24">
-                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gray-500 dark:text-gray-400 mb-2">
-                  {label}
-                </p>
-                {section.heading && (
-                  <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white tracking-tight mb-6">
-                    {section.heading}
-                  </h2>
-                )}
-                <AboutSectionBody content={section.content} />
-                {section.bullet_points && section.bullet_points.length > 0 && (
-                  <ul className="mt-6 space-y-3">
-                    {section.bullet_points.map((bullet, idx) => (
-                      <li
-                        key={idx}
-                        className="flex items-start gap-3 text-gray-600 dark:text-gray-300"
-                      >
-                        <span className="text-[#9d9585] dark:text-[#b5ad9d] mt-0.5 font-bold">
-                          ✓
-                        </span>
-                        <span>{bullet}</span>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </article>
+              <section
+                key={section.id}
+                className={`rounded-4xl p-[clamp(21px,2.56vw,41px)] ${tones[index % tones.length]} ${wide ? "grid gap-x-12 gap-y-6 md:col-span-2 lg:grid-cols-[1fr_2fr]" : ""}`}
+                data-reveal="up"
+              >
+                <h2 className={`egp-h3 m-0 ${wide ? "" : "mb-5"}`}>
+                  {section.heading}
+                </h2>
+                <div className={wide ? "lg:columns-2 lg:gap-x-12" : undefined}>
+                  <Body section={section} />
+                </div>
+              </section>
             );
           })}
         </div>
       )}
 
-      {sections.length === 0 && (
-        <div className="max-w-xl mx-auto px-6 py-24 text-center">
-          <p className="text-lg text-gray-600 dark:text-gray-400">
-            About page content is being updated. Please check back soon.
-          </p>
-          <Link
-            className="inline-flex items-center gap-2 mt-6 text-gray-900 dark:text-white font-medium"
-            href="/"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            Back
-          </Link>
-        </div>
-      )}
-    </div>
+      <section className="egp-wrap pb-[clamp(44px,5.12vw,77px)]">
+        <h2
+          className="egp-h2 m-0 mb-[clamp(19px,2.56vw,41px)]"
+          data-reveal="up"
+        >
+          {copy.sisters.heading}
+        </h2>
+        {pending ? (
+          // Until the second biography arrives, both portraits stand beside the first.
+          <div className="grid gap-x-[clamp(19px,3.84vw,64px)] gap-y-5 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:grid-rows-[1fr_1fr]">
+            <Photo
+              alt={written.name}
+              className="egp-contour aspect-[5/4] md:aspect-auto [&_img]:object-[50%_22%]"
+              src={written.photo}
+            />
+            <div className="md:col-start-2 md:row-span-2 md:row-start-1">
+              <Biography person={written} />
+            </div>
+            <div className="flex flex-col max-md:mt-4">
+              <Photo
+                alt={pending.name}
+                className="egp-contour-end aspect-[5/4] md:aspect-auto md:min-h-0 md:flex-1 [&_img]:object-[50%_22%]"
+                src={pending.photo}
+              />
+              <div className="mt-4">
+                <Biography person={pending} />
+              </div>
+            </div>
+          </div>
+        ) : (
+          people.map((person, index) => (
+            <article
+              key={person.name}
+              className="mb-[clamp(27px,3.84vw,58px)] grid items-start gap-x-[clamp(19px,3.84vw,64px)] gap-y-5 md:gap-y-6 last:mb-0 md:grid-cols-[minmax(0,420px)_1fr]"
+            >
+              <Photo
+                alt={person.name}
+                className={`${index % 2 ? "egp-contour-end" : "egp-contour"} aspect-[4/5]`}
+                src={person.photo}
+              />
+              <Biography person={person} />
+            </article>
+          ))
+        )}
+      </section>
+
+      <ConsultationPanel
+        text="Visit us at 809 Wandsworth Road, London. Book a complimentary discovery consultation and digital skin analysis."
+        title="Come and meet us"
+      />
+    </>
   );
 }

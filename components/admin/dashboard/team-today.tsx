@@ -1,6 +1,5 @@
 "use client";
 
-import { Card, CardBody, CardHeader } from "@heroui/react";
 import { AlertTriangle, CalendarOff, ChevronRight } from "lucide-react";
 
 import { PractitionerAvatar } from "@/components/admin/calendar/practitioner-avatar";
@@ -42,14 +41,14 @@ export function DashboardTeamToday({
   );
 
   return (
-    <Card className="h-full border border-divider shadow-sm">
-      <CardHeader className="flex flex-col items-start gap-0.5 border-b border-divider px-4 py-4 sm:px-6">
-        <p className="text-[11px] font-medium uppercase tracking-wide text-default-500">
-          {dayLabel}
-        </p>
-        <h2 className="text-lg font-semibold sm:text-xl">The team</h2>
-      </CardHeader>
-      <CardBody className="gap-2 p-3 sm:p-4">
+    <section className="flex h-full flex-col rounded-4xl bg-egp-beige-lighter p-[clamp(14px,2vw,32px)] dark:bg-gray-800">
+      <h2 className="m-0 text-[clamp(22px,2vw,28px)] font-light tracking-[-0.025em]">
+        Team
+      </h2>
+      <p className="m-0 mt-1 text-sm text-gray-600 dark:text-gray-300">
+        {dayLabel}
+      </p>
+      <div className="mt-3 flex flex-col sm:mt-5 gap-2">
         {rows.length === 0 ? (
           <p className="px-2 py-6 text-center text-sm text-default-500">
             No active team members yet. Add them on the Team page.
@@ -58,7 +57,7 @@ export function DashboardTeamToday({
           rows.map(({ member, count, nextTime, isOff }) => (
             <button
               key={member.id}
-              className="flex min-h-[64px] w-full items-center gap-3 rounded-xl border border-default-200/70 px-3 py-2 text-left transition-colors hover:bg-default-100/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              className="flex min-h-[60px] sm:min-h-[72px] w-full items-center gap-3.5 rounded-full bg-white px-4 py-2 text-left transition-colors hover:bg-egp-beige dark:bg-gray-700/60 dark:hover:bg-gray-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
               type="button"
               onClick={onOpenCalendar}
             >
@@ -69,12 +68,12 @@ export function DashboardTeamToday({
                 size="md"
               />
               <span className="min-w-0 flex-1">
-                <span className="block truncate text-sm font-semibold text-foreground">
+                <span className="block truncate font-medium text-foreground">
                   {member.name}
                 </span>
-                <span className="block truncate text-xs text-default-500">
+                <span className="block truncate text-sm text-gray-600 dark:text-gray-300">
                   {isOff ? (
-                    <span className="inline-flex items-center gap-1 font-medium text-warning-700 dark:text-warning-300">
+                    <span className="inline-flex items-center gap-1 font-medium text-warning-700 dark:text-warning-700">
                       <CalendarOff aria-hidden className="h-3 w-3" />
                       Day off
                     </span>
@@ -88,10 +87,10 @@ export function DashboardTeamToday({
                 </span>
               </span>
               <span className="flex shrink-0 items-center gap-1 text-right">
-                <span className="text-xl font-bold tabular-nums text-foreground">
+                <span className="text-2xl font-light tabular-nums text-foreground">
                   {count}
                 </span>
-                <span className="text-[11px] text-default-500">
+                <span className="sr-only">
                   {count === 1 ? "booking" : "bookings"}
                 </span>
                 <ChevronRight
@@ -105,7 +104,7 @@ export function DashboardTeamToday({
 
         {unassigned > 0 ? (
           <button
-            className="flex min-h-[44px] items-center gap-2 rounded-xl border border-dashed border-warning-400 bg-warning-50 px-3 py-2 text-left text-xs font-medium text-warning-800 hover:bg-warning-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:border-warning-500/50 dark:bg-warning-500/10 dark:text-warning-200"
+            className="flex min-h-[44px] items-center gap-2 rounded-3xl bg-warning-100 px-5 py-3 text-left text-sm font-medium text-warning-800 hover:bg-warning-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:border-warning-500/50 dark:bg-warning-500/10 dark:text-warning-800"
             type="button"
             onClick={onOpenCalendar}
           >
@@ -115,7 +114,7 @@ export function DashboardTeamToday({
             calendar.
           </button>
         ) : null}
-      </CardBody>
-    </Card>
+      </div>
+    </section>
   );
 }

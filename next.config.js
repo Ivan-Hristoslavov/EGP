@@ -3,6 +3,9 @@ const nextConfig = {
   serverExternalPackages: ['bcryptjs'],
   async redirects() {
     return [
+      // The old client portal is switched off; new client accounts are a separate phase.
+      { source: '/customer/:path*', destination: '/', permanent: false },
+      { source: '/membership/:path*', destination: '/services', permanent: false },
       { source: '/admin/invoices', destination: '/admin/dashboard', permanent: false },
       { source: '/admin/settings/vat', destination: '/admin/dashboard', permanent: false },
       { source: '/admin/site-guidance', destination: '/admin/dashboard', permanent: false },
@@ -22,6 +25,8 @@ const nextConfig = {
     ];
   },
   images: {
+    // 90 is for the clinic's photographs, 75 for everything else.
+    qualities: [75, 90],
     remotePatterns: [
       {
         protocol: 'https',

@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 
-import TermsPageClient from "./terms-client";
-
+import { LegalPage } from "@/components/site/LegalPage";
 import { getAdminProfile } from "@/lib/admin-profile";
 import { canonicalUrl } from "@/lib/seo";
+
+export const revalidate = 300;
 
 export async function generateMetadata(): Promise<Metadata> {
   const profile = await getAdminProfile();
@@ -11,7 +12,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const canonical = canonicalUrl("/terms");
 
   return {
-    title: `Terms & Conditions | ${companyName} - Aesthetic Clinic London`,
+    title: "Terms & Conditions",
     description: `Terms and conditions for ${companyName} aesthetic services. Premier aesthetic clinic covering South West London.`,
     alternates: {
       canonical,
@@ -27,5 +28,5 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default function TermsPage() {
-  return <TermsPageClient />;
+  return <LegalPage page="terms" title="Terms & Conditions" />;
 }

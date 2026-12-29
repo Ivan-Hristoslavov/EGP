@@ -12,7 +12,10 @@ import HashNavigation from "@/components/HashNavigation";
 import { FirstVisitDiscountFormWrapper } from "@/components/FirstVisitDiscountFormWrapper";
 import CookieConsentModal from "@/components/CookieConsentModal";
 import LayoutMain from "@/components/LayoutMain";
-import { getAdminProfile } from "@/lib/admin-profile";
+import { getAdminProfile, toPublicProfile } from "@/lib/admin-profile";
+import { formatOpeningHours } from "@/lib/opening-hours";
+import { TREATMENT_CATEGORIES } from "@/lib/treatments";
+import { getTreatments } from "@/lib/treatments-server";
 import { createClient } from "@/lib/supabase/server";
 import { siteConfig } from "@/config/site";
 import { canonicalUrl, defaultOgImages, sameAsFromSiteConfig } from "@/lib/seo";
@@ -106,8 +109,8 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#E6DDD1" },
-    { media: "(prefers-color-scheme: dark)", color: "#1f2937" },
+    { media: "(prefers-color-scheme: light)", color: "#FFFFFF" },
+    { media: "(prefers-color-scheme: dark)", color: "#FFFFFF" },
   ],
 };
 
@@ -134,6 +137,20 @@ export default async function RootLayout({
     .from("admin_settings")
     .select("*");
 
+  const [{ data: workingHours }, treatments] = await Promise.all([
+    supabase
+      .from("working_hours")
+      .select("day_of_week, start_time, end_time, is_working_day"),
+    getTreatments(),
+  ]);
+
+  const menu = TREATMENT_CATEGORIES.map((category) => ({
+    ...category,
+    items: treatments
+      .filter((treatment) => treatment.category === category.slug)
+      .map(({ slug, name }) => ({ slug, name })),
+  })).filter((category) => category.items.length > 0);
+
   // Convert admin settings to object
   const settingsMap: { [key: string]: any } = {};
 
@@ -153,7 +170,7 @@ export default async function RootLayout({
     name: adminProfile?.company_name || "EGP",
     description: siteConfig.description,
     url: siteConfig.url,
-    telephone: adminProfile?.phone || "123456789",
+    telephone: adminProfile?.phone || siteConfig.contact.phone,
     email: adminProfile?.business_email || "",
     founder: {
       "@type": "Person",
@@ -176,25 +193,22 @@ export default async function RootLayout({
     },
     areaServed: [],
     serviceType: pricingCards?.map((card) => card.title) || [],
-    openingHoursSpecification: settingsMap.workingDays?.map((day: string) => ({
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: day.charAt(0).toUpperCase() + day.slice(1),
-      opens: settingsMap.workingHoursStart || "08:00",
-      closes: settingsMap.workingHoursEnd || "18:00",
-    })) || [
-      {
+    openingHoursSpecification: (workingHours ?? [])
+      .filter((row) => row.is_working_day && row.start_time && row.end_time)
+      .map((row) => ({
         "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-        opens: "08:00",
-        closes: "18:00",
-      },
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: "Saturday",
-        opens: "09:00",
-        closes: "17:00",
-      },
-    ],
+        dayOfWeek: [
+          "Sunday",
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+        ][row.day_of_week],
+        opens: row.start_time.slice(0, 5),
+        closes: row.end_time.slice(0, 5),
+      })),
     priceRange: "££",
     paymentAccepted: ["Cash", "Credit Card", "Bank Transfer"],
     currenciesAccepted: "GBP",
@@ -210,7 +224,7 @@ export default async function RootLayout({
           itemOffered: {
             "@type": "Service",
             name: card.title,
-            description: card.subtitle || "Professional aesthetic treatment",
+            ...(card.subtitle ? { description: card.subtitle } : {}),
           },
         })) || [],
     },
@@ -241,16 +255,6 @@ export default async function RootLayout({
         <meta content="default" name="apple-mobile-web-app-status-bar-style" />
         <meta content="EGP" name="apple-mobile-web-app-title" />
         <meta content="yes" name="mobile-web-app-capable" />
-        <meta
-          content="#E6DDD1"
-          media="(prefers-color-scheme: light)"
-          name="theme-color"
-        />
-        <meta
-          content="#1f2937"
-          media="(prefers-color-scheme: dark)"
-          name="theme-color"
-        />
         <meta content="/browserconfig.xml" name="msapplication-config" />
         <script
           dangerouslySetInnerHTML={{
@@ -277,6 +281,12 @@ export default async function RootLayout({
                 __html: `
                   window.dataLayer = window.dataLayer || [];
                   function gtag(){dataLayer.push(arguments);}
+                  gtag('consent', 'default', {
+                    analytics_storage: 'denied',
+                    ad_storage: 'denied',
+                    ad_user_data: 'denied',
+                    ad_personalization: 'denied',
+                  });
                   gtag('js', new Date());
                   gtag('config', '${process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID}');
                 `,
@@ -288,13 +298,22 @@ export default async function RootLayout({
       <body
         suppressHydrationWarning
         className={clsx(
-          "min-h-screen text-foreground bg-background font-sans antialiased",
+          "min-h-screen bg-background font-sans text-foreground antialiased",
         )}
       >
         <ToastProvider>
-          <Providers initialAdminProfile={adminProfile}>
+          <Providers initialAdminProfile={toPublicProfile(adminProfile)}>
             <HashNavigation />
-            <LayoutMain>{children}</LayoutMain>
+            <LayoutMain
+              hours={formatOpeningHours(workingHours ?? [])}
+              menu={menu}
+              pressEnabled={
+                settingsMap.press_page_enabled === true ||
+                settingsMap.press_page_enabled === "true"
+              }
+            >
+              {children}
+            </LayoutMain>
             {/* First-visit discount popup (client) */}
             <FirstVisitDiscountFormWrapper />
             {/* GDPR & Cookies Consent Modal */}

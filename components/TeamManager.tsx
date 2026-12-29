@@ -6,18 +6,32 @@ import {
   Edit,
   Trash2,
   User,
-  Mail,
-  Phone,
-  Award,
   Save,
   X,
   Upload,
   Search,
   Check,
-  Power,
   Calendar,
 } from "lucide-react";
-import { Avatar, Button, Card, CardBody, Checkbox, Chip, Input, Modal, ModalBody, ModalContent, ModalFooter, ModalHeader, RangeCalendar, Select, SelectItem, Textarea } from "@heroui/react";
+import {
+  Avatar,
+  Button,
+  Card,
+  CardBody,
+  Checkbox,
+  Chip,
+  Input,
+  Modal,
+  ModalBody,
+  ModalContent,
+  ModalFooter,
+  ModalHeader,
+  RangeCalendar,
+  Select,
+  SelectItem,
+  Textarea,
+  Switch,
+} from "@heroui/react";
 import {
   today,
   getLocalTimeZone,
@@ -859,7 +873,7 @@ export function TeamManager({ className = "" }: TeamManagerProps) {
   if (loading) {
     return (
       <Card className={className}>
-        <CardBody className="p-6">
+        <CardBody className="p-4 sm:p-6">
           <div className="animate-pulse">
             <div className="h-6 bg-default-200 rounded w-1/3 mb-4" />
             <div className="space-y-3">
@@ -875,12 +889,12 @@ export function TeamManager({ className = "" }: TeamManagerProps) {
 
   return (
     <div className={className}>
-      <Card>
-        <CardBody className="p-6">
+      <Card shadow="none">
+        <CardBody className="p-4 sm:p-6">
           {/* Header */}
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between mb-6">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between mb-4 sm:mb-6">
             <div>
-              <h3 className="text-xl font-bold flex items-center gap-2">
+              <h3 className="text-xl font-light tracking-[-0.02em] flex items-center gap-2">
                 <User className="w-5 h-5 text-primary" />
                 Team Members
               </h3>
@@ -891,6 +905,7 @@ export function TeamManager({ className = "" }: TeamManagerProps) {
             <Button
               className="w-full sm:w-auto"
               color="primary"
+              radius="full"
               startContent={<Plus className="w-4 h-4" />}
               onPress={() => {
                 setEditingMember(null);
@@ -933,7 +948,7 @@ export function TeamManager({ className = "" }: TeamManagerProps) {
               {(onClose) => (
                 <>
                   <ModalHeader className="flex flex-col gap-1">
-                    <h3 className="text-xl font-bold">
+                    <h3 className="text-xl font-light tracking-[-0.02em]">
                       {showEditModal
                         ? "Edit Team Member"
                         : "Add New Team Member"}
@@ -941,7 +956,7 @@ export function TeamManager({ className = "" }: TeamManagerProps) {
                   </ModalHeader>
                   <ModalBody>
                     <form
-                      className="space-y-6"
+                      className="space-y-4 sm:space-y-6"
                       id="team-member-form"
                       onSubmit={(e) => {
                         e.preventDefault();
@@ -1059,17 +1074,18 @@ export function TeamManager({ className = "" }: TeamManagerProps) {
                               <div className="relative inline-block group">
                                 <img
                                   alt="Preview"
-                                  className="w-32 h-32 object-cover rounded-lg border-2 border-divider"
+                                  className="w-32 h-32 object-cover rounded-2xl border-2 border-divider"
                                   src={
                                     imagePreview ||
                                     editingMember?.image_url ||
                                     ""
                                   }
                                 />
-                                <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 rounded-lg transition-opacity flex items-center justify-center gap-2">
+                                <div className="absolute inset-x-0 bottom-2 flex items-center justify-center gap-2">
                                   <Button
                                     isIconOnly
                                     color="primary"
+                                    radius="full"
                                     size="sm"
                                     title="Crop image"
                                     variant="flat"
@@ -1086,6 +1102,7 @@ export function TeamManager({ className = "" }: TeamManagerProps) {
                                   <Button
                                     isIconOnly
                                     color="danger"
+                                    radius="full"
                                     size="sm"
                                     title="Remove image"
                                     variant="flat"
@@ -1109,6 +1126,7 @@ export function TeamManager({ className = "" }: TeamManagerProps) {
                                 as="label"
                                 className="cursor-pointer"
                                 htmlFor="team-image-upload"
+                                radius="full"
                                 startContent={<Upload className="w-4 h-4" />}
                                 variant="flat"
                               >
@@ -1147,6 +1165,7 @@ export function TeamManager({ className = "" }: TeamManagerProps) {
                               <Button
                                 className="flex-1"
                                 color="primary"
+                                radius="full"
                                 startContent={<Check className="w-4 h-4" />}
                                 variant="bordered"
                                 onPress={() => setShowServicesModal(true)}
@@ -1159,6 +1178,7 @@ export function TeamManager({ className = "" }: TeamManagerProps) {
                                 <Button
                                   isIconOnly
                                   color="danger"
+                                  radius="full"
                                   size="sm"
                                   title="Clear all services"
                                   variant="light"
@@ -1232,6 +1252,7 @@ export function TeamManager({ className = "" }: TeamManagerProps) {
                   <ModalFooter>
                     <Button
                       isDisabled={isSubmitting || isUploadingImage}
+                      radius="full"
                       variant="light"
                       onPress={handleCancel}
                     >
@@ -1241,6 +1262,7 @@ export function TeamManager({ className = "" }: TeamManagerProps) {
                       color="primary"
                       isDisabled={isSubmitting || isUploadingImage}
                       isLoading={isSubmitting || isUploadingImage}
+                      radius="full"
                       startContent={<Save className="w-4 h-4" />}
                       onPress={() => {
                         handleSubmit();
@@ -1276,7 +1298,9 @@ export function TeamManager({ className = "" }: TeamManagerProps) {
               {(onClose) => (
                 <>
                   <ModalHeader className="flex flex-col gap-1">
-                    <h3 className="text-xl font-bold">Select Services</h3>
+                    <h3 className="text-xl font-light tracking-[-0.02em]">
+                      Select Services
+                    </h3>
                     <p className="text-sm text-default-500 font-normal">
                       Choose which services this team member can perform
                     </p>
@@ -1374,6 +1398,7 @@ export function TeamManager({ className = "" }: TeamManagerProps) {
                         <div className="flex items-center gap-2">
                           <Button
                             color="primary"
+                            radius="full"
                             size="sm"
                             variant="flat"
                             onPress={() => {
@@ -1393,6 +1418,7 @@ export function TeamManager({ className = "" }: TeamManagerProps) {
                           </Button>
                           <Button
                             color="default"
+                            radius="full"
                             size="sm"
                             variant="flat"
                             onPress={() => {
@@ -1417,18 +1443,18 @@ export function TeamManager({ className = "" }: TeamManagerProps) {
 
                       {/* Services List by Category */}
                       {servicesLoading ? (
-                        <div className="text-sm text-default-500 py-8 text-center">
+                        <div className="text-sm text-default-500 py-5 sm:py-8 text-center">
                           Loading services...
                         </div>
                       ) : services.length === 0 ? (
-                        <div className="text-sm text-default-500 py-8 text-center">
+                        <div className="text-sm text-default-500 py-5 sm:py-8 text-center">
                           No services available
                         </div>
                       ) : (
-                        <div className="max-h-[65vh] overflow-y-auto border border-divider rounded-lg p-6 space-y-6 bg-default-50">
+                        <div className="max-h-[65vh] overflow-y-auto border border-divider rounded-4xl p-4 sm:p-6 space-y-4 sm:space-y-6 bg-default-50">
                           {Object.keys(filteredAndGroupedServices).length ===
                           0 ? (
-                            <div className="text-sm text-default-500 text-center py-8">
+                            <div className="text-sm text-default-500 text-center py-5 sm:py-8">
                               {serviceSearchQuery ? (
                                 <>
                                   No services found matching &quot;
@@ -1469,6 +1495,7 @@ export function TeamManager({ className = "" }: TeamManagerProps) {
                                           <Button
                                             color="success"
                                             isDisabled={allCategorySelected}
+                                            radius="full"
                                             size="sm"
                                             variant="flat"
                                             onPress={() => {
@@ -1497,6 +1524,7 @@ export function TeamManager({ className = "" }: TeamManagerProps) {
                                           <Button
                                             color="danger"
                                             isDisabled={!someCategorySelected}
+                                            radius="full"
                                             size="sm"
                                             variant="flat"
                                             onPress={() => {
@@ -1534,6 +1562,7 @@ export function TeamManager({ className = "" }: TeamManagerProps) {
                                                   ? "border-2 border-green-500 bg-green-50 dark:bg-green-950/20"
                                                   : "border-2 border-red-300 bg-red-50 dark:bg-red-950/20 hover:border-red-400"
                                               }`}
+                                              shadow="none"
                                               onPress={() => {
                                                 setFormData((prev) => {
                                                   const isCurrentlySelected =
@@ -1590,6 +1619,7 @@ export function TeamManager({ className = "" }: TeamManagerProps) {
                   </ModalBody>
                   <ModalFooter>
                     <Button
+                      radius="full"
                       variant="light"
                       onPress={() => {
                         setServiceSearchQuery("");
@@ -1601,6 +1631,7 @@ export function TeamManager({ className = "" }: TeamManagerProps) {
                     </Button>
                     <Button
                       color="primary"
+                      radius="full"
                       onPress={() => {
                         setServiceSearchQuery("");
                         setSelectedCategoryFilter("all");
@@ -1617,7 +1648,7 @@ export function TeamManager({ className = "" }: TeamManagerProps) {
 
           {/* Team Cards Grid */}
           {team.length === 0 ? (
-            <div className="text-center py-12 text-default-500">
+            <div className="text-center py-8 sm:py-12 text-default-500">
               <User className="w-16 h-16 mx-auto mb-4 opacity-50" />
               <p className="text-lg font-medium mb-2">
                 No team members added yet.
@@ -1628,12 +1659,12 @@ export function TeamManager({ className = "" }: TeamManagerProps) {
             <>
               {/* Active Team Members */}
               {team.filter((m) => m.is_active).length > 0 && (
-                <div className="mb-8">
-                  <h4 className="text-lg font-semibold mb-4 flex items-center gap-2">
+                <div className="mb-5 sm:mb-8">
+                  <h4 className="text-lg font-medium mb-4 flex items-center gap-2">
                     <Chip color="success" size="sm" variant="flat" />
                     Active Team Members
                   </h4>
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-3">
                     {team
                       .filter((m) => m.is_active)
                       .map((member) => (
@@ -1653,12 +1684,12 @@ export function TeamManager({ className = "" }: TeamManagerProps) {
 
               {/* Inactive Team Members */}
               {team.filter((m) => !m.is_active).length > 0 && (
-                <div className="mt-8 pt-8 border-t border-divider">
-                  <h4 className="text-lg font-semibold mb-4 flex items-center gap-2">
+                <div className="mt-5 sm:mt-8 pt-5 sm:pt-8 border-t border-divider">
+                  <h4 className="text-lg font-medium mb-4 flex items-center gap-2">
                     <Chip color="default" size="sm" variant="flat" />
                     Inactive Team Members
                   </h4>
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-3">
                     {team
                       .filter((m) => !m.is_active)
                       .map((member) => (
@@ -1682,201 +1713,207 @@ export function TeamManager({ className = "" }: TeamManagerProps) {
 
       {/* Day Off Management Modal */}
       {isDayOffFeatureEnabled ? (
-      <Modal
-        classNames={{
-          base: "max-h-[90vh]",
-          header: "border-b border-divider",
-          body: "py-6",
-          footer: "border-t border-divider",
-        }}
-        isOpen={showDayOffModal}
-        scrollBehavior="inside"
-        size="2xl"
-        onClose={() => {
-          setShowDayOffModal(false);
-          setSelectedMemberForDayOff(null);
-          setDayOffPeriods([]);
-          setDayOffForm({ start_date: "", end_date: "", reason: "" });
-          setDayOffDateRange(null);
-          setEditingDayOff(null);
-        }}
-      >
-        <ModalContent>
-          {(onClose) => (
-            <>
-              <ModalHeader className="flex flex-col gap-1">
-                <h3 className="text-xl font-bold">Day Off Management</h3>
-                {selectedMemberForDayOff && (
-                  <p className="text-sm text-default-500 font-normal">
-                    {selectedMemberForDayOff.name}
-                  </p>
-                )}
-              </ModalHeader>
-              <ModalBody>
-                <div className="space-y-6">
-                  {/* Add/Edit Day Off Form */}
-                  <div className="space-y-4">
-                    <h4 className="text-lg font-semibold">
-                      {editingDayOff
-                        ? "Edit Day Off Period"
-                        : "Add Day Off Period"}
-                    </h4>
+        <Modal
+          classNames={{
+            base: "max-h-[90vh]",
+            header: "border-b border-divider",
+            body: "py-6",
+            footer: "border-t border-divider",
+          }}
+          isOpen={showDayOffModal}
+          scrollBehavior="inside"
+          size="2xl"
+          onClose={() => {
+            setShowDayOffModal(false);
+            setSelectedMemberForDayOff(null);
+            setDayOffPeriods([]);
+            setDayOffForm({ start_date: "", end_date: "", reason: "" });
+            setDayOffDateRange(null);
+            setEditingDayOff(null);
+          }}
+        >
+          <ModalContent>
+            {(onClose) => (
+              <>
+                <ModalHeader className="flex flex-col gap-1">
+                  <h3 className="text-xl font-light tracking-[-0.02em]">
+                    Day Off Management
+                  </h3>
+                  {selectedMemberForDayOff && (
+                    <p className="text-sm text-default-500 font-normal">
+                      {selectedMemberForDayOff.name}
+                    </p>
+                  )}
+                </ModalHeader>
+                <ModalBody>
+                  <div className="space-y-4 sm:space-y-6">
+                    {/* Add/Edit Day Off Form */}
+                    <div className="space-y-4">
+                      <h4 className="text-lg font-medium">
+                        {editingDayOff
+                          ? "Edit Day Off Period"
+                          : "Add Day Off Period"}
+                      </h4>
 
-                    <div>
-                      <label className="block text-sm font-medium mb-3">
-                        Date Range
-                      </label>
-                      <div className="flex justify-center bg-default-50 dark:bg-default-100 rounded-lg p-4">
-                        <RangeCalendar
-                          aria-label="Day off date range"
-                          minValue={today(getLocalTimeZone())}
-                          value={
-                            dayOffDateRange
-                              ? dayOffDateRange.start && dayOffDateRange.end
-                                ? {
-                                    start: dayOffDateRange.start,
-                                    end: dayOffDateRange.end,
-                                  }
+                      <div>
+                        <label className="block text-sm font-medium mb-3">
+                          Date Range
+                        </label>
+                        <div className="flex justify-center bg-default-50 dark:bg-default-100 rounded-3xl p-4">
+                          <RangeCalendar
+                            aria-label="Day off date range"
+                            minValue={today(getLocalTimeZone())}
+                            value={
+                              dayOffDateRange
+                                ? dayOffDateRange.start && dayOffDateRange.end
+                                  ? {
+                                      start: dayOffDateRange.start,
+                                      end: dayOffDateRange.end,
+                                    }
+                                  : undefined
                                 : undefined
-                              : undefined
-                          }
-                          onChange={(range) => {
-                            if (range) {
-                              setDayOffDateRange({
-                                start: range.start,
-                                end: range.end,
-                              });
-                            } else {
-                              setDayOffDateRange(null);
                             }
+                            onChange={(range) => {
+                              if (range) {
+                                setDayOffDateRange({
+                                  start: range.start,
+                                  end: range.end,
+                                });
+                              } else {
+                                setDayOffDateRange(null);
+                              }
+                            }}
+                          />
+                        </div>
+                      </div>
+
+                      <div>
+                        <Textarea
+                          classNames={{
+                            input: "resize-none",
                           }}
+                          label="Reason (Optional)"
+                          minRows={3}
+                          placeholder="e.g., Vacation, Personal leave..."
+                          value={dayOffForm.reason}
+                          onChange={(e) =>
+                            setDayOffForm({
+                              ...dayOffForm,
+                              reason: e.target.value,
+                            })
+                          }
                         />
                       </div>
                     </div>
 
-                    <div>
-                      <Textarea
-                        classNames={{
-                          input: "resize-none",
-                        }}
-                        label="Reason (Optional)"
-                        minRows={3}
-                        placeholder="e.g., Vacation, Personal leave..."
-                        value={dayOffForm.reason}
-                        onChange={(e) =>
-                          setDayOffForm({
-                            ...dayOffForm,
-                            reason: e.target.value,
-                          })
-                        }
-                      />
-                    </div>
-                  </div>
-
-                  {/* Existing Day Off Periods */}
-                  {dayOffPeriods.length > 0 && (
-                    <div className="space-y-4">
-                      <h4 className="text-lg font-semibold">
-                        Existing Day Off Periods
-                      </h4>
-                      <div className="space-y-3">
-                        {dayOffPeriods.map((period) => (
-                          <Card key={period.id} isPressable={false}>
-                            <CardBody className="p-4">
-                              <div className="flex items-start justify-between gap-4">
-                                <div className="flex-1 min-w-0">
-                                  <div className="flex items-center gap-2 mb-2">
-                                    <Calendar className="w-4 h-4 text-default-500 flex-shrink-0" />
-                                    <span className="text-sm font-medium">
-                                      {new Date(
-                                        period.start_date,
-                                      ).toLocaleDateString()}{" "}
-                                      -{" "}
-                                      {new Date(
-                                        period.end_date,
-                                      ).toLocaleDateString()}
-                                    </span>
+                    {/* Existing Day Off Periods */}
+                    {dayOffPeriods.length > 0 && (
+                      <div className="space-y-4">
+                        <h4 className="text-lg font-medium">
+                          Existing Day Off Periods
+                        </h4>
+                        <div className="space-y-3">
+                          {dayOffPeriods.map((period) => (
+                            <Card key={period.id} isPressable={false}>
+                              <CardBody className="p-4">
+                                <div className="flex items-start justify-between gap-4">
+                                  <div className="flex-1 min-w-0">
+                                    <div className="flex items-center gap-2 mb-2">
+                                      <Calendar className="w-4 h-4 text-default-500 flex-shrink-0" />
+                                      <span className="text-sm font-medium">
+                                        {new Date(
+                                          period.start_date,
+                                        ).toLocaleDateString("en-GB")}{" "}
+                                        -{" "}
+                                        {new Date(
+                                          period.end_date,
+                                        ).toLocaleDateString("en-GB")}
+                                      </span>
+                                    </div>
+                                    {period.reason && (
+                                      <p className="text-sm text-default-500 mt-1">
+                                        {period.reason}
+                                      </p>
+                                    )}
                                   </div>
-                                  {period.reason && (
-                                    <p className="text-sm text-default-500 mt-1">
-                                      {period.reason}
-                                    </p>
-                                  )}
+                                  <div className="flex gap-2 flex-shrink-0">
+                                    <Button
+                                      isIconOnly
+                                      aria-label="Edit"
+                                      color="primary"
+                                      radius="full"
+                                      size="sm"
+                                      variant="light"
+                                      onPress={() => handleEditDayOff(period)}
+                                    >
+                                      <Edit className="w-4 h-4" />
+                                    </Button>
+                                    <Button
+                                      isIconOnly
+                                      aria-label="Delete"
+                                      color="danger"
+                                      radius="full"
+                                      size="sm"
+                                      variant="light"
+                                      onPress={() =>
+                                        handleDeleteDayOff(period.id)
+                                      }
+                                    >
+                                      <Trash2 className="w-4 h-4" />
+                                    </Button>
+                                  </div>
                                 </div>
-                                <div className="flex gap-2 flex-shrink-0">
-                                  <Button
-                                    isIconOnly
-                                    aria-label="Edit"
-                                    color="primary"
-                                    size="sm"
-                                    variant="light"
-                                    onPress={() => handleEditDayOff(period)}
-                                  >
-                                    <Edit className="w-4 h-4" />
-                                  </Button>
-                                  <Button
-                                    isIconOnly
-                                    aria-label="Delete"
-                                    color="danger"
-                                    size="sm"
-                                    variant="light"
-                                    onPress={() =>
-                                      handleDeleteDayOff(period.id)
-                                    }
-                                  >
-                                    <Trash2 className="w-4 h-4" />
-                                  </Button>
-                                </div>
-                              </div>
-                            </CardBody>
-                          </Card>
-                        ))}
+                              </CardBody>
+                            </Card>
+                          ))}
+                        </div>
                       </div>
-                    </div>
-                  )}
-                </div>
-              </ModalBody>
-              <ModalFooter>
-                <Button variant="light" onPress={onClose}>
-                  Close
-                </Button>
-                {editingDayOff && (
-                  <Button
-                    variant="light"
-                    onPress={() => {
-                      setDayOffForm({
-                        start_date: "",
-                        end_date: "",
-                        reason: "",
-                      });
-                      setDayOffDateRange(null);
-                      setEditingDayOff(null);
-                    }}
-                  >
-                    Cancel
+                    )}
+                  </div>
+                </ModalBody>
+                <ModalFooter>
+                  <Button radius="full" variant="light" onPress={onClose}>
+                    Close
                   </Button>
-                )}
-                <Button
-                  color="primary"
-                  startContent={<Save className="w-4 h-4" />}
-                  onPress={handleSaveDayOff}
-                >
-                  {editingDayOff ? "Update" : "Add"} Day Off
-                </Button>
-              </ModalFooter>
-            </>
-          )}
-        </ModalContent>
-      </Modal>
+                  {editingDayOff && (
+                    <Button
+                      radius="full"
+                      variant="light"
+                      onPress={() => {
+                        setDayOffForm({
+                          start_date: "",
+                          end_date: "",
+                          reason: "",
+                        });
+                        setDayOffDateRange(null);
+                        setEditingDayOff(null);
+                      }}
+                    >
+                      Cancel
+                    </Button>
+                  )}
+                  <Button
+                    color="primary"
+                    radius="full"
+                    startContent={<Save className="w-4 h-4" />}
+                    onPress={handleSaveDayOff}
+                  >
+                    {editingDayOff ? "Update" : "Add"} Day Off
+                  </Button>
+                </ModalFooter>
+              </>
+            )}
+          </ModalContent>
+        </Modal>
       ) : null}
 
       {/* Image Cropper Modal */}
       {showImageCropper && imageToCrop && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80">
-          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-xl max-w-4xl w-full max-h-[90vh] flex flex-col">
-            <div className="p-6 border-b border-gray-200 dark:border-gray-700">
+          <div className="bg-white dark:bg-gray-800 rounded-4xl max-w-4xl w-full max-h-[90vh] flex flex-col">
+            <div className="p-4 sm:p-6 border-b border-gray-200 dark:border-gray-700">
               <div className="flex items-center justify-between">
-                <h3 className="text-xl font-bold text-gray-900 dark:text-white">
+                <h3 className="text-xl font-light tracking-[-0.02em] text-gray-900 dark:text-white">
                   Crop & Position Image
                 </h3>
                 <button
@@ -1888,10 +1925,10 @@ export function TeamManager({ className = "" }: TeamManagerProps) {
               </div>
             </div>
 
-            <div className="p-6">
+            <div className="p-4 sm:p-6">
               <div
                 ref={setCropContainerRef}
-                className="relative bg-gray-100 dark:bg-gray-900 rounded-lg overflow-hidden mb-4"
+                className="relative bg-gray-100 dark:bg-gray-900 rounded-3xl overflow-hidden mb-4"
                 style={{ height: "400px", width: "100%" }}
               >
                 <div
@@ -1954,13 +1991,13 @@ export function TeamManager({ className = "" }: TeamManagerProps) {
 
                 <div className="flex gap-3">
                   <button
-                    className="flex-1 px-4 py-2 text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-gray-700 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-600"
+                    className="flex-1 px-4 py-2 text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-gray-700 rounded-full hover:bg-gray-200 dark:hover:bg-gray-600"
                     onClick={handleCropCancel}
                   >
                     Cancel
                   </button>
                   <button
-                    className="flex-1 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="flex-1 px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-full disabled:opacity-50 disabled:cursor-not-allowed"
                     disabled={isUploadingImage}
                     onClick={handleCropComplete}
                   >
@@ -1995,139 +2032,96 @@ function TeamMemberCard({
   togglingActive: string | null;
 }) {
   return (
-    <Card className="relative overflow-hidden">
-      {/* Quick Toggle Active/Inactive Button - Left Side */}
-      <Button
-        isIconOnly
-        className="absolute left-3 top-3 z-10"
-        color={member.is_active ? "success" : "default"}
-        isDisabled={togglingActive === member.id}
-        size="sm"
-        title={member.is_active ? "Click to deactivate" : "Click to activate"}
-        variant="flat"
-        onPress={() => onToggleActive(member)}
-      >
-        <Power className={`w-4 h-4 ${member.is_active ? "" : "opacity-75"}`} />
-      </Button>
-
-      {/* Image Section */}
-      <div className="relative h-48 bg-gradient-to-br from-primary-50 to-secondary-50">
+    <article className="flex min-w-0 flex-col rounded-3xl bg-paper p-4 dark:bg-gray-700/50">
+      <div className="flex items-start gap-3">
         {member.image_url ? (
           <img
             alt={member.name}
-            className="w-full h-full object-cover"
+            className="h-20 w-20 shrink-0 rounded-2xl object-cover object-top"
             src={member.image_url}
           />
         ) : (
-          <div className="w-full h-full flex items-center justify-center">
-            <Avatar
-              className="w-20 h-20 text-large"
-              name={member.name}
-              size="lg"
-            />
-          </div>
+          <Avatar
+            className="h-20 w-20 shrink-0 rounded-2xl text-large"
+            name={member.name}
+          />
         )}
-        <div className="absolute top-3 right-3">
-          <Chip
-            color={member.is_active ? "success" : "default"}
-            size="sm"
-            variant="flat"
-          >
-            {member.is_active ? "Active" : "Inactive"}
-          </Chip>
+        <div className="min-w-0 text-sm">
+          <h4 className="m-0 text-lg font-medium leading-snug">
+            {member.name}
+          </h4>
+          <p className="m-0">
+            {[
+              member.role,
+              member.experience_years &&
+                (/^\d+$/.test(String(member.experience_years).trim())
+                  ? `${member.experience_years} years experience`
+                  : `${member.experience_years} experience`),
+            ]
+              .filter(Boolean)
+              .join(", ")}
+          </p>
+          <p className="m-0 truncate text-gray-600 dark:text-gray-300">
+            {member.email}
+          </p>
+          <p className="m-0 text-gray-600 dark:text-gray-300">{member.phone}</p>
         </div>
       </div>
-
-      {/* Content Section */}
-      <CardBody className="p-5">
-        <div className="mb-4">
-          <h4 className="text-xl font-bold mb-1">{member.name}</h4>
-          <div className="flex items-center gap-2 text-primary">
-            <Award className="w-4 h-4" />
-            <span className="text-sm font-medium">{member.role}</span>
-          </div>
-        </div>
-
-        <div className="space-y-2 mb-4 text-sm">
-          <div className="flex items-center gap-2 text-default-500">
-            <Mail className="w-4 h-4 flex-shrink-0" />
-            <span className="truncate">{member.email}</span>
-          </div>
-          {member.phone && (
-            <div className="flex items-center gap-2 text-default-500">
-              <Phone className="w-4 h-4 flex-shrink-0" />
-              <span>{member.phone}</span>
-            </div>
-          )}
-          {member.experience_years && (
-            <div className="flex items-center gap-2 text-default-500">
-              <User className="w-4 h-4 flex-shrink-0" />
-              <span>
-                {/^\d+$/.test(String(member.experience_years).trim())
-                  ? `${member.experience_years} years experience`
-                  : `${member.experience_years} experience`}
-              </span>
-            </div>
-          )}
-        </div>
-
-        {member.specializations && (
-          <div className="mb-3">
-            <p className="text-xs font-semibold text-default-400 uppercase mb-1">
-              Specializations
-            </p>
-            <p className="text-sm text-default-700 line-clamp-2">
-              {member.specializations}
-            </p>
-          </div>
-        )}
-
-        {member.certifications && (
-          <div className="mb-4">
-            <p className="text-xs font-semibold text-default-400 uppercase mb-1">
-              Certifications
-            </p>
-            <p className="text-sm text-default-700 line-clamp-3">
-              {member.certifications}
-            </p>
-          </div>
-        )}
-
-        {/* Action Buttons */}
-        <div className="flex gap-2 pt-4 border-t border-divider">
+      {[
+        ["Specialisations", member.specializations],
+        ["Certifications", member.certifications],
+      ].map(([label, text]) =>
+        text ? (
+          <p key={label} className="m-0 mt-2 line-clamp-3 text-sm">
+            <span className="font-medium">{label}:</span> {text}
+          </p>
+        ) : null,
+      )}
+      <div className="mt-auto flex items-center justify-between pt-2">
+        <Switch
+          classNames={{ label: "text-sm" }}
+          isDisabled={togglingActive === member.id}
+          isSelected={member.is_active}
+          size="sm"
+          onValueChange={() => onToggleActive(member)}
+        >
+          {member.is_active ? "Takes bookings" : "Not active"}
+        </Switch>
+        <div className="-mr-2 flex">
           {isDayOffFeatureEnabled ? (
             <Button
               isIconOnly
-              color="secondary"
-              size="sm"
-              title="Manage Day Off"
-              variant="flat"
+              aria-label={`Days off for ${member.name}`}
+              className="h-11 w-11 min-w-11"
+              radius="full"
+              variant="light"
               onPress={() => onOpenDayOff(member)}
             >
-              <Calendar className="w-4 h-4" />
+              <Calendar className="h-[18px] w-[18px]" />
             </Button>
           ) : null}
           <Button
-            className="flex-1"
-            color="primary"
-            size="sm"
-            startContent={<Edit className="w-4 h-4" />}
-            variant="flat"
+            isIconOnly
+            aria-label={`Edit ${member.name}`}
+            className="h-11 w-11 min-w-11"
+            radius="full"
+            variant="light"
             onPress={() => onEdit(member)}
           >
-            Edit
+            <Edit className="h-[18px] w-[18px]" />
           </Button>
           <Button
             isIconOnly
-            color="danger"
-            size="sm"
-            variant="flat"
+            aria-label={`Delete ${member.name}`}
+            className="h-11 w-11 min-w-11 text-danger"
+            radius="full"
+            variant="light"
             onPress={() => onDelete(member.id)}
           >
-            <Trash2 className="w-4 h-4" />
+            <Trash2 className="h-[18px] w-[18px]" />
           </Button>
         </div>
-      </CardBody>
-    </Card>
+      </div>
+    </article>
   );
 }

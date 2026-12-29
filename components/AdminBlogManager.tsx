@@ -13,7 +13,6 @@ import { Input, Textarea } from "@heroui/input";
 import { Select, SelectItem } from "@heroui/select";
 import { Card, CardBody } from "@heroui/card";
 import { Chip } from "@heroui/chip";
-import { Divider } from "@heroui/divider";
 import { ScrollShadow } from "@heroui/scroll-shadow";
 import {
   Table,
@@ -25,7 +24,7 @@ import {
 } from "@heroui/table";
 import { Switch } from "@heroui/switch";
 import { Spinner } from "@heroui/spinner";
-import { Plus } from "lucide-react";
+import { Pencil, Plus, Trash2 } from "lucide-react";
 
 import { useBlog, BlogPost } from "@/hooks/useBlog";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
@@ -46,8 +45,8 @@ const TOTAL_BLOG_STEPS = BLOG_STEP_LABELS.length;
 
 function postDisplayDate(post: BlogPost) {
   return post.published_at
-    ? new Date(post.published_at).toLocaleDateString()
-    : new Date(post.created_at).toLocaleDateString();
+    ? new Date(post.published_at).toLocaleDateString("en-GB")
+    : new Date(post.created_at).toLocaleDateString("en-GB");
 }
 
 function validateBlogStep(
@@ -197,7 +196,7 @@ function BlogModal({
                           isCurrent
                             ? "border-primary bg-primary/10 text-primary"
                             : isDone
-                              ? "border-success-200 bg-success-50 text-success-700 dark:border-success-800 dark:bg-success-900/20 dark:text-success-400"
+                              ? "border-success-200 bg-success-50 text-success-700 dark:border-success-200 dark:bg-success-100 dark:text-success-600"
                               : "border-default-200 text-default-500 dark:border-default-100"
                         }`}
                       >
@@ -291,7 +290,7 @@ function BlogModal({
 
                 {step === 2 && (
                   <>
-                    <Card>
+                    <Card shadow="none">
                       <CardBody>
                         <p className="mb-2 text-sm font-medium text-foreground">
                           Content (required) — Markdown supported
@@ -338,7 +337,10 @@ function BlogModal({
 
                 {step === 3 && (
                   <div className={formLayout.sectionGap}>
-                    <Card className="border border-default-200 bg-default-50/50 dark:border-default-100/30 dark:bg-default-100/10">
+                    <Card
+                      className="bg-default-50/50 dark:border-default-100/30 dark:bg-default-100/10"
+                      shadow="none"
+                    >
                       <CardBody className="gap-4">
                         <p className="text-sm font-semibold text-foreground">
                           Visibility &amp; placement
@@ -432,22 +434,23 @@ function BlogModal({
               </div>
             </ModalBody>
             <ModalFooter className="flex flex-wrap gap-2">
-              <Button variant="light" onPress={onCloseModal}>
+              <Button radius="full" variant="light" onPress={onCloseModal}>
                 Cancel
               </Button>
               <Button
                 isDisabled={step <= 1}
+                radius="full"
                 variant="bordered"
                 onPress={goBack}
               >
                 Back
               </Button>
               {step < TOTAL_BLOG_STEPS ? (
-                <Button color="primary" onPress={goNext}>
+                <Button color="primary" radius="full" onPress={goNext}>
                   Next
                 </Button>
               ) : (
-                <Button color="primary" onPress={onSubmit}>
+                <Button color="primary" radius="full" onPress={onSubmit}>
                   {editingPost ? "Update post" : "Create post"}
                 </Button>
               )}
@@ -591,7 +594,7 @@ export function AdminBlogManager({ triggerModal }: { triggerModal?: boolean }) {
 
   if (isLoading) {
     return (
-      <div className="w-full flex items-center justify-center py-12">
+      <div className="w-full flex items-center justify-center py-8 sm:py-12">
         <Spinner size="lg" />
       </div>
     );
@@ -599,21 +602,20 @@ export function AdminBlogManager({ triggerModal }: { triggerModal?: boolean }) {
 
   if (error) {
     return (
-      <div className="text-center py-12">
+      <div className="text-center py-8 sm:py-12">
         <p className="text-red-600 dark:text-red-400">{error}</p>
       </div>
     );
   }
 
   return (
-    <div className="w-full max-w-full overflow-x-hidden px-0 py-4 sm:py-5 md:py-6">
-      <div className="mb-6 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-        <h2 className={typography.headingSection}>Blog Posts</h2>
+    <div className="w-full max-w-full overflow-x-hidden">
+      <div className="mb-2 flex flex-col gap-2 sm:mb-3 lg:flex-row lg:items-center lg:justify-end">
         <div className="flex w-full flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-end sm:gap-4 lg:w-auto">
-          <div className="flex w-full flex-col gap-1 sm:w-auto">
+          <div className="hidden sm:block sm:w-auto">
             <div
               aria-label="Post list layout"
-              className="flex items-center justify-between gap-3 rounded-lg border border-divider bg-default-100 px-3 py-2 sm:justify-center"
+              className="flex items-center justify-between gap-3 min-h-[44px] rounded-full bg-white px-4 dark:bg-gray-800 sm:justify-center"
               role="group"
             >
               <span
@@ -636,13 +638,11 @@ export function AdminBlogManager({ triggerModal }: { triggerModal?: boolean }) {
                 Cards
               </span>
             </div>
-            <p className="text-center text-xs text-default-500 sm:text-left">
-              Cards are easier on a phone; table view suits a larger screen.
-            </p>
           </div>
           <Button
             className="min-h-[44px] w-full sm:w-auto shrink-0"
             color="primary"
+            radius="full"
             startContent={<Plus className="w-5 h-5" />}
             onPress={handleAddNew}
           >
@@ -652,10 +652,10 @@ export function AdminBlogManager({ triggerModal }: { triggerModal?: boolean }) {
       </div>
 
       {posts.length === 0 ? (
-        <Card className="border border-divider">
-          <CardBody className="py-12 text-center">
+        <Card shadow="none">
+          <CardBody className="py-8 sm:py-12 text-center">
             <p className="text-default-600 mb-4">No blog posts yet.</p>
-            <Button color="primary" onPress={handleAddNew}>
+            <Button color="primary" radius="full" onPress={handleAddNew}>
               Create Your First Post
             </Button>
           </CardBody>
@@ -663,70 +663,59 @@ export function AdminBlogManager({ triggerModal }: { triggerModal?: boolean }) {
       ) : (
         <>
           {listView === "cards" ? (
-            <div className="flex flex-col gap-4 sm:gap-5">
+            <div className="grid gap-2 sm:gap-3 lg:grid-cols-2">
               {paginatedPosts.map((post) => (
-                <Card key={post.id} className="border border-divider shadow-sm">
-                  <CardBody className="gap-0 p-0">
-                    <div className="space-y-2 p-4 sm:p-5">
-                      <h4
-                        className={`font-semibold text-foreground ${typography.headingSmall}`}
+                <article
+                  key={post.id}
+                  className="flex min-w-0 flex-col rounded-3xl bg-white p-4 dark:bg-gray-800 sm:p-5"
+                >
+                  <h3 className="m-0 text-[17px] font-medium leading-snug">
+                    {post.title}
+                  </h3>
+                  {post.excerpt ? (
+                    <p className="m-0 mt-1 line-clamp-2 text-sm leading-snug text-gray-600 dark:text-gray-300">
+                      {post.excerpt}
+                    </p>
+                  ) : null}
+                  <div className="mt-auto flex items-center justify-between gap-2 pt-1.5">
+                    <p className="m-0 min-w-0 text-sm">
+                      {[
+                        post.is_published ? "Published" : "Draft",
+                        post.category,
+                        postDisplayDate(post),
+                        post.featured && "Featured",
+                      ]
+                        .filter(Boolean)
+                        .join(", ")}
+                    </p>
+                    <div className="-mr-2 flex shrink-0">
+                      <Button
+                        isIconOnly
+                        aria-label={`Edit ${post.title}`}
+                        className="h-11 w-11 min-w-11"
+                        radius="full"
+                        variant="light"
+                        onPress={() => handleEdit(post)}
                       >
-                        {post.title}
-                      </h4>
-                      {post.excerpt ? (
-                        <p className="text-sm text-default-500 line-clamp-3 leading-relaxed">
-                          {post.excerpt}
-                        </p>
-                      ) : null}
-                    </div>
-                    <Divider />
-                    <div className="flex flex-wrap items-center gap-2 px-4 py-3 sm:px-5">
-                      <Chip color="primary" size="sm" variant="flat">
-                        {post.category}
-                      </Chip>
-                      <Chip
-                        color={post.is_published ? "success" : "default"}
-                        size="sm"
-                        variant="flat"
+                        <Pencil className="h-[18px] w-[18px]" />
+                      </Button>
+                      <Button
+                        isIconOnly
+                        aria-label={`Delete ${post.title}`}
+                        className="h-11 w-11 min-w-11 text-danger"
+                        radius="full"
+                        variant="light"
+                        onPress={() => handleDelete(post)}
                       >
-                        {post.is_published ? "Published" : "Draft"}
-                      </Chip>
-                      {post.featured ? (
-                        <Chip color="warning" size="sm" variant="flat">
-                          Featured
-                        </Chip>
-                      ) : null}
+                        <Trash2 className="h-[18px] w-[18px]" />
+                      </Button>
                     </div>
-                    <Divider />
-                    <div className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
-                      <p className="text-xs font-medium uppercase tracking-wide text-default-500">
-                        {postDisplayDate(post)}
-                      </p>
-                      <div className="flex w-full gap-2 sm:w-auto sm:justify-end">
-                        <Button
-                          className="min-h-[44px] flex-1 sm:flex-initial sm:min-w-[88px]"
-                          color="primary"
-                          variant="flat"
-                          onPress={() => handleEdit(post)}
-                        >
-                          Edit
-                        </Button>
-                        <Button
-                          className="min-h-[44px] flex-1 sm:flex-initial sm:min-w-[88px]"
-                          color="danger"
-                          variant="flat"
-                          onPress={() => handleDelete(post)}
-                        >
-                          Delete
-                        </Button>
-                      </div>
-                    </div>
-                  </CardBody>
-                </Card>
+                  </div>
+                </article>
               ))}
             </div>
           ) : (
-            <Card className="w-full border border-divider">
+            <Card className="w-full" shadow="none">
               <CardBody className="p-0">
                 <ScrollShadow
                   hideScrollBar
@@ -809,6 +798,7 @@ export function AdminBlogManager({ triggerModal }: { triggerModal?: boolean }) {
                               <Button
                                 className="shrink-0"
                                 color="primary"
+                                radius="full"
                                 size="sm"
                                 variant="light"
                                 onPress={() => handleEdit(post)}
@@ -818,6 +808,7 @@ export function AdminBlogManager({ triggerModal }: { triggerModal?: boolean }) {
                               <Button
                                 className="shrink-0"
                                 color="danger"
+                                radius="full"
                                 size="sm"
                                 variant="light"
                                 onPress={() => handleDelete(post)}
@@ -836,7 +827,7 @@ export function AdminBlogManager({ triggerModal }: { triggerModal?: boolean }) {
           )}
 
           {totalPages > 1 && (
-            <div className="mt-6">
+            <div className="mt-4 sm:mt-6">
               <Pagination
                 currentPage={currentPage}
                 limit={postsPerPage}

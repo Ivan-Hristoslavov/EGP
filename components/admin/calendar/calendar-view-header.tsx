@@ -32,7 +32,7 @@ export function CalendarViewHeader({
     <div className="border-b border-default-200/80 bg-content1 dark:border-default-100/20">
       <div className="flex items-center justify-between gap-2 px-3 py-2.5 sm:gap-4 sm:p-4">
         <div className="min-w-0 flex-1">
-          <h2 className="text-base font-semibold leading-tight tracking-tight text-foreground sm:text-xl">
+          <h2 className="text-base font-light tracking-[-0.02em] leading-tight tracking-tight text-foreground sm:text-xl">
             {title}
           </h2>
           {subtitle ? (
@@ -53,6 +53,7 @@ export function CalendarViewHeader({
             <ChevronLeft aria-hidden className="h-5 w-5" />
           </Button>
           <Button
+            radius="full"
             className="min-h-11 rounded-full px-3 text-sm font-medium sm:px-4"
             color="primary"
             size="sm"

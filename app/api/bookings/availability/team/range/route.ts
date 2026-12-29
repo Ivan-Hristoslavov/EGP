@@ -196,7 +196,9 @@ export async function GET(request: NextRequest) {
         continue;
       }
 
-      if (isOnlineBookingBlackoutByRules(dateStr, dayOfWeek, bookingBlackoutRules)) {
+      if (
+        isOnlineBookingBlackoutByRules(dateStr, dayOfWeek, bookingBlackoutRules)
+      ) {
         results[dateStr] = {
           availableSlots: [],
           bookedSlots: [],

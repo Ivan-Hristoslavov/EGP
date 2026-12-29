@@ -339,7 +339,9 @@ export async function POST(request: NextRequest) {
         continue;
       }
 
-      if (isOnlineBookingBlackoutByRules(currentDate, dow, bookingBlackoutRules)) {
+      if (
+        isOnlineBookingBlackoutByRules(currentDate, dow, bookingBlackoutRules)
+      ) {
         summaries.push({ date: currentDate, generated: 0, skipped: true });
         continue;
       }

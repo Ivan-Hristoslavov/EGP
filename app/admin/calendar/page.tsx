@@ -894,11 +894,17 @@ export default function CalendarPage() {
           );
         }
 
-        alert(`Failed to update booking status. Error: ${response.status}`);
+        showError(
+          "Status not changed",
+          "The booking status could not be updated. Please try again.",
+        );
       }
     } catch (error) {
       console.error("Error updating booking status:", error);
-      alert("Network error occurred while updating booking status");
+      showError(
+        "Status not changed",
+        "No connection. Please check the internet and try again.",
+      );
     }
   };
 
@@ -1051,7 +1057,7 @@ export default function CalendarPage() {
 
         showSuccess(
           "Booking Moved",
-          `Booking moved to ${targetDate.toLocaleDateString()} at ${formatTime(finalTime)}`,
+          `Booking moved to ${targetDate.toLocaleDateString("en-GB")} at ${formatTime(finalTime)}`,
         );
 
         // Close modal and reset
@@ -1533,9 +1539,10 @@ export default function CalendarPage() {
   }
 
   return (
-    <div className="space-y-6">
-      <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+    <div className="space-y-2 sm:space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <Button
+          radius="full"
           startContent={<Clock className="h-4 w-4" />}
           variant="bordered"
           onPress={() => {
@@ -1546,6 +1553,7 @@ export default function CalendarPage() {
           {isDayOffFeatureEnabled ? "Hours & closures" : "Working hours"}
         </Button>
         <Button
+          radius="full"
           className="h-10 shrink-0 font-semibold sm:h-11 sm:min-w-[10.5rem]"
           color="primary"
           size="sm"
@@ -1585,7 +1593,7 @@ export default function CalendarPage() {
 
       {/* Calendar View */}
       {view === "month" && (
-        <div className="overflow-hidden rounded-xl border border-default-200/90 bg-content1 shadow-sm shadow-black/5 ring-1 ring-black/5 dark:border-default-100/20 dark:shadow-black/20 dark:ring-white/10">
+        <div className="overflow-hidden rounded-3xl border border-default-200/90 bg-content1 shadow-sm shadow-black/5 ring-1 ring-black/5 dark:border-default-100/20 dark:shadow-black/20 dark:ring-white/10">
           <CalendarViewHeader
             nextAriaLabel="Next month"
             prevAriaLabel="Previous month"
@@ -1620,7 +1628,7 @@ export default function CalendarPage() {
 
       {/* Week View */}
       {view === "week" && (
-        <div className="overflow-hidden rounded-xl border border-default-200/90 bg-content1 shadow-sm shadow-black/5 ring-1 ring-black/5 dark:border-default-100/20 dark:shadow-black/20 dark:ring-white/10">
+        <div className="overflow-hidden rounded-3xl border border-default-200/90 bg-content1 shadow-sm shadow-black/5 ring-1 ring-black/5 dark:border-default-100/20 dark:shadow-black/20 dark:ring-white/10">
           <CalendarViewHeader
             nextAriaLabel="Next week"
             prevAriaLabel="Previous week"
@@ -1651,7 +1659,7 @@ export default function CalendarPage() {
 
       {/* Day View */}
       {view === "day" && (
-        <div className="overflow-hidden rounded-xl border border-default-200/90 bg-content1 shadow-sm shadow-black/5 ring-1 ring-black/5 dark:border-default-100/20 dark:shadow-black/20 dark:ring-white/10">
+        <div className="overflow-hidden rounded-3xl border border-default-200/90 bg-content1 shadow-sm shadow-black/5 ring-1 ring-black/5 dark:border-default-100/20 dark:shadow-black/20 dark:ring-white/10">
           <CalendarViewHeader
             nextAriaLabel="Next day"
             prevAriaLabel="Previous day"
@@ -1690,6 +1698,7 @@ export default function CalendarPage() {
           >
             {(["timeline", "list"] as const).map((mode) => (
               <Button
+                radius="full"
                 key={mode}
                 aria-pressed={dayMode === mode}
                 className="min-h-[44px] rounded-full px-4 text-sm font-semibold"
@@ -1744,7 +1753,7 @@ export default function CalendarPage() {
           {(onClose) => (
             <>
               <ModalHeader className="flex-shrink-0 flex-col gap-1 border-b border-divider py-3">
-                <h2 className="text-lg font-bold sm:text-xl">
+                <h2 className="text-lg font-light tracking-[-0.02em] sm:text-xl">
                   Schedule
                   {isDayOffFeatureEnabled ? " & closures" : ""}
                 </h2>
@@ -1754,7 +1763,7 @@ export default function CalendarPage() {
                     : "Default working hours and booking rules for each weekday. Footer actions save and refresh slots."}
                 </p>
               </ModalHeader>
-              <ModalBody className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto px-3 pb-4 pt-2 sm:px-4">
+              <ModalBody className="flex min-h-0 flex-1 flex-col gap-4 sm:gap-6 overflow-y-auto px-3 pb-4 pt-2 sm:px-4">
                 <section
                   aria-labelledby="schedule-weekly-hours-heading"
                   className="scroll-mt-4"
@@ -1823,11 +1832,12 @@ export default function CalendarPage() {
                   their own add/edit form.
                 </p>
                 <div className="flex w-full flex-wrap items-center justify-between gap-2 border-t border-divider pt-3 sm:border-t-0 sm:pt-0">
-                  <Button variant="light" onPress={onClose}>
+                  <Button radius="full" variant="light" onPress={onClose}>
                     Close
                   </Button>
                   <div className="flex flex-wrap items-center justify-end gap-2">
                     <Button
+                      radius="full"
                       className="font-semibold"
                       isDisabled={
                         schedulePanelHoursLoading ||
@@ -1842,6 +1852,7 @@ export default function CalendarPage() {
                       Generate slots
                     </Button>
                     <Button
+                      radius="full"
                       className="bg-emerald-600 font-semibold text-white shadow-sm hover:bg-emerald-700 data-[pressed=true]:bg-emerald-800 dark:bg-emerald-600 dark:hover:bg-emerald-500"
                       color="default"
                       isDisabled={
@@ -1898,11 +1909,11 @@ export default function CalendarPage() {
             <>
               <ModalHeader className="flex flex-col gap-1">
                 <div className="flex items-center gap-2">
-                  <div className="p-2 bg-primary-100 dark:bg-primary-900/30 rounded-lg">
-                    <Plus className="w-5 h-5 text-primary-600 dark:text-primary-400" />
+                  <div className="p-2 bg-primary-100 dark:bg-primary-100 rounded-2xl">
+                    <Plus className="w-5 h-5 text-primary-600 dark:text-primary-600" />
                   </div>
                   <div>
-                    <h2 className="text-xl sm:text-2xl font-bold">
+                    <h2 className="text-xl sm:text-2xl font-light tracking-[-0.02em]">
                       New Booking
                     </h2>
                     <p className="text-sm font-normal text-default-500">
@@ -1912,13 +1923,13 @@ export default function CalendarPage() {
                 </div>
               </ModalHeader>
               <ModalBody>
-                <div className="space-y-6">
+                <div className="space-y-4 sm:space-y-6">
                   {/* Customer Information */}
-                  <Card className="border border-divider">
+                  <Card shadow="none">
                     <CardHeader className="pb-3">
                       <div className="flex items-center gap-2">
-                        <User className="w-5 h-5 text-primary-600 dark:text-primary-400" />
-                        <h3 className="text-lg font-semibold">
+                        <User className="w-5 h-5 text-primary-600 dark:text-primary-600" />
+                        <h3 className="text-lg font-medium">
                           Customer Information
                         </h3>
                       </div>
@@ -1962,11 +1973,11 @@ export default function CalendarPage() {
                   </Card>
 
                   {/* Schedule Information */}
-                  <Card className="border border-divider">
+                  <Card shadow="none">
                     <CardHeader className="pb-3">
                       <div className="flex items-center gap-2">
-                        <Clock className="w-5 h-5 text-success-600 dark:text-success-400" />
-                        <h3 className="text-lg font-semibold">
+                        <Clock className="w-5 h-5 text-success-600 dark:text-success-600" />
+                        <h3 className="text-lg font-medium">
                           Schedule Information
                         </h3>
                       </div>
@@ -2069,7 +2080,7 @@ export default function CalendarPage() {
                               ))}
                             </Select>
                           ) : (
-                            <div className="px-3 py-2 border border-divider rounded-lg bg-default-50 text-default-500 text-sm">
+                            <div className="px-3 py-2 border border-divider rounded-2xl bg-default-50 text-default-500 text-sm">
                               No available time slots for this date
                             </div>
                           )}
@@ -2083,7 +2094,7 @@ export default function CalendarPage() {
                   </Card>
 
                   {/* Payment & Status */}
-                  <Card className="border border-divider">
+                  <Card shadow="none">
                     <CardHeader className="pb-3">
                       <div className="flex items-center gap-2">
                         <div className="w-5 h-5 bg-warning-500 rounded-full flex items-center justify-center">
@@ -2091,7 +2102,7 @@ export default function CalendarPage() {
                             £
                           </span>
                         </div>
-                        <h3 className="text-lg font-semibold">
+                        <h3 className="text-lg font-medium">
                           Payment & Status
                         </h3>
                       </div>
@@ -2208,7 +2219,7 @@ export default function CalendarPage() {
                       )}
 
                       {/* Deposit toggle */}
-                      <div className="flex items-center gap-3 p-3 bg-default-50 rounded-lg border border-divider">
+                      <div className="flex items-center gap-3 p-3 bg-default-50 rounded-2xl border border-divider">
                         <input
                           checked={newBookingForm.payment_type === "deposit"}
                           className="w-4 h-4 text-primary rounded border-default-300 focus:ring-primary"
@@ -2306,13 +2317,11 @@ export default function CalendarPage() {
                   </Card>
 
                   {/* Service Details */}
-                  <Card className="border border-divider">
+                  <Card shadow="none">
                     <CardHeader className="pb-3">
                       <div className="flex items-center gap-2">
-                        <MapPin className="w-5 h-5 text-warning-600 dark:text-warning-400" />
-                        <h3 className="text-lg font-semibold">
-                          Service Details
-                        </h3>
+                        <MapPin className="w-5 h-5 text-warning-600 dark:text-warning-600" />
+                        <h3 className="text-lg font-medium">Service Details</h3>
                       </div>
                     </CardHeader>
                     <CardBody className="pt-0 space-y-4">
@@ -2337,10 +2346,11 @@ export default function CalendarPage() {
                 </div>
               </ModalBody>
               <ModalFooter>
-                <Button variant="light" onPress={onClose}>
+                <Button radius="full" variant="light" onPress={onClose}>
                   Cancel
                 </Button>
                 <Button
+                  radius="full"
                   color="primary"
                   disabled={isSubmittingNew}
                   isLoading={isSubmittingNew}
@@ -2367,11 +2377,11 @@ export default function CalendarPage() {
               <ModalHeader className="flex flex-col gap-1">
                 <div className="flex items-center justify-between w-full">
                   <div className="flex items-center gap-3">
-                    <div className="p-2 bg-primary-100 dark:bg-primary-900/30 rounded-lg">
-                      <CalendarIcon className="w-6 h-6 text-primary-600 dark:text-primary-400" />
+                    <div className="p-2 bg-primary-100 dark:bg-primary-100 rounded-2xl">
+                      <CalendarIcon className="w-6 h-6 text-primary-600 dark:text-primary-600" />
                     </div>
                     <div>
-                      <h2 className="text-xl sm:text-2xl font-bold">
+                      <h2 className="text-xl sm:text-2xl font-light tracking-[-0.02em]">
                         Booking Details
                       </h2>
                       <p className="text-sm text-default-500">
@@ -2423,9 +2433,9 @@ export default function CalendarPage() {
 
               <ModalBody>
                 {selectedBookingDetails && (
-                  <div className="space-y-6">
+                  <div className="space-y-4 sm:space-y-6">
                     {/* Practitioner */}
-                    <div className="flex flex-col gap-2 rounded-xl border border-divider p-3 sm:flex-row sm:items-end sm:gap-4">
+                    <div className="flex flex-col gap-2 rounded-2xl border border-divider p-3 sm:flex-row sm:items-end sm:gap-4">
                       <Select
                         className="sm:max-w-xs"
                         label="Practitioner"
@@ -2464,7 +2474,7 @@ export default function CalendarPage() {
                         ))}
                       </Select>
                       {!selectedBookingDetails.team_member_id ? (
-                        <p className="text-xs text-warning-700 dark:text-warning-300">
+                        <p className="text-xs text-warning-700 dark:text-warning-700">
                           Not assigned yet: this booking blocks both
                           practitioners until you choose one.
                         </p>
@@ -2472,11 +2482,11 @@ export default function CalendarPage() {
                     </div>
 
                     {/* Customer & Service Info */}
-                    <Card className="border border-divider">
+                    <Card shadow="none">
                       <CardHeader className="pb-3">
                         <div className="flex items-center gap-2">
-                          <User className="w-5 h-5 text-primary-600 dark:text-primary-400" />
-                          <h3 className="text-lg font-semibold">
+                          <User className="w-5 h-5 text-primary-600 dark:text-primary-600" />
+                          <h3 className="text-lg font-medium">
                             Customer & Service
                           </h3>
                         </div>
@@ -2504,11 +2514,11 @@ export default function CalendarPage() {
                     </Card>
 
                     {/* Date & Time Info */}
-                    <Card className="border border-divider">
+                    <Card shadow="none">
                       <CardHeader className="pb-3">
                         <div className="flex items-center gap-2">
-                          <Clock className="w-5 h-5 text-success-600 dark:text-success-400" />
-                          <h3 className="text-lg font-semibold">Schedule</h3>
+                          <Clock className="w-5 h-5 text-success-600 dark:text-success-600" />
+                          <h3 className="text-lg font-medium">Schedule</h3>
                         </div>
                       </CardHeader>
                       <CardBody className="pt-0">
@@ -2548,7 +2558,10 @@ export default function CalendarPage() {
                     </Card>
 
                     {/* Financial Info */}
-                    <Card className="border border-divider bg-gradient-to-br from-warning-50 to-warning-100 dark:from-warning-900/20 dark:to-warning-800/20">
+                    <Card
+                      shadow="none"
+                      className="bg-gray-100 dark:bg-gray-800/60"
+                    >
                       <CardHeader className="pb-3">
                         <div className="flex items-center gap-2">
                           <div className="w-5 h-5 bg-warning-500 rounded-full flex items-center justify-center">
@@ -2556,7 +2569,7 @@ export default function CalendarPage() {
                               £
                             </span>
                           </div>
-                          <h3 className="text-lg font-semibold">Financial</h3>
+                          <h3 className="text-lg font-medium">Financial</h3>
                         </div>
                       </CardHeader>
                       <CardBody className="pt-0">
@@ -2564,7 +2577,7 @@ export default function CalendarPage() {
                           <label className="block text-sm font-medium text-default-500 mb-1">
                             Amount
                           </label>
-                          <p className="text-xl sm:text-2xl md:text-3xl font-bold text-warning-600 dark:text-warning-400">
+                          <p className="text-xl sm:text-2xl md:text-3xl font-light tracking-[-0.02em] text-warning-600 dark:text-warning-600">
                             £{selectedBookingDetails.amount.toFixed(2)}
                           </p>
                         </div>
@@ -2574,11 +2587,11 @@ export default function CalendarPage() {
                     {/* Contact Information */}
                     {(selectedBookingDetails.customer_email ||
                       selectedBookingDetails.customer_phone) && (
-                      <Card className="border border-divider">
+                      <Card shadow="none">
                         <CardHeader className="pb-3">
                           <div className="flex items-center gap-2">
-                            <Phone className="w-5 h-5 text-primary-600 dark:text-primary-400" />
-                            <h3 className="text-lg font-semibold">
+                            <Phone className="w-5 h-5 text-primary-600 dark:text-primary-600" />
+                            <h3 className="text-lg font-medium">
                               Contact Information
                             </h3>
                           </div>
@@ -2586,7 +2599,7 @@ export default function CalendarPage() {
                         <CardBody className="pt-0">
                           <div className="space-y-4">
                             {selectedBookingDetails.customer_email && (
-                              <div className="flex items-center justify-between p-3 bg-default-50 dark:bg-default-100 rounded-lg border border-divider">
+                              <div className="flex items-center justify-between p-3 bg-default-50 dark:bg-default-100 rounded-2xl border border-divider">
                                 <div className="flex items-center gap-3">
                                   <Mail className="w-5 h-5 text-default-500" />
                                   <span className="font-medium">
@@ -2594,6 +2607,7 @@ export default function CalendarPage() {
                                   </span>
                                 </div>
                                 <Button
+                                  radius="full"
                                   isIconOnly
                                   as="a"
                                   color="primary"
@@ -2606,7 +2620,7 @@ export default function CalendarPage() {
                               </div>
                             )}
                             {selectedBookingDetails.customer_phone && (
-                              <div className="flex items-center justify-between p-3 bg-default-50 dark:bg-default-100 rounded-lg border border-divider">
+                              <div className="flex items-center justify-between p-3 bg-default-50 dark:bg-default-100 rounded-2xl border border-divider">
                                 <div className="flex items-center gap-3">
                                   <Phone className="w-5 h-5 text-default-500" />
                                   <span className="font-medium">
@@ -2614,6 +2628,7 @@ export default function CalendarPage() {
                                   </span>
                                 </div>
                                 <Button
+                                  radius="full"
                                   isIconOnly
                                   as="a"
                                   color="success"
@@ -2632,11 +2647,11 @@ export default function CalendarPage() {
 
                     {/* Address */}
                     {selectedBookingDetails.address && (
-                      <Card className="border border-divider">
+                      <Card shadow="none">
                         <CardHeader className="pb-3">
                           <div className="flex items-center gap-2">
-                            <MapPin className="w-5 h-5 text-danger-600 dark:text-danger-400" />
-                            <h3 className="text-lg font-semibold">Address</h3>
+                            <MapPin className="w-5 h-5 text-danger-600 dark:text-danger-600" />
+                            <h3 className="text-lg font-medium">Address</h3>
                           </div>
                         </CardHeader>
                         <CardBody className="pt-0">
@@ -2647,15 +2662,15 @@ export default function CalendarPage() {
 
                     {/* Notes */}
                     {selectedBookingDetails.notes && (
-                      <Card className="border border-divider">
+                      <Card shadow="none">
                         <CardHeader className="pb-3">
                           <div className="flex items-center gap-2">
-                            <Edit className="w-5 h-5 text-warning-600 dark:text-warning-400" />
-                            <h3 className="text-lg font-semibold">Notes</h3>
+                            <Edit className="w-5 h-5 text-warning-600 dark:text-warning-600" />
+                            <h3 className="text-lg font-medium">Notes</h3>
                           </div>
                         </CardHeader>
                         <CardBody className="pt-0">
-                          <p className="bg-default-50 dark:bg-default-100 p-4 rounded-lg border border-divider whitespace-pre-wrap">
+                          <p className="bg-default-50 dark:bg-default-100 p-4 rounded-3xl border border-divider whitespace-pre-wrap">
                             {selectedBookingDetails.notes}
                           </p>
                         </CardBody>
@@ -2700,6 +2715,7 @@ export default function CalendarPage() {
                   <div className="flex items-center gap-2">
                     {selectedBookingDetails && (
                       <Button
+                        radius="full"
                         color="warning"
                         variant="flat"
                         onPress={() => {
@@ -2712,12 +2728,13 @@ export default function CalendarPage() {
                   </div>
 
                   <div className="flex items-center gap-2">
-                    <Button variant="light" onPress={onClose}>
+                    <Button radius="full" variant="light" onPress={onClose}>
                       Close
                     </Button>
                     {selectedBookingDetails &&
                       selectedBookingDetails.status !== "cancelled" && (
                         <Button
+                          radius="full"
                           color="primary"
                           onPress={() => {
                             setEditingBooking(selectedBookingDetails);
@@ -2739,16 +2756,16 @@ export default function CalendarPage() {
       {/* Expanded Day View Modal */}
       {expandedDay && (
         <div className="fixed inset-0 bg-black bg-opacity-50 dark:bg-opacity-70 flex items-center justify-center z-[70] p-4">
-          <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl w-full max-w-6xl max-h-[90vh] overflow-hidden">
+          <div className="bg-white dark:bg-gray-800 rounded-4xl shadow-2xl w-full max-w-6xl max-h-[90vh] overflow-hidden">
             {/* Header */}
-            <div className="bg-gradient-to-r from-blue-600 to-purple-600 px-8 py-6 text-white">
+            <div className="bg-egp-green dark:bg-brand-600 px-5 sm:px-8 py-4 sm:py-6 text-white">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-4">
-                  <div className="p-3 bg-white/20 rounded-xl backdrop-blur-sm">
+                  <div className="p-3 bg-white/20 rounded-2xl backdrop-blur-sm">
                     <CalendarIcon className="w-8 h-8" />
                   </div>
                   <div>
-                    <h2 className="text-xl sm:text-2xl md:text-3xl font-bold">
+                    <h2 className="text-xl sm:text-2xl md:text-3xl font-light tracking-[-0.02em]">
                       {new Date(expandedDay).toLocaleDateString("en-US", {
                         weekday: "long",
                         year: "numeric",
@@ -2756,14 +2773,14 @@ export default function CalendarPage() {
                         day: "numeric",
                       })}
                     </h2>
-                    <p className="text-blue-100 text-lg">
+                    <p className="text-brand-100 text-lg">
                       {expandedDayBookings.length} booking
                       {expandedDayBookings.length !== 1 ? "s" : ""} scheduled
                     </p>
                   </div>
                 </div>
                 <button
-                  className="p-2 hover:bg-white/20 rounded-lg transition-colors duration-200"
+                  className="p-2 hover:bg-white/20 rounded-full transition-colors duration-200"
                   onClick={handleCloseExpandedDay}
                 >
                   <XCircle className="w-6 h-6" />
@@ -2772,13 +2789,13 @@ export default function CalendarPage() {
             </div>
 
             {/* Content */}
-            <div className="p-8 overflow-y-auto max-h-[calc(90vh-140px)]">
+            <div className="p-5 sm:p-8 overflow-y-auto max-h-[calc(90vh-140px)]">
               {expandedDayBookings.length === 0 ? (
-                <div className="text-center py-12">
+                <div className="text-center py-8 sm:py-12">
                   <div className="w-24 h-24 bg-gray-100 dark:bg-gray-700 rounded-full flex items-center justify-center mx-auto mb-4">
                     <CalendarIcon className="w-12 h-12 text-gray-400" />
                   </div>
-                  <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
+                  <h3 className="text-xl font-light tracking-[-0.02em] text-gray-900 dark:text-white mb-2">
                     No Bookings
                   </h3>
                   <p className="text-gray-600 dark:text-gray-400">
@@ -2786,26 +2803,26 @@ export default function CalendarPage() {
                   </p>
                 </div>
               ) : (
-                <div className="grid gap-6">
+                <div className="grid gap-4 sm:gap-6">
                   {expandedDayBookings
                     .sort((a, b) => a.time.localeCompare(b.time))
                     .map((booking, index) => (
                       <div
                         key={booking.id}
-                        className="group bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-2xl p-6 hover:shadow-lg hover:border-blue-300 dark:hover:border-blue-600 transition-all duration-300"
+                        className="group bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-3xl p-4 sm:p-6 hover:border-brand-300 dark:hover:border-brand-600 transition-all duration-300"
                       >
                         {/* Header Section - Time, Client Info, Status */}
-                        <div className="flex items-center gap-6 mb-6">
+                        <div className="flex items-center gap-4 sm:gap-6 mb-4 sm:mb-6">
                           {/* Time Badge */}
                           <div className="flex-shrink-0">
-                            <div className="bg-gradient-to-br from-blue-500 to-purple-600 text-white px-4 py-3 rounded-xl font-bold text-lg min-w-[80px] text-center">
+                            <div className="bg-egp-green dark:bg-brand-600 text-white px-4 py-3 rounded-3xl font-bold text-lg min-w-[80px] text-center">
                               {formatTime(booking.time)}
                             </div>
                           </div>
 
                           {/* Client & Service Info */}
                           <div className="flex-1 min-w-0">
-                            <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-1">
+                            <h3 className="text-xl font-light tracking-[-0.02em] text-gray-900 dark:text-white mb-1">
                               {booking.customer_name}
                             </h3>
                             <p className="text-gray-600 dark:text-gray-400 font-medium">
@@ -2820,12 +2837,12 @@ export default function CalendarPage() {
                                 booking.status === "completed"
                                   ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-300"
                                   : booking.status === "confirmed"
-                                    ? "bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300"
+                                    ? "bg-brand-100 text-brand-800 dark:bg-brand-900/30 dark:text-brand-300"
                                     : booking.status === "scheduled"
-                                      ? "bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300"
+                                      ? "bg-brand-100 text-brand-800 dark:bg-brand-900/30 dark:text-brand-300"
                                       : booking.status === "pending"
                                         ? "bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-300"
-                                        : "bg-rose-100 text-rose-800 dark:bg-rose-900/30 dark:text-rose-300"
+                                        : "bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300"
                               }`}
                             >
                               {getStatusIcon(booking.status)}
@@ -2837,7 +2854,7 @@ export default function CalendarPage() {
                                   ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-300"
                                   : booking.payment_status === "pending"
                                     ? "bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-300"
-                                    : "bg-rose-100 text-rose-800 dark:bg-rose-900/30 dark:text-rose-300"
+                                    : "bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300"
                               }`}
                             >
                               {booking.payment_status === "paid" ? (
@@ -2853,10 +2870,10 @@ export default function CalendarPage() {
                         </div>
 
                         {/* Main Content Grid */}
-                        <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 mb-6">
+                        <div className="grid grid-cols-1 lg:grid-cols-4 gap-4 sm:gap-6 mb-4 sm:mb-6">
                           {/* Service Details */}
                           <div className="space-y-3">
-                            <h4 className="font-semibold text-gray-900 dark:text-white text-sm uppercase tracking-wide flex items-center gap-2">
+                            <h4 className="font-medium text-gray-900 dark:text-white text-sm uppercase tracking-wide flex items-center gap-2">
                               <CalendarIcon className="w-4 h-4" />
                               Service
                             </h4>
@@ -2878,14 +2895,14 @@ export default function CalendarPage() {
 
                           {/* Contact Information */}
                           <div className="space-y-3">
-                            <h4 className="font-semibold text-gray-900 dark:text-white text-sm uppercase tracking-wide flex items-center gap-2">
+                            <h4 className="font-medium text-gray-900 dark:text-white text-sm uppercase tracking-wide flex items-center gap-2">
                               <Phone className="w-4 h-4" />
                               Contact
                             </h4>
                             <div className="space-y-2">
                               {booking.customer_phone && (
                                 <a
-                                  className="flex items-center gap-2 p-2 bg-green-50 dark:bg-green-900/20 rounded-lg hover:bg-green-100 dark:hover:bg-green-900/30 transition-colors text-sm"
+                                  className="flex items-center gap-2 p-2 bg-green-50 dark:bg-green-900/20 rounded-2xl hover:bg-green-100 dark:hover:bg-green-900/30 transition-colors text-sm"
                                   href={`tel:${booking.customer_phone}`}
                                   onClick={(e) => e.stopPropagation()}
                                 >
@@ -2897,12 +2914,12 @@ export default function CalendarPage() {
                               )}
                               {booking.customer_email && (
                                 <a
-                                  className="flex items-center gap-2 p-2 bg-blue-50 dark:bg-blue-900/20 rounded-lg hover:bg-blue-100 dark:hover:bg-blue-900/30 transition-colors text-sm"
+                                  className="flex items-center gap-2 p-2 bg-brand-50 dark:bg-brand-900/20 rounded-2xl hover:bg-brand-100 dark:hover:bg-brand-900/30 transition-colors text-sm"
                                   href={`mailto:${booking.customer_email}`}
                                   onClick={(e) => e.stopPropagation()}
                                 >
-                                  <Mail className="w-4 h-4 text-blue-600" />
-                                  <span className="text-blue-700 dark:text-blue-300 truncate">
+                                  <Mail className="w-4 h-4 text-brand-600" />
+                                  <span className="text-brand-700 dark:text-brand-300 truncate">
                                     {booking.customer_email}
                                   </span>
                                 </a>
@@ -2912,7 +2929,7 @@ export default function CalendarPage() {
 
                           {/* Payment Information */}
                           <div className="space-y-3">
-                            <h4 className="font-semibold text-gray-900 dark:text-white text-sm uppercase tracking-wide flex items-center gap-2">
+                            <h4 className="font-medium text-gray-900 dark:text-white text-sm uppercase tracking-wide flex items-center gap-2">
                               <div className="w-4 h-4 bg-yellow-500 rounded-full flex items-center justify-center">
                                 <span className="text-white text-xs font-bold">
                                   £
@@ -2920,14 +2937,14 @@ export default function CalendarPage() {
                               </div>
                               Payment
                             </h4>
-                            <div className="bg-gray-50 dark:bg-gray-700/50 rounded-xl p-4">
+                            <div className="bg-gray-50 dark:bg-gray-700/50 rounded-3xl p-4">
                               <p
-                                className={`text-2xl font-bold ${
+                                className={`text-2xl font-light tracking-[-0.02em] ${
                                   booking.payment_status === "paid"
                                     ? "text-emerald-600 dark:text-emerald-400"
                                     : booking.payment_status === "pending"
                                       ? "text-amber-600 dark:text-amber-400"
-                                      : "text-rose-600 dark:text-rose-400"
+                                      : "text-red-600 dark:text-red-400"
                                 }`}
                               >
                                 £{booking.amount}
@@ -2944,14 +2961,14 @@ export default function CalendarPage() {
 
                           {/* Quick Actions */}
                           <div className="space-y-3">
-                            <h4 className="font-semibold text-gray-900 dark:text-white text-sm uppercase tracking-wide flex items-center gap-2">
+                            <h4 className="font-medium text-gray-900 dark:text-white text-sm uppercase tracking-wide flex items-center gap-2">
                               <CheckCircle className="w-4 h-4" />
                               Quick Actions
                             </h4>
                             <div className="space-y-2">
                               {booking.status !== "completed" && (
                                 <button
-                                  className="w-full flex items-center justify-center gap-2 px-3 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg font-medium transition-colors duration-200 text-sm"
+                                  className="w-full flex items-center justify-center gap-2 px-3 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-full font-medium transition-colors duration-200 text-sm"
                                   onClick={(e) => {
                                     e.stopPropagation();
                                     handleStatusChange(booking.id, "completed");
@@ -2963,7 +2980,7 @@ export default function CalendarPage() {
                               )}
                               {booking.status === "completed" && (
                                 <button
-                                  className="w-full flex items-center justify-center gap-2 px-3 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium transition-colors duration-200 text-sm"
+                                  className="w-full flex items-center justify-center gap-2 px-3 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-full font-medium transition-colors duration-200 text-sm"
                                   onClick={(e) => {
                                     e.stopPropagation();
                                     handleStatusChange(booking.id, "scheduled");
@@ -2974,7 +2991,7 @@ export default function CalendarPage() {
                                 </button>
                               )}
                               <button
-                                className="w-full flex items-center justify-center gap-2 px-3 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-lg font-medium transition-colors duration-200 text-sm"
+                                className="w-full flex items-center justify-center gap-2 px-3 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-full font-medium transition-colors duration-200 text-sm"
                                 onClick={(e) => {
                                   e.stopPropagation();
                                   handleMoveBookingClick(booking);
@@ -2984,7 +3001,7 @@ export default function CalendarPage() {
                                 Move Booking
                               </button>
                               <button
-                                className="w-full flex items-center justify-center gap-2 px-3 py-2 bg-gray-600 hover:bg-gray-700 text-white rounded-lg font-medium transition-colors duration-200 text-sm"
+                                className="w-full flex items-center justify-center gap-2 px-3 py-2 bg-gray-600 hover:bg-gray-700 text-white rounded-full font-medium transition-colors duration-200 text-sm"
                                 onClick={(e) => {
                                   e.stopPropagation();
                                   handleBookingClick(booking);
@@ -3003,13 +3020,13 @@ export default function CalendarPage() {
             </div>
 
             {/* Footer */}
-            <div className="border-t border-gray-200 dark:border-gray-700 px-8 py-4 bg-gray-50 dark:bg-gray-900/50">
+            <div className="border-t border-gray-200 dark:border-gray-700 px-5 sm:px-8 py-4 bg-gray-50 dark:bg-gray-900/50">
               <div className="flex justify-between items-center">
                 <p className="text-sm text-gray-600 dark:text-gray-400">
                   Click on any booking to view full details
                 </p>
                 <button
-                  className="px-6 py-2 bg-gray-600 hover:bg-gray-700 text-white rounded-lg font-medium transition-colors duration-200"
+                  className="px-4 sm:px-6 py-2 bg-gray-600 hover:bg-gray-700 text-white rounded-full font-medium transition-colors duration-200"
                   onClick={handleCloseExpandedDay}
                 >
                   Close
@@ -3047,11 +3064,13 @@ export default function CalendarPage() {
         <ModalContent>
           <ModalHeader className="flex flex-col gap-1">
             <div className="flex items-center gap-2">
-              <div className="p-2 bg-primary-100 dark:bg-primary-900/30 rounded-lg">
-                <CalendarIcon className="w-5 h-5 text-primary-600 dark:text-primary-400" />
+              <div className="p-2 bg-primary-100 dark:bg-primary-100 rounded-2xl">
+                <CalendarIcon className="w-5 h-5 text-primary-600 dark:text-primary-600" />
               </div>
               <div>
-                <h2 className="text-xl sm:text-2xl font-bold">Edit Booking</h2>
+                <h2 className="text-xl sm:text-2xl font-light tracking-[-0.02em]">
+                  Edit Booking
+                </h2>
                 {editingBooking && (
                   <p className="text-sm font-normal text-default-500">
                     Editing: {editingBooking.customer_name} -{" "}
@@ -3062,12 +3081,12 @@ export default function CalendarPage() {
             </div>
           </ModalHeader>
           <ModalBody>
-            <div className="space-y-6">
+            <div className="space-y-4 sm:space-y-6">
               {/* Current Booking Info */}
               {editingBooking && (
-                <div className="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-lg border border-blue-200 dark:border-blue-800">
-                  <h4 className="font-semibold text-gray-900 dark:text-white mb-3 flex items-center gap-2">
-                    <CalendarIcon className="w-4 h-4 text-blue-600 dark:text-blue-400" />
+                <div className="bg-brand-50 dark:bg-brand-900/20 p-4 rounded-3xl border border-brand-200 dark:border-brand-800">
+                  <h4 className="font-medium text-gray-900 dark:text-white mb-3 flex items-center gap-2">
+                    <CalendarIcon className="w-4 h-4 text-brand-600 dark:text-brand-400" />
                     Current Booking Details
                   </h4>
                   <div className="grid grid-cols-2 gap-3 text-sm">
@@ -3076,7 +3095,9 @@ export default function CalendarPage() {
                         Date:
                       </span>
                       <span className="ml-2 font-medium">
-                        {new Date(editingBooking.date).toLocaleDateString()}
+                        {new Date(editingBooking.date).toLocaleDateString(
+                          "en-GB",
+                        )}
                       </span>
                     </div>
                     <div>
@@ -3107,13 +3128,13 @@ export default function CalendarPage() {
                 </div>
               )}
 
-              <div className="space-y-6">
+              <div className="space-y-4 sm:space-y-6">
                 {/* Customer Information */}
-                <Card className="border border-divider">
+                <Card shadow="none">
                   <CardHeader className="pb-3">
                     <div className="flex items-center gap-2">
-                      <User className="w-5 h-5 text-primary-600 dark:text-primary-400" />
-                      <h3 className="text-lg font-semibold">
+                      <User className="w-5 h-5 text-primary-600 dark:text-primary-600" />
+                      <h3 className="text-lg font-medium">
                         Customer Information
                       </h3>
                     </div>
@@ -3157,11 +3178,11 @@ export default function CalendarPage() {
                 </Card>
 
                 {/* Schedule Information */}
-                <Card className="border border-divider">
+                <Card shadow="none">
                   <CardHeader className="pb-3">
                     <div className="flex items-center gap-2">
-                      <Clock className="w-5 h-5 text-success-600 dark:text-success-400" />
-                      <h3 className="text-lg font-semibold">
+                      <Clock className="w-5 h-5 text-success-600 dark:text-success-600" />
+                      <h3 className="text-lg font-medium">
                         Schedule Information
                       </h3>
                     </div>
@@ -3260,7 +3281,7 @@ export default function CalendarPage() {
                             ))}
                           </Select>
                         ) : (
-                          <div className="px-3 py-2 border border-divider rounded-lg bg-default-50 text-default-500 text-sm">
+                          <div className="px-3 py-2 border border-divider rounded-2xl bg-default-50 text-default-500 text-sm">
                             No available time slots for this date
                           </div>
                         )}
@@ -3274,15 +3295,13 @@ export default function CalendarPage() {
                 </Card>
 
                 {/* Payment & Status */}
-                <Card className="border border-divider">
+                <Card shadow="none">
                   <CardHeader className="pb-3">
                     <div className="flex items-center gap-2">
                       <div className="w-5 h-5 bg-warning-500 rounded-full flex items-center justify-center">
                         <span className="text-white text-xs font-bold">£</span>
                       </div>
-                      <h3 className="text-lg font-semibold">
-                        Payment & Status
-                      </h3>
+                      <h3 className="text-lg font-medium">Payment & Status</h3>
                     </div>
                   </CardHeader>
                   <CardBody className="pt-0 space-y-4">
@@ -3390,7 +3409,7 @@ export default function CalendarPage() {
                       </div>
                     )}
 
-                    <div className="flex items-center gap-3 p-3 bg-default-50 rounded-lg border border-divider">
+                    <div className="flex items-center gap-3 p-3 bg-default-50 rounded-2xl border border-divider">
                       <input
                         checked={editFormData.payment_type === "deposit"}
                         className="w-4 h-4 text-primary rounded border-default-300 focus:ring-primary"
@@ -3483,11 +3502,11 @@ export default function CalendarPage() {
                 </Card>
 
                 {/* Service Details */}
-                <Card className="border border-divider">
+                <Card shadow="none">
                   <CardHeader className="pb-3">
                     <div className="flex items-center gap-2">
-                      <MapPin className="w-5 h-5 text-warning-600 dark:text-warning-400" />
-                      <h3 className="text-lg font-semibold">Service Details</h3>
+                      <MapPin className="w-5 h-5 text-warning-600 dark:text-warning-600" />
+                      <h3 className="text-lg font-medium">Service Details</h3>
                     </div>
                   </CardHeader>
                   <CardBody className="pt-0 space-y-4">
@@ -3513,10 +3532,15 @@ export default function CalendarPage() {
             </div>
           </ModalBody>
           <ModalFooter>
-            <Button variant="light" onPress={() => setShowEditModal(false)}>
+            <Button
+              radius="full"
+              variant="light"
+              onPress={() => setShowEditModal(false)}
+            >
               Cancel
             </Button>
             <Button
+              radius="full"
               color="primary"
               disabled={isSubmittingEdit}
               isLoading={isSubmittingEdit}
@@ -3538,7 +3562,9 @@ export default function CalendarPage() {
           {(onClose) => (
             <>
               <ModalHeader className="flex flex-col gap-1">
-                <h2 className="text-xl font-bold">Change Booking Status</h2>
+                <h2 className="text-xl font-light tracking-[-0.02em]">
+                  Change Booking Status
+                </h2>
                 {selectedBookingDetails && (
                   <p className="text-sm text-default-500">
                     Booking: {selectedBookingDetails.customer_name} -{" "}
@@ -3566,18 +3592,24 @@ export default function CalendarPage() {
                 </Select>
                 {selectedStatus === "cancelled" &&
                   selectedBookingDetails?.status !== "cancelled" && (
-                    <div className="mt-2 p-3 bg-danger-50 dark:bg-danger-900/20 border border-danger-200 dark:border-danger-800 rounded-lg">
-                      <p className="text-sm text-danger-700 dark:text-danger-300">
+                    <div className="mt-2 p-3 bg-danger-50 dark:bg-danger-100 border border-danger-200 dark:border-danger-200 rounded-2xl">
+                      <p className="text-sm text-danger-700 dark:text-danger-700">
                         ⚠️ Warning: Cancelling this booking cannot be undone.
                       </p>
                     </div>
                   )}
               </ModalBody>
               <ModalFooter>
-                <Button color="danger" variant="light" onPress={onClose}>
+                <Button
+                  radius="full"
+                  color="danger"
+                  variant="light"
+                  onPress={onClose}
+                >
                   Cancel
                 </Button>
                 <Button
+                  radius="full"
                   color="primary"
                   isDisabled={
                     !selectedStatus ||

@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
-
-import { discountedPriceFromGroup } from "@/lib/booking-pricing";
 import { createClient } from "@supabase/supabase-js";
 
+import { discountedPriceFromGroup } from "@/lib/booking-pricing";
 import { requireAdmin } from "@/lib/admin-auth";
+import { supabaseAdmin } from "@/lib/supabase";
 
 export async function GET() {
   try {
@@ -39,10 +39,8 @@ export async function GET() {
     const transformedServices =
       services?.map((service) => {
         const price = parseFloat(service.price.toString());
-        const { discountPercentage, discountedPrice } = discountedPriceFromGroup(
-          price,
-          service.discount_group,
-        );
+        const { discountPercentage, discountedPrice } =
+          discountedPriceFromGroup(price, service.discount_group);
 
         return {
           id: service.id,
@@ -99,11 +97,6 @@ export async function POST(request: Request) {
   if (denied) return denied;
 
   try {
-    const supabase = createClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
-    );
-
     const body = await request.json();
     const {
       category_id,
@@ -126,7 +119,7 @@ export async function POST(request: Request) {
       discount_group_id,
     } = body;
 
-    const { data: service, error } = await supabase
+    const { data: service, error } = await supabaseAdmin
       .from("services")
       .insert([
         {
