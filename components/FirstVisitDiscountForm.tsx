@@ -117,10 +117,14 @@ export function FirstVisitDiscountForm() {
       ) : (
         <form onSubmit={submit}>
           <h2 className="m-0 pr-10 text-[26px] font-light leading-tight tracking-[-0.03em]">
-            {siteConfig.newsletter.welcomeDiscountPercent || 10}% off your first visit
+            {siteConfig.newsletter.welcomeDiscountPercent || 10}% off your first
+            visit
           </h2>
           <p className="mb-5 mt-2.5 text-[15px] leading-relaxed text-muted">
-            Leave your email and we’ll send you a code.
+            Leave your email and we’ll send you a code, valid for{" "}
+            {siteConfig.newsletter.discountValidDays} days. You’ll also receive
+            occasional offers and clinic news, and you can unsubscribe at any
+            time.
           </p>
           <label className="sr-only" htmlFor="offer-name">
             First name

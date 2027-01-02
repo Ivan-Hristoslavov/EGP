@@ -6,10 +6,10 @@ import { useSiteData } from "@/contexts/SiteDataContext";
 import { FREE_CONSULTATION_HREF } from "@/lib/treatments";
 import { buildWhatsAppUrl, toWhatsAppNumber } from "@/lib/whatsapp";
 
-/** The closing invitation from the clinic's prototype. */
+/** The closing invitation: one booking button and WhatsApp for questions. */
 export function ConsultationPanel({
-  title = "Book now",
-  text = "Book a complimentary discovery consultation and we’ll design a plan around your goals.",
+  title = "Start with a free consultation",
+  text = "Tell us what you would like to change and ask us anything. A discovery consultation lasts 15 minutes, by video or face to face, with no obligation to book.",
 }: {
   title?: string;
   text?: string;

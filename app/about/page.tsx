@@ -293,7 +293,7 @@ export default async function AboutPage() {
       </section>
 
       <ConsultationPanel
-        text="Visit us at 809 Wandsworth Road, London. Book a complimentary discovery consultation and digital skin analysis."
+        text="Visit us at 809 Wandsworth Road, London. Your first discovery consultation is free, in person or by video."
         title="Come and meet us"
       />
     </>

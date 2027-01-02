@@ -1,5 +1,11 @@
 import "server-only";
 
+import {
+  faqCategories,
+  faqRewrites,
+  generalFaqs,
+  treatmentFaqs,
+} from "@/content/faq";
 import { editedSinceRedesign } from "@/lib/cms-freshness";
 import {
   defaultHero,
@@ -137,12 +143,33 @@ export interface FaqEntry {
   answer: string;
 }
 
-export async function getFaqs(): Promise<FaqEntry[]> {
+/** Active questions, all of them or those of one database category. */
+export async function getFaqs(category?: string): Promise<FaqEntry[]> {
   const { data } = await supabaseAdmin
     .from("faq")
-    .select("question, answer")
+    .select("question, answer, category, updated_at")
     .eq("is_active", true)
     .order("order", { ascending: true });
 
-  return data ?? [];
+  return (data ?? [])
+    .filter((row) => !category || row.category === category)
+    .map((row) =>
+      editedSinceRedesign(row)
+        ? { question: row.question, answer: row.answer }
+        : (faqRewrites[row.question] ?? {
+            question: row.question,
+            answer: row.answer,
+          }),
+    );
+}
+
+/** Questions about one treatment first, then the ones that suit any of them. */
+export async function getTreatmentFaqs(slug: string): Promise<FaqEntry[]> {
+  const category = faqCategories[slug];
+
+  return [
+    ...(treatmentFaqs[slug] ?? []),
+    ...(category ? await getFaqs(category) : []),
+    ...generalFaqs,
+  ];
 }

@@ -5,13 +5,14 @@ import Link from "next/link";
 
 import { BeforeAfter } from "@/components/site/BeforeAfter";
 import { CategoryGrid } from "@/components/site/CategoryGrid";
+import { ClinicMap } from "@/components/site/ClinicMap";
 import { ConsultationPanel } from "@/components/site/ConsultationPanel";
 import { FaqList } from "@/components/site/FaqList";
 import { Favourites } from "@/components/site/Favourites";
 import { Hero } from "@/components/site/Hero";
 import { SentenceFinder } from "@/components/site/SentenceFinder";
 import { siteConfig } from "@/config/site";
-import { concerns, facts, favourites, welcome } from "@/content/home";
+import { concerns, facts, favourites, science, welcome } from "@/content/home";
 import {
   getFaqs,
   getGalleryPairs,
@@ -20,8 +21,6 @@ import {
 } from "@/lib/home-data";
 import { canonicalUrl, defaultOgImages } from "@/lib/seo";
 import { getAdminProfile } from "@/lib/admin-profile";
-import { formatOpeningHours } from "@/lib/opening-hours";
-import { supabaseAdmin } from "@/lib/supabase";
 import {
   FREE_CONSULTATION_HREF,
   TREATMENT_CATEGORIES,
@@ -58,26 +57,15 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function HomePage() {
-  const [
-    hero,
-    treatments,
-    reviews,
-    pairs,
-    faqs,
-    profile,
-    { data: workingHours },
-  ] = await Promise.all([
+  const [hero, treatments, reviews, pairs, faqs, profile] = await Promise.all([
     getHeroContent(),
     getTreatments(),
     getPublicReviews(),
     getGalleryPairs(),
     getFaqs(),
     getAdminProfile(),
-    supabaseAdmin
-      .from("working_hours")
-      .select("day_of_week, start_time, end_time, is_working_day"),
   ]);
-  const hours = formatOpeningHours(workingHours ?? []);
+  const address = profile?.company_address || siteConfig.contact.address.full;
   const bySlug = new Map(treatments.map((item) => [item.slug, item]));
 
   const finder = concerns.map((concern) => ({
@@ -173,6 +161,41 @@ export default async function HomePage() {
         <SentenceFinder concerns={finder} />
       </section>
 
+      <section className="egp-wrap grid gap-x-[clamp(24px,5vw,80px)] gap-y-7 py-[clamp(40px,5.2vw,76px)] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+        <div>
+          <h2 className="egp-h2 m-0" data-reveal="up">
+            {science.title}
+          </h2>
+          {science.text.map((text, index) => (
+            <p
+              key={text}
+              className={`egp-body m-0 mt-4 max-w-[32em] ${index ? "max-md:hidden" : ""}`}
+              data-reveal="up"
+              data-reveal-delay="1"
+            >
+              {text}
+            </p>
+          ))}
+        </div>
+        <dl className="m-0 grid content-start gap-x-10 gap-y-4 sm:grid-cols-2 md:gap-y-7">
+          {science.points.map((point, index) => (
+            <div
+              key={point.title}
+              className="border-t border-line-dark pt-3 md:pt-4"
+              data-reveal="up"
+              data-reveal-delay={index}
+            >
+              <dt className="text-lg font-medium tracking-[-0.015em]">
+                {point.title}
+              </dt>
+              <dd className="m-0 mt-1.5 text-base leading-[1.6] text-muted">
+                {point.text}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
       <section className="pt-[clamp(0px,3.84vw,61px)]">
         <div className="egp-dark egp-panel overflow-visible bg-egp-green text-white">
           <div className="mx-auto flex max-w-[1240px] flex-wrap gap-x-[clamp(19px,3.2vw,56px)] px-[clamp(16px,2.96vw,30px)]">
@@ -183,7 +206,7 @@ export default async function HomePage() {
               <Image
                 fill
                 alt="Eli and Galina outside in London"
-                className="egp-drift object-cover object-[50%_60%]"
+                className="egp-drift object-cover object-[50%_18%] lg:object-[50%_60%]"
                 quality={90}
                 sizes="(min-width: 960px) 45vw, 100vw"
                 src="/images/site/sisters.jpg"
@@ -224,13 +247,10 @@ export default async function HomePage() {
 
       <section className="overflow-hidden" id="services">
         <div className="egp-section">
-          <div className="egp-wrap mb-[clamp(19px,2.22vw,33px)] flex flex-wrap items-center justify-between gap-x-4 gap-y-2 md:items-end md:gap-x-10">
+          <div className="egp-wrap mb-[clamp(19px,2.22vw,33px)]">
             <h2 className="egp-h2 m-0" data-reveal="up">
               Clients’ favourites
             </h2>
-            <Link className="egp-link" href="/services">
-              <span>All treatments</span>
-            </Link>
           </div>
           <Favourites items={favouriteItems} />
         </div>
@@ -307,45 +327,22 @@ export default async function HomePage() {
         </section>
       )}
 
-      <section className="egp-panel">
-        <div className="relative h-[286px] overflow-hidden sm:h-[clamp(480px,38.4vw,576px)]">
-          {/* Beside the card only the lower part shows, so it never cuts through the sign. */}
-          <div className="absolute inset-x-0 bottom-0 h-full sm:h-[175%] xl:h-full">
-            <Image
-              fill
-              alt="EGP Aesthetics sign on the reception wall"
-              className="egp-drift object-cover object-[75%_12%] sm:object-[50%_100%]"
-              quality={90}
-              sizes="(min-width: 1280px) 100vw, 160vw"
-              src="/images/site/sign.jpg"
-            />
+      <section className="egp-wrap pb-[clamp(40px,4.4vw,60px)]">
+        <div className="grid items-center gap-x-[clamp(24px,5vw,80px)] gap-y-6 md:grid-cols-2">
+          <div className="flex flex-col items-start gap-3 md:order-2">
+            <h2 className="egp-h2 m-0" data-reveal="up">
+              Find us
+            </h2>
+            <p className="m-0 text-lg leading-[1.5]">{address}</p>
+            <p className="egp-body m-0 max-w-[30em] text-muted">
+              Between Clapham and Battersea, about 10 minutes’ walk from Clapham
+              Common Tube station.
+            </p>
+            <Link className="egp-link" href="/find-us">
+              <span>Transport, parking and opening hours</span>
+            </Link>
           </div>
-        </div>
-        <div
-          className="relative mx-[clamp(12px,2.22vw,33px)] -mt-16 md:-mt-24 mb-[clamp(12px,2.22vw,33px)] flex max-w-[560px] flex-col items-start gap-3 md:gap-4 rounded-3xl bg-white p-[clamp(19px,2.22vw,33px)] text-ink sm:absolute sm:bottom-0 sm:right-0 sm:mt-0"
-          data-reveal="up"
-        >
-          <h2 className="egp-h3 m-0">Find us</h2>
-          <p className="m-0 text-base font-medium leading-[1.5]">
-            {profile?.company_address || siteConfig.contact.address.full}
-          </p>
-          <p className="m-0 text-base leading-[1.65]">
-            We’re conveniently located between Clapham and Battersea, with
-            excellent transport links.
-          </p>
-          {hours.length > 0 && (
-            <dl className="m-0 grid grid-cols-[auto_1fr] gap-x-6 gap-y-1 text-[15px]">
-              {hours.map((line) => (
-                <div key={line.label} className="contents">
-                  <dt className="text-muted">{line.label}</dt>
-                  <dd className="m-0">{line.hours}</dd>
-                </div>
-              ))}
-            </dl>
-          )}
-          <Link className="egp-btn-green mt-1" href="/find-us">
-            Find us
-          </Link>
+          <ClinicMap compact address={address} />
         </div>
       </section>
 

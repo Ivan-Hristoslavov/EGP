@@ -102,6 +102,11 @@ export function BookingFlow() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const reduced = useReducedMotion();
+  // The first render must match the server's, so entrances start after it.
+  const [mounted, setMounted] = useState(false);
+  const still = reduced || !mounted;
+
+  useEffect(() => setMounted(true), []);
   const { showError } = useToast();
   const { contactInfo } = useSiteData();
   const { services: rows, isLoading, error: servicesError } = useServices();
@@ -690,7 +695,7 @@ export function BookingFlow() {
                   key={item.id}
                   animate={{ opacity: 1, y: 0 }}
                   className="flex items-center gap-3 rounded-3xl bg-white/70 py-2 pl-5 pr-2"
-                  initial={reduced ? false : { opacity: 0, y: 12 }}
+                  initial={still ? false : { opacity: 0, y: 12 }}
                 >
                   <span className="min-w-0 flex-1 py-1.5 text-base leading-snug">
                     {item.label}
@@ -792,7 +797,7 @@ export function BookingFlow() {
                 <motion.div
                   animate={{ opacity: 1, y: 0 }}
                   className="px-[clamp(16px,2.22vw,33px)] pb-[clamp(19px,2.22vw,33px)]"
-                  initial={reduced ? false : { opacity: 0, y: 16 }}
+                  initial={still ? false : { opacity: 0, y: 16 }}
                   transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
                 >
                   {body[key]}

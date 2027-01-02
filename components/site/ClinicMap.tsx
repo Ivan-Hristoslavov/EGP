@@ -4,12 +4,20 @@ import { useState } from "react";
 import { MapPin } from "lucide-react";
 
 /** Google Maps sets its own cookies, so it loads only when asked for. */
-export function ClinicMap({ address }: { address: string }) {
+export function ClinicMap({
+  address,
+  compact = false,
+}: {
+  address: string;
+  compact?: boolean;
+}) {
   const [shown, setShown] = useState(false);
   const query = encodeURIComponent(`EGP Aesthetics, ${address}`);
 
   return (
-    <div className="relative h-full min-h-[clamp(258px,35.2vw,512px)] overflow-hidden rounded-4xl bg-mist">
+    <div
+      className={`relative h-full overflow-hidden rounded-4xl bg-mist ${compact ? "min-h-[240px]" : "min-h-[clamp(258px,35.2vw,512px)]"}`}
+    >
       {shown ? (
         <iframe
           allowFullScreen
@@ -40,16 +48,20 @@ export function ClinicMap({ address }: { address: string }) {
               strokeWidth="4"
             />
           </svg>
-          <div className="absolute inset-0 flex flex-col items-center justify-center gap-6 p-6 text-center">
-            <span className="egp-rise flex h-20 w-20 items-center justify-center rounded-full bg-egp-green text-white">
+          <div
+            className={`absolute inset-0 flex flex-col items-center justify-center p-6 text-center ${compact ? "gap-4" : "gap-6"}`}
+          >
+            <span
+              className={`egp-rise flex items-center justify-center rounded-full bg-egp-green text-white ${compact ? "h-14 w-14" : "h-20 w-20"}`}
+            >
               <MapPin
                 aria-hidden="true"
-                className="h-8 w-8"
+                className={compact ? "h-6 w-6" : "h-8 w-8"}
                 strokeWidth={1.25}
               />
             </span>
             <button
-              className="egp-btn"
+              className={compact ? "egp-btn-outline bg-white" : "egp-btn"}
               type="button"
               onClick={() => setShown(true)}
             >

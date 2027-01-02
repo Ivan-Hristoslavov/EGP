@@ -2,7 +2,7 @@
 
 import type { FaqEntry } from "@/lib/home-data";
 
-import { useId, useState } from "react";
+import { useState } from "react";
 
 import { Fold, FoldMark } from "@/components/site/Fold";
 
@@ -16,7 +16,6 @@ export function FaqList({
   more?: FaqEntry[];
   initialOpen?: number | null;
 }) {
-  const id = useId();
   const [open, setOpen] = useState<number | null>(initialOpen);
   const [all, setAll] = useState(false);
   const shown = all ? [...items, ...more] : items;
@@ -39,7 +38,7 @@ export function FaqList({
                 >
                   <h3 className="m-0">
                     <button
-                      aria-controls={`${id}-${index}`}
+                      aria-controls={`answer-${index}`}
                       aria-expanded={isOpen}
                       className="flex w-full justify-between gap-4 px-[clamp(16px,1.72vw,24px)] py-4 text-left md:py-5 text-base font-medium leading-[1.4]"
                       type="button"
@@ -49,7 +48,7 @@ export function FaqList({
                       <FoldMark open={isOpen} />
                     </button>
                   </h3>
-                  <Fold id={`${id}-${index}`} open={isOpen}>
+                  <Fold id={`answer-${index}`} open={isOpen}>
                     <p className="m-0 whitespace-pre-line px-[clamp(16px,1.72vw,24px)] pb-5 md:pb-6 text-base text-muted leading-[1.65]">
                       {item.answer}
                     </p>

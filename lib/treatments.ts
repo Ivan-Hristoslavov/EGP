@@ -14,8 +14,8 @@ export type TreatmentCategory =
   | "body";
 
 /**
- * Everything worded here is the clinic's own text, word for word. Do not
- * shorten or rephrase it; ask the clinic when something is missing.
+ * Medical content here is the clinic's own. Do not add facts, prices or
+ * promises to it; ask the clinic when something is missing.
  */
 export interface TreatmentEntry {
   slug: string;
@@ -48,6 +48,15 @@ export interface CopyPart {
 export interface TreatmentCopy {
   subtitle: string | null;
   intro: string[];
+  /** The steps or points a treatment is named after, explained early on. */
+  highlight?: {
+    title: string;
+    text: string[];
+    /** True when the parts follow one another. */
+    numbered: boolean;
+    parts: CopyPart[];
+    note: string[];
+  };
   benefitsLead: string[];
   benefits: string[];
   benefitsNote: string[];
@@ -98,6 +107,16 @@ export const RETIRED_SERVICE_SLUGS: ReadonlyArray<string> = [
   "bunny-lines",
   "lip-lines",
   "full-face-balancing",
+];
+
+/**
+ * One treatment sold by the number of areas. These are booking options of each
+ * other, so they never appear under "Related treatments".
+ */
+export const ANTI_WRINKLE_AREA_SLUGS: ReadonlyArray<string> = [
+  "anti-wrinkle-one-area",
+  "anti-wrinkle-two-areas",
+  "anti-wrinkle-injections",
 ];
 
 export const FREE_CONSULTATION_SLUG = "free-discovery-consultation";

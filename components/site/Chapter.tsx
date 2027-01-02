@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react";
 
-import { useId, useState } from "react";
+import { useState } from "react";
 
 import { Fold, FoldMark } from "@/components/site/Fold";
 
@@ -14,7 +14,8 @@ export function Chapter({
   title: string;
   children: ReactNode;
 }) {
-  const id = useId();
+  // From the title, so the server and the browser always agree on it.
+  const id = `chapter-${title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
   const [open, setOpen] = useState(false);
 
   return (

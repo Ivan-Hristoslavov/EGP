@@ -1,10 +1,11 @@
 /**
- * Home page wording, word for word from the clinic's prototype and treatment
- * documents. Nothing here is rephrased; prices come from the live menu.
+ * Home page wording. It started from the clinic's prototype and documents and
+ * was edited on 30 December 2026 after the clinic's review: fewer repeats of
+ * "bespoke", "luxury" and "experience". Prices come from the live menu.
  */
 
 export const announcement =
-  "Your first discovery consultation is free - Book yours";
+  "Your first discovery consultation is free. Book yours";
 
 export const facts = [
   { label: "Practice", value: "Nurse-led" },
@@ -13,12 +14,39 @@ export const facts = [
   { label: "Rating", value: "5.0 ★" },
 ];
 
+/** What the clinic stands for, in sentences from its own About page. */
+export const science = {
+  title: "Regenerative science and advanced technology",
+  text: [
+    "We select our products, lasers and clinical technologies for the research supporting them, their performance and their relevance to our patients.",
+    "Every treatment we introduce must serve a clear purpose. We consider both its potential benefits and its limitations.",
+  ],
+  points: [
+    {
+      title: "Medical expertise",
+      text: "More than two decades of hands-on medical experience, with a refined aesthetic eye and a holistic understanding of health.",
+    },
+    {
+      title: "Skin longevity",
+      text: "We plan your care over time, looking beyond an individual appointment to your longer-term goals.",
+    },
+    {
+      title: "Natural results",
+      text: "We believe in enhancing your individual beauty rather than altering who you are.",
+    },
+    {
+      title: "Personalised care",
+      text: "We listen carefully, welcome your questions and give you time to consider your options.",
+    },
+  ],
+};
+
 export const welcome = {
-  eyebrow: "About us",
-  title: "Welcome",
-  lead: "Welcome to EGP Aesthetics, a family-run clinic founded by sisters Eli and Galina, both advanced Aesthetic Nurses. We bring together a luxurious and personal experience with innovative non-surgical treatments for the face and body for a bespoke approach to natural-looking rejuvenation.",
-  statement: "At EGP Aesthetics, experience is everything.",
-  text: "As a luxury wellbeing and clinic space, we combine the latest scientific innovations with advanced insights to ensure every treatment allows you to completely relax and regenerate.",
+  title: "A family-run clinic",
+  lead: "EGP Aesthetics was founded by sisters Eli and Galina, both advanced Aesthetic Nurses. We offer innovative non-surgical treatments for the face and body, in a space where you can relax and take your time.",
+  statement:
+    "We will never recommend a treatment unless we believe it is right for you.",
+  text: "The clinic has grown through word-of-mouth referrals and patient recommendations. We value the trust behind every one of them.",
 };
 
 /** What a visitor can pick in the finder, in the clinic's own groupings. */
@@ -77,11 +105,7 @@ export const concerns: Array<{ id: string; label: string; slugs: string[] }> = [
   },
 ];
 
-/**
- * `text` is the prototype's. Two cards are cut off in the screenshots we
- * received (Custom Anti-Wrinkle, Sculptra): they use the first sentence of
- * their treatment document until the clinic sends the full line.
- */
+/** Without a `text`, a card shows the first sentence of its treatment page. */
 export const favourites: Array<{
   slug: string;
   tag: string;
@@ -91,20 +115,17 @@ export const favourites: Array<{
   {
     slug: "prp-face",
     tag: "Regeneration",
-    name: "PRP/PRF Stem Cells Rejuvenation",
-    text: "The go-to solution for transforming dull, wrinkled and sagging skin into a firmer, smoother, visibly younger-looking complexion.",
+    name: "PRP/PRF Plasma Facial",
   },
   {
     slug: "exosomes-face",
     tag: "Regeneration",
     name: "Exosomes Therapy",
-    text: "The pinnacle of skin rejuvenation. Exosome therapy is scientifically proven to reverse the visible signs of skin ageing and reveal a noticeably more youthful, smoother and firmer complexion.",
   },
   {
     slug: "3-step-under-eye-signature-treatment",
     tag: "Under-eye",
-    name: "Three-Step Signature Under Eye Treatment",
-    text: "A custom-made solution for immediate brightening, deep fine-line correction, structural tightening, or a combination of everything.",
+    name: "Three-Step Signature Under-Eye Treatment",
   },
   {
     slug: "custom-anti-wrinkle-injections",
@@ -114,14 +135,14 @@ export const favourites: Array<{
   {
     slug: "5-point-facelift",
     tag: "Lift & contour",
-    name: "5 Points Non-Surgical Face Lift",
-    text: "Whether you are looking to restore facial volume, improve facial features or refine contour, our bespoke approach focuses on balanced, harmonious results.",
+    name: "5-Point Non-Surgical Facelift",
+    text: "Whether you are looking to restore facial volume, improve facial features or refine contour, our approach focuses on balanced, harmonious results.",
   },
   {
     slug: "profhilo",
     tag: "Skin quality",
     name: "Profhilo Skin Booster",
-    text: "The treatment involves targeted, minimal injections that allow the formula to spread evenly under the skin for deep, lasting hydration. Ideal for those seeking a radiant, natural glow.",
+    text: "A small number of targeted injections allow the formula to spread evenly under the skin for deep, lasting hydration. Ideal for those seeking a radiant, natural glow.",
   },
   {
     slug: "sculptra-face",
@@ -130,9 +151,6 @@ export const favourites: Array<{
   },
 ];
 
-/** "Our Mission", which closes every treatment document. */
-export const mission = [
-  "At EGP, true luxury begins with feeling understood. We take the time to know you, drawing on our expertise to ensure every treatment is thoughtfully considered and entirely personal.",
-  "We believe in doing less exceptionally well, with every recommendation guided by your individual needs. Our mission is to redefine wellness by focusing on healthy skin, subtle enhancements and the quiet confidence of looking entirely like yourself.",
-  "Every detail of your experience is crafted to ensure you feel heard, cared for and discreetly looked after, creating a space where you can truly unwind, renew and rediscover your best self.",
-];
+/** Closes every treatment page, in place of the full mission text. */
+export const approach =
+  "We believe in doing less, and doing it exceptionally well. Every recommendation is guided by your individual needs.";

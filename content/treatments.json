@@ -14,7 +14,7 @@
   "resultsLabel": "2+ weeks",
   "resultLabel": null,
   "consultation": "Recommended",
-  "summary": "Our Deep Hydro Detox Facial is a luxurious, multi-step treatment designed to deeply cleanse, exfoliate and replenish the skin, restoring hydration and a naturally radiant complexion.",
+  "summary": "Our Deep Hydro Detox Facial is a multi-step treatment designed to deeply cleanse, exfoliate and replenish the skin, restoring hydration and a naturally radiant complexion.",
   "keywords": [
    "dehydrat",
    "dull",
@@ -187,7 +187,7 @@
   "resultsLabel": null,
   "resultLabel": null,
   "consultation": "Required",
-  "summary": "JULÄINE™ by Nordberg Medical is an advanced regenerative injectable designed to support your skin's natural collagen production, helping improve firmness, structure and overall skin quality through gradual, natural-looking rejuvenation.",
+  "summary": "JULÄINE™ by Nordberg Medical is an advanced regenerative injectable designed to support your skin’s natural collagen production, helping improve firmness, structure and overall skin quality through gradual, natural-looking rejuvenation.",
   "keywords": [
    "volume",
    "wrinkle"
@@ -239,7 +239,7 @@
   "resultsLabel": "12+ weeks",
   "resultLabel": null,
   "consultation": "Required",
-  "summary": "Our Microneedling Facial is an advanced skin rejuvenation treatment designed to stimulate your skin's natural repair processes, encouraging collagen production and improving overall skin texture, firmness and quality.",
+  "summary": "Our Microneedling Facial is an advanced skin rejuvenation treatment designed to stimulate your skin’s natural repair processes, encouraging collagen production and improving overall skin texture, firmness and quality.",
   "keywords": [
    "acne",
    "fine lines",
@@ -495,7 +495,7 @@
   "resultsLabel": "12 weeks or longer",
   "resultLabel": null,
   "consultation": "Required",
-  "summary": "A plasma facial, sometimes known as a “vampire facial”, is one of the most efficient treatments for advanced skincare and long-lasting rejuvenation.",
+  "summary": "A plasma facial, sometimes known as a “vampire facial”, is a regenerative treatment prepared from a small sample of your own blood.",
   "keywords": [
    "fine lines"
   ],
@@ -520,7 +520,7 @@
   "resultsLabel": null,
   "resultLabel": null,
   "consultation": "Required",
-  "summary": "Sculptra® is an advanced, premium injectable treatment that helps restore youthful fullness, firmness and skin quality by stimulating your body’s own collagen production.",
+  "summary": "Sculptra® is an advanced injectable treatment that helps restore youthful fullness, firmness and skin quality by stimulating your body’s own collagen production.",
   "keywords": [
    "volume",
    "wrinkle"
@@ -582,9 +582,9 @@
    "wrinkle"
   ],
   "related": [
-   "anti-wrinkle-two-areas",
-   "anti-wrinkle-injections",
-   "custom-anti-wrinkle-injections"
+   "custom-anti-wrinkle-injections",
+   "baby-botox",
+   "neck-lift"
   ]
  },
  {
@@ -610,9 +610,9 @@
    "wrinkle"
   ],
   "related": [
-   "anti-wrinkle-one-area",
-   "anti-wrinkle-injections",
-   "custom-anti-wrinkle-injections"
+   "custom-anti-wrinkle-injections",
+   "baby-botox",
+   "neck-lift"
   ]
  },
  {
@@ -638,9 +638,9 @@
    "wrinkle"
   ],
   "related": [
-   "anti-wrinkle-one-area",
-   "anti-wrinkle-two-areas",
-   "custom-anti-wrinkle-injections"
+   "custom-anti-wrinkle-injections",
+   "baby-botox",
+   "neck-lift"
   ]
  },
  {
@@ -665,9 +665,9 @@
    "wrinkle"
   ],
   "related": [
-   "anti-wrinkle-one-area",
-   "anti-wrinkle-two-areas",
-   "anti-wrinkle-injections"
+   "custom-anti-wrinkle-injections",
+   "lip-flip",
+   "pebble-chin"
   ]
  },
  {
@@ -692,9 +692,9 @@
    "wrinkle"
   ],
   "related": [
-   "anti-wrinkle-one-area",
-   "anti-wrinkle-two-areas",
-   "anti-wrinkle-injections"
+   "jaw-slimming",
+   "custom-anti-wrinkle-injections",
+   "neck-lift"
   ]
  },
  {
@@ -721,9 +721,9 @@
    "wrinkle"
   ],
   "related": [
-   "anti-wrinkle-one-area",
-   "anti-wrinkle-two-areas",
-   "anti-wrinkle-injections"
+   "baby-botox",
+   "neck-lift",
+   "lip-flip"
   ]
  },
  {
@@ -747,9 +747,9 @@
    "wrinkle"
   ],
   "related": [
-   "anti-wrinkle-one-area",
-   "anti-wrinkle-two-areas",
-   "anti-wrinkle-injections"
+   "lip-flip",
+   "nose-slimming",
+   "pebble-chin"
   ]
  },
  {
@@ -773,9 +773,9 @@
    "wrinkle"
   ],
   "related": [
-   "anti-wrinkle-one-area",
-   "anti-wrinkle-two-areas",
-   "anti-wrinkle-injections"
+   "bruxism-grinding",
+   "neck-lift",
+   "jawline-filler"
   ]
  },
  {
@@ -802,8 +802,8 @@
   ],
   "related": [
    "nose-slimming",
-   "anti-wrinkle-one-area",
-   "anti-wrinkle-two-areas"
+   "gummy-smile",
+   "lip-hydration"
   ]
  },
  {
@@ -827,9 +827,9 @@
    "wrinkle"
   ],
   "related": [
-   "anti-wrinkle-one-area",
-   "anti-wrinkle-two-areas",
-   "anti-wrinkle-injections"
+   "jaw-slimming",
+   "pebble-chin",
+   "custom-anti-wrinkle-injections"
   ]
  },
  {
@@ -855,8 +855,8 @@
   ],
   "related": [
    "lip-flip",
-   "anti-wrinkle-one-area",
-   "anti-wrinkle-two-areas"
+   "gummy-smile",
+   "pebble-chin"
   ]
  },
  {
@@ -880,9 +880,9 @@
    "wrinkle"
   ],
   "related": [
-   "anti-wrinkle-one-area",
-   "anti-wrinkle-two-areas",
-   "anti-wrinkle-injections"
+   "neck-lift",
+   "jaw-slimming",
+   "chin-filler"
   ]
  },
  {
@@ -912,8 +912,8 @@
  },
  {
   "slug": "5-point-facelift",
-  "name": "5 Points Non-Surgical Face Lift",
-  "fullName": "5 Points Non-Surgical Face Lift",
+  "name": "5-Point Non-Surgical Facelift",
+  "fullName": "5-Point Non-Surgical Facelift",
   "category": "fillers",
   "price": 1050.0,
   "priceFrom": false,
@@ -1449,7 +1449,7 @@
   "related": [
    "laser-hair-removal-medium-area",
    "laser-hair-removal-small-area",
-   "anti-wrinkle-one-area"
+   "laser-hair-removal-patch-test"
   ]
  },
  {
@@ -1472,7 +1472,7 @@
   "related": [
    "laser-hair-removal-large-area",
    "laser-hair-removal-small-area",
-   "anti-wrinkle-one-area"
+   "laser-hair-removal-patch-test"
   ]
  },
  {
@@ -1495,7 +1495,7 @@
   "related": [
    "laser-hair-removal-large-area",
    "laser-hair-removal-medium-area",
-   "anti-wrinkle-one-area"
+   "laser-hair-removal-patch-test"
   ]
  },
  {
@@ -1518,7 +1518,7 @@
   "related": [
    "male-pattern-baldness",
    "prp-hair-treatment",
-   "anti-wrinkle-one-area"
+   "free-discovery-consultation"
   ]
  },
  {
@@ -1561,12 +1561,12 @@
   "resultsLabel": "12+ weeks",
   "resultLabel": null,
   "consultation": "Required",
-  "summary": "Platelet-rich plasma (PRP) is a regenerative treatment that uses your body's own biological resources to stimulate hair growth, support scalp health and improve hair density.",
+  "summary": "Platelet-rich plasma (PRP) is a regenerative treatment that uses your body’s own biological resources to stimulate hair growth, support scalp health and improve hair density.",
   "keywords": [],
   "related": [
    "alopecia-hair-treatment",
    "male-pattern-baldness",
-   "anti-wrinkle-one-area"
+   "free-discovery-consultation"
   ]
  },
  {

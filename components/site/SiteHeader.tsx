@@ -6,6 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 
+import { announcement } from "@/content/home";
 import { FREE_CONSULTATION_HREF } from "@/lib/treatments";
 
 export interface MenuGroup {
@@ -29,18 +30,20 @@ function TreatmentsPanel({ menu }: { menu: MenuGroup[] }) {
   const group = menu.find((item) => item.slug === active) ?? menu[0];
 
   return (
-    <div className="egp-wrap grid grid-cols-[minmax(260px,1fr)_2.4fr] gap-14 py-9">
+    <div className="grid grid-cols-[244px_1fr] gap-7 p-5">
       <ul className="m-0 list-none p-0">
         {menu.map((item) => (
           <li key={item.slug}>
             <Link
-              className={`flex items-center justify-between gap-4 rounded-full px-5 py-3 text-[19px] font-light tracking-[-0.02em] no-underline transition-colors duration-300 ease-egp ${item.slug === group.slug ? "bg-egp-beige text-ink" : "text-soft"}`}
+              className={`flex items-center justify-between gap-4 rounded-full px-4 py-2 text-[15px] font-medium leading-6 no-underline transition-colors duration-300 ease-egp ${item.slug === group.slug ? "bg-egp-beige text-ink" : "text-muted"}`}
               href={`/services/${item.slug}`}
               onFocus={() => setActive(item.slug)}
               onMouseEnter={() => setActive(item.slug)}
             >
               {item.name}
-              <span className="text-sm">{item.items.length}</span>
+              <span className="text-[13px] font-normal">
+                {item.items.length}
+              </span>
             </Link>
           </li>
         ))}
@@ -48,17 +51,18 @@ function TreatmentsPanel({ menu }: { menu: MenuGroup[] }) {
       <motion.div
         key={group.slug}
         animate={{ opacity: 1, x: 0 }}
+        className="py-1 pr-3"
         initial={{ opacity: 0, x: 14 }}
         transition={{ duration: 0.45, ease: EASE }}
       >
         {group.note && (
-          <p className="m-0 mb-5 text-[15px] text-muted">{group.note}</p>
+          <p className="m-0 mb-2 text-sm text-muted">{group.note}</p>
         )}
-        <ul className="m-0 list-none gap-x-12 p-0 xl:columns-2">
+        <ul className="m-0 list-none columns-2 gap-x-8 p-0">
           {group.items.slice(0, COLUMN_LIMIT).map((item) => (
             <li key={item.slug} className="break-inside-avoid">
               <Link
-                className="block py-[7px] text-[15px] font-medium no-underline transition-transform duration-300 ease-egp hover:translate-x-1.5"
+                className="block py-[5px] text-sm leading-snug no-underline underline-offset-4 hover:underline"
                 href={`/services/${item.slug}`}
               >
                 {item.name}
@@ -66,8 +70,15 @@ function TreatmentsPanel({ menu }: { menu: MenuGroup[] }) {
             </li>
           ))}
         </ul>
-        <Link className="egp-link mt-4" href="/services">
-          <span>All treatments</span>
+        <Link
+          className="egp-link mt-1 !text-sm"
+          href={`/services/${group.slug}`}
+        >
+          <span>
+            {group.items.length > COLUMN_LIMIT
+              ? `All ${group.items.length} ${group.name.toLowerCase()} treatments`
+              : "Compare prices and times"}
+          </span>
         </Link>
       </motion.div>
     </div>
@@ -125,7 +136,7 @@ export function SiteHeader({ menu }: { menu: MenuGroup[] }) {
   };
 
   const linkClass = (href: string) =>
-    `relative py-3 no-underline after:absolute after:inset-x-0 after:bottom-2 after:h-px after:origin-left after:bg-current after:transition-transform after:duration-500 after:ease-egp hover:after:scale-x-100 ${pathname?.startsWith(href) ? "after:scale-x-100" : "after:scale-x-0"}`;
+    `relative py-3 no-underline after:absolute after:inset-x-0 after:bottom-2 after:h-px after:origin-left after:bg-current after:transition-transform after:duration-500 after:ease-egp hover:after:scale-x-100 ${(href === "/" ? pathname === "/" : pathname?.startsWith(href)) ? "after:scale-x-100" : "after:scale-x-0"}`;
 
   return (
     <>
@@ -133,7 +144,7 @@ export function SiteHeader({ menu }: { menu: MenuGroup[] }) {
         className="block bg-egp-green px-4 py-[11px] text-center text-[13px] font-medium text-white no-underline hover:bg-ink"
         href={FREE_CONSULTATION_HREF}
       >
-        Your first discovery consultation is free - Book yours
+        {announcement}
       </Link>
       <header
         className={`sticky top-0 z-50 px-[clamp(8px,1.1vw,18px)] text-ink transition-[padding] duration-500 ease-egp ${scrolled ? "py-1.5" : "py-2"}`}
@@ -162,6 +173,13 @@ export function SiteHeader({ menu }: { menu: MenuGroup[] }) {
             aria-label="Main"
             className="hidden items-center gap-5 whitespace-nowrap text-[15px] font-medium md:flex lg:gap-[34px]"
           >
+            <Link
+              className={`${linkClass("/")} hidden lg:block`}
+              href="/"
+              onMouseEnter={closePanel}
+            >
+              Home
+            </Link>
             <div
               className="flex items-center"
               onFocus={openPanel}
@@ -218,7 +236,7 @@ export function SiteHeader({ menu }: { menu: MenuGroup[] }) {
           {panel && menu.length > 0 && (
             <motion.div
               animate={{ opacity: 1, y: 0, scale: 1 }}
-              className="absolute inset-x-[clamp(8px,1.1vw,18px)] top-full mx-auto hidden max-w-[1240px] overflow-hidden rounded-4xl bg-white shadow-2xl ring-1 ring-ink/5 md:block"
+              className="absolute inset-x-[clamp(8px,1.1vw,18px)] top-full mx-auto hidden max-w-[820px] overflow-hidden rounded-3xl bg-white shadow-2xl ring-1 ring-ink/5 md:block"
               exit={{ opacity: 0, transition: { duration: 0.18 } }}
               id="treatments-panel"
               initial={{ opacity: 0, y: -14, scale: 0.985 }}
@@ -242,6 +260,7 @@ export function SiteHeader({ menu }: { menu: MenuGroup[] }) {
               transition={{ duration: 0.25 }}
             >
               {[
+                { href: "/", label: "Home", small: false },
                 { href: "/services", label: "Treatments", small: false },
                 ...menu.map((group) => ({
                   href: `/services/${group.slug}`,

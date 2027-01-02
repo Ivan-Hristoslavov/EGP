@@ -17,13 +17,15 @@ export function Hero({
   slides: HeroSlide[];
   children: ReactNode;
 }) {
-  const reduced = useReducedMotion();
+  const prefersReduced = useReducedMotion();
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   // Later photographs load once the page is up, so the first one stays fast.
   const [ready, setReady] = useState(false);
   const start = useRef<number | null>(null);
   const many = slides.length > 1;
+  // Known only in the browser, so the first render must not depend on it.
+  const reduced = ready && prefersReduced;
   const playing = many && ready && !paused && !reduced;
 
   useEffect(() => setReady(true), []);

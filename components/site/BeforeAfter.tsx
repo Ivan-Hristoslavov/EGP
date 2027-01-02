@@ -83,10 +83,7 @@ function ComparePair({ pair }: { pair: GalleryPair }) {
   return (
     <div className="grid grid-cols-2 gap-3">
       {(["before", "after"] as const).map((stage) => (
-        <figure
-          key={stage}
-          className={`egp-rise m-0 ${stage === "after" ? "mt-[clamp(19px,2.56vw,38px)]" : ""}`}
-        >
+        <figure key={stage} className="egp-rise m-0">
           <div
             className={`aspect-[3/4] bg-mist ${stage === "before" ? "egp-contour" : "egp-contour-end"}`}
           >
@@ -98,10 +95,10 @@ function ComparePair({ pair }: { pair: GalleryPair }) {
               sizes="(min-width: 900px) 330px, 50vw"
               src={pair[stage]}
             />
+            <figcaption className="absolute bottom-4 left-4 rounded-full bg-white px-4 py-1.5 text-sm font-medium capitalize text-ink md:bottom-5 md:left-5">
+              {stage}
+            </figcaption>
           </div>
-          <figcaption className="pt-3 text-[15px] font-medium capitalize">
-            {stage}
-          </figcaption>
         </figure>
       ))}
     </div>

@@ -3,7 +3,7 @@ export type SiteConfig = typeof siteConfig;
 export const siteConfig = {
   name: "EGP Aesthetics London",
   shortName: "EGP Aesthetics",
-  tagline: "At EGP Aesthetics, experience is everything.",
+  tagline: "Bespoke medical aesthetics and skin longevity clinic",
   // The clinic's own sentences: shown by search engines and in shared links.
   description:
     "Welcome to EGP Aesthetics, a family-run clinic founded by sisters Eli and Galina, both advanced Aesthetic Nurses.",
@@ -44,6 +44,12 @@ export const siteConfig = {
       "https://www.tiktok.com/@egpaesthetics_london",
     linkedin: process.env.NEXT_PUBLIC_SOCIAL_LINKEDIN || "",
     twitter: process.env.NEXT_PUBLIC_SOCIAL_TWITTER || "",
+  },
+
+  // The clinic's mailing list, run on Systeme.io and separate from this site.
+  club: {
+    name: "EGP Club",
+    subscribeUrl: "https://www.egpclub.com/egp-subscribe",
   },
 
   // Business Hours (default - can be overridden by admin settings)

@@ -75,7 +75,7 @@ export function ConditionList({
         </div>
       </div>
       <ul className="m-0 grid list-none gap-2.5 p-0 sm:grid-cols-2 lg:grid-cols-3">
-        <AnimatePresence mode="popLayout">
+        <AnimatePresence initial={false} mode="popLayout">
           {shown.map((item) => (
             <motion.li
               key={item.slug}

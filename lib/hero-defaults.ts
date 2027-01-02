@@ -10,10 +10,10 @@ export interface HeroContent {
   slides: HeroSlide[];
 }
 
-/** The clinic's own words and photographs, shown until the hero is edited. */
+/** The clinic's headline and photographs, shown until the hero is edited. */
 export const defaultHero: HeroContent = {
-  headline: "Bespoke medical aesthetics & skin longevity clinic",
-  text: "Personalised care at every step, for a bespoke approach to natural-looking rejuvenation.",
+  headline: "Bespoke medical aesthetics and skin longevity clinic",
+  text: "Regenerative science, advanced technology and nurse-led medical expertise, brought together in a plan that is personal to you and keeps results natural.",
   slides: [
     {
       image: "/images/site/duo.jpg",

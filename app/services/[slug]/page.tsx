@@ -8,13 +8,16 @@ import { cache } from "react";
 
 import { BeforeAfter } from "@/components/site/BeforeAfter";
 import { Chapter } from "@/components/site/Chapter";
+import { FaqList } from "@/components/site/FaqList";
 import { TreatmentBar } from "@/components/site/TreatmentBar";
 import { TreatmentList } from "@/components/site/TreatmentList";
 import { siteConfig } from "@/config/site";
-import { mission } from "@/content/home";
-import { getGalleryPairs } from "@/lib/home-data";
+import { approach } from "@/content/home";
+import { getGalleryPairs, getTreatmentFaqs } from "@/lib/home-data";
 import { canonicalUrl, defaultOgImages, toMetaDescription } from "@/lib/seo";
 import {
+  ANTI_WRINKLE_AREA_SLUGS,
+  FREE_CONSULTATION_HREF,
   FREE_CONSULTATION_SLUG,
   TREATMENT_CATEGORIES,
   bookingHref,
@@ -179,9 +182,15 @@ function Copy({ items }: { items: string[] }) {
   );
 }
 
-function Bullets({ items }: { items: string[] }) {
+function Bullets({
+  items,
+  className = "",
+}: {
+  items: string[];
+  className?: string;
+}) {
   return (
-    <ul className="m-0 flex list-none flex-col gap-3.5 p-0">
+    <ul className={`m-0 flex list-none flex-col gap-3.5 p-0 ${className}`}>
       {items.map((item) => (
         <li key={item} className="flex gap-4">
           <span
@@ -231,9 +240,12 @@ export default async function ServicePage({ params }: PageProps) {
     getTreatments(),
     getServiceRecord(slug),
   ]);
-  const pairs = record ? await getGalleryPairs(4, { id: record.id, slug }) : [];
-  const price = formatPrice(treatment.price, treatment.priceFrom);
   const isConsultation = slug === FREE_CONSULTATION_SLUG;
+  const [pairs, faqs] = await Promise.all([
+    record ? getGalleryPairs(4, { id: record.id, slug }) : [],
+    isConsultation ? [] : getTreatmentFaqs(slug),
+  ]);
+  const price = formatPrice(treatment.price, treatment.priceFrom);
   const bookLabel =
     treatment.bookable && !isConsultation
       ? "Book now"
@@ -257,6 +269,12 @@ export default async function ServicePage({ params }: PageProps) {
   const before =
     expectIndex < 0 ? copy.sections : copy.sections.slice(0, expectIndex);
   const after = expectIndex < 0 ? [] : copy.sections.slice(expectIndex + 1);
+
+  const isArea = ANTI_WRINKLE_AREA_SLUGS.includes(slug);
+  const bookingOptions =
+    isArea || slug === "custom-anti-wrinkle-injections"
+      ? treatments.filter((item) => ANTI_WRINKLE_AREA_SLUGS.includes(item.slug))
+      : [];
 
   const related = treatment.related
     .map((other) => treatments.find((item) => item.slug === other))
@@ -296,10 +314,10 @@ export default async function ServicePage({ params }: PageProps) {
               {categoryName(treatment.category)}
             </Link>
             <h1
-              className="egp-rise m-0 text-balance text-[clamp(28px,3vw,40px)] font-light leading-[1.02] tracking-[-0.04em]"
+              className="egp-h1 egp-rise m-0"
               style={{ "--i": 1 } as React.CSSProperties}
             >
-              {treatment.name}
+              {isArea ? treatment.fullName : treatment.name}
             </h1>
             {copy.subtitle && (
               <p
@@ -352,59 +370,123 @@ export default async function ServicePage({ params }: PageProps) {
         </div>
       </section>
 
-      <section className="egp-wrap pt-[clamp(27px,3.2vw,46px)]">
-        <h2 className="sr-only">At a Glance</h2>
-        <dl className="m-0 grid grid-cols-2 gap-2.5 lg:flex">
-          {glance.map((item, index) => (
-            <div
-              key={item.label}
-              className={`min-w-0 flex-1 rounded-3xl p-[clamp(18px,1.63vw,24px)] ${index % 2 ? "bg-paper" : "bg-egp-beige-lighter"} ${index === 0 && glance.length % 2 ? "max-lg:col-span-2" : ""}`}
-              data-reveal="up"
-              data-reveal-delay={index}
-            >
-              <dt className="text-sm text-soft">{item.label}</dt>
-              <dd
-                className={`m-0 mt-2 font-light leading-[1.3] tracking-[-0.02em] ${(item.value ?? "").length > 24 ? "text-base font-normal tracking-normal" : "text-[clamp(17px,1.4vw,20px)]"}`}
-              >
-                {item.value}
-              </dd>
-            </div>
-          ))}
-        </dl>
-      </section>
-
-      <section className="egp-wrap egp-section grid grid-cols-[repeat(auto-fit,minmax(min(100%,420px),1fr))] items-start gap-x-20 gap-y-6 md:gap-y-7">
+      <section className="egp-wrap grid grid-cols-[repeat(auto-fit,minmax(min(100%,420px),1fr))] items-start gap-x-[clamp(24px,5vw,80px)] gap-y-7 pb-[clamp(32px,4vw,56px)] pt-[clamp(30px,4vw,56px)]">
         {about.length > 0 && (
-          <div className="flex max-w-[36em] flex-col gap-5 text-[clamp(16px,1.25vw,18px)] leading-[1.7]">
+          <div className="flex max-w-[38em] flex-col gap-4 text-[clamp(16px,1.25vw,18px)] leading-[1.65]">
             <Copy items={about} />
           </div>
         )}
-        {copy.benefits.length > 0 && (
-          <div className="rounded-4xl bg-egp-beige p-[clamp(21px,2.52vw,38px)]">
-            <h2 className="egp-h3 m-0 mb-6" data-reveal="up">
-              Benefits
-            </h2>
-            {copy.benefitsLead.map((text) => (
-              <p key={text} className="m-0 mb-5 text-base font-medium">
-                {text}
-              </p>
+        <div className="rounded-4xl bg-egp-beige-lighter p-[clamp(20px,2.2vw,32px)]">
+          <h2 className="egp-h3 m-0 mb-3">At a glance</h2>
+          <dl className="m-0">
+            {glance.map((item) => (
+              <div
+                key={item.label}
+                className="flex justify-between gap-6 border-t border-line-dark py-3 text-base leading-[1.45]"
+              >
+                <dt className="shrink-0 text-muted">{item.label}</dt>
+                <dd className="m-0 text-right font-medium">{item.value}</dd>
+              </div>
             ))}
-            <div className="text-base leading-[1.5]">
-              <Bullets items={copy.benefits} />
-            </div>
-            {copy.benefitsNote.map((text) => (
-              <p key={text} className="mb-0 mt-6 leading-relaxed text-muted">
-                {text}
-              </p>
-            ))}
-          </div>
-        )}
+          </dl>
+        </div>
       </section>
+
+      {bookingOptions.length > 0 && (
+        <section className="egp-wrap pb-[clamp(38px,4.48vw,67px)]">
+          <h2 className="egp-h2 m-0">Booking options</h2>
+          <p className="egp-body m-0 mt-3 max-w-[40em] text-muted">
+            A medical consultation is included. If you are not sure how many
+            areas you need, choose the closest option and we will confirm your
+            plan with you before treatment.
+          </p>
+          <ul className="m-0 mt-6 grid list-none gap-2.5 p-0 md:grid-cols-3 md:gap-3.5">
+            {bookingOptions.map((item) => {
+              const current = item.slug === slug;
+
+              return (
+                <li key={item.slug}>
+                  <Link
+                    className={`flex h-full items-center justify-between gap-4 rounded-3xl p-5 no-underline transition-colors duration-300 ease-egp md:p-6 ${current ? "egp-dark bg-egp-green text-white hover:bg-ink" : "bg-paper hover:bg-egp-beige"}`}
+                    href={bookingHref(item)}
+                  >
+                    <span>
+                      <span className="block text-lg font-medium leading-snug">
+                        {item.name}
+                      </span>
+                      <span
+                        className={`text-[15px] ${current ? "text-white/80" : "text-muted"}`}
+                      >
+                        {item.durationLabel}
+                      </span>
+                    </span>
+                    <span className="text-right">
+                      <span className="block text-lg font-medium leading-snug">
+                        {formatPrice(item.price, item.priceFrom)}
+                      </span>
+                      <span className="text-[15px] underline underline-offset-4">
+                        {item.bookable ? "Book" : "Free consultation"}
+                      </span>
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
+
+      {copy.highlight && (
+        <section className="egp-wrap pb-[clamp(38px,4.48vw,67px)]">
+          <h2 className="egp-h2 m-0" data-reveal="up">
+            {copy.highlight.title}
+          </h2>
+          {copy.highlight.text.map((text) => (
+            <p key={text} className="egp-body m-0 mt-3 max-w-[44em]">
+              {text}
+            </p>
+          ))}
+          <ol
+            className={`m-0 mt-6 grid list-none gap-2.5 p-0 md:gap-3.5 ${copy.highlight.numbered ? "md:grid-cols-3" : "grid-cols-2 md:grid-cols-4"}`}
+          >
+            {copy.highlight.parts.map((part, index) => (
+              <li
+                key={part.title}
+                className={`rounded-3xl p-[clamp(18px,1.78vw,27px)] ${tones[index % 3]}`}
+                data-reveal="up"
+                data-reveal-delay={index}
+              >
+                {copy.highlight?.numbered && (
+                  <span
+                    aria-hidden="true"
+                    className="mb-3 block text-[32px] font-light leading-none tracking-[-0.04em]"
+                  >
+                    {index + 1}
+                  </span>
+                )}
+                <h3 className="m-0 text-[17px] font-medium leading-[1.3] tracking-[-0.01em]">
+                  {part.title}
+                </h3>
+                {part.text.map((text) => (
+                  <p key={text} className="egp-body m-0 mt-2">
+                    {text}
+                  </p>
+                ))}
+              </li>
+            ))}
+          </ol>
+          {copy.highlight.note.map((text) => (
+            <p key={text} className="egp-body m-0 mt-5 max-w-[44em]">
+              {text}
+            </p>
+          ))}
+        </section>
+      )}
 
       <Chapters items={before} />
 
       {expect?.parts && (
-        <section className="egp-wrap egp-section">
+        <section className="egp-wrap pb-[clamp(38px,4.48vw,67px)]">
           <h2
             className="egp-h2 m-0 mb-[clamp(19px,2.22vw,36px)]"
             data-reveal="up"
@@ -442,31 +524,79 @@ export default async function ServicePage({ params }: PageProps) {
         </section>
       )}
 
+      {copy.benefits.length > 0 && (
+        <section className="egp-panel mb-[clamp(8px,1.1vw,18px)] bg-egp-beige">
+          <div className="egp-wrap grid gap-x-10 gap-y-5 py-[clamp(32px,4vw,56px)] md:grid-cols-[minmax(180px,1fr)_3fr]">
+            <h2 className="egp-h2 m-0" data-reveal="up">
+              Benefits
+            </h2>
+            <div className="text-base leading-[1.55]">
+              {copy.benefitsLead.map((text) => (
+                <p key={text} className="m-0 mb-5 font-medium">
+                  {text}
+                </p>
+              ))}
+              <Bullets
+                className="lg:grid lg:grid-cols-2 lg:gap-x-12"
+                items={copy.benefits}
+              />
+              {copy.benefitsNote.map((text) => (
+                <p key={text} className="mb-0 mt-6 text-muted">
+                  {text}
+                </p>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {pairs.length > 0 && <BeforeAfter pairs={pairs} />}
+
+      {faqs.length > 0 && (
+        <section className="egp-wrap egp-section">
+          <h2
+            className="egp-h2 m-0 mb-[clamp(19px,2.22vw,33px)]"
+            data-reveal="up"
+          >
+            Frequently asked questions
+          </h2>
+          <FaqList initialOpen={null} items={faqs} />
+        </section>
+      )}
 
       <Chapters items={after} />
 
       <section className="egp-dark egp-panel bg-egp-green text-white">
-        <div className="mx-auto grid max-w-[1240px] gap-x-10 gap-y-5 md:grid-cols-[minmax(180px,1fr)_3fr] px-[clamp(18px,2.96vw,30px)] py-[clamp(35px,4.48vw,67px)]">
-          <div className="flex flex-col items-start gap-5">
+        <div className="egp-wrap flex flex-wrap items-center justify-between gap-x-16 gap-y-6 py-[clamp(32px,4vw,56px)]">
+          <div className="max-w-[36em]">
             <h2 className="egp-h2 m-0" data-reveal="up">
-              Our Mission
+              Book your appointment
             </h2>
+            <p className="egp-body m-0 mt-3">{approach}</p>
+          </div>
+          <div className="flex flex-col items-start gap-1">
             <Link className="egp-btn-light" href={href}>
               {bookLabel}
             </Link>
-          </div>
-          <div className="text-base leading-[1.7] [&>*:last-child]:mb-0 [&>*]:mb-4 lg:columns-2 lg:gap-x-12">
-            <Copy items={mission} />
+            {bookLabel === "Book now" && (
+              <Link
+                className="egp-link !text-[15px]"
+                href={FREE_CONSULTATION_HREF}
+              >
+                <span>Or start with a free consultation</span>
+              </Link>
+            )}
           </div>
         </div>
       </section>
 
       {related.length > 0 && (
         <section className="egp-wrap egp-section">
-          <h2 className="m-0 mb-6 text-[clamp(20px,1.8vw,24px)] font-light tracking-[-0.03em]">
-            Related Treatments
-          </h2>
+          <h2 className="egp-h2 m-0">Related treatments</h2>
+          <p className="egp-body m-0 mb-6 mt-3 max-w-[40em] text-muted">
+            Other options we may discuss with you. Each works differently, and
+            we will explain which suits your needs.
+          </p>
           <ul className="m-0 grid list-none gap-2 p-0 md:grid-cols-3 md:gap-3.5">
             {related.map((item, index) => (
               <li key={item.slug} data-reveal="up" data-reveal-delay={index}>
@@ -474,8 +604,8 @@ export default async function ServicePage({ params }: PageProps) {
                   className="flex h-full flex-col gap-2 rounded-3xl bg-egp-beige-lighter p-5 md:p-7 no-underline transition-[transform,background-color] duration-500 ease-egp hover:-translate-y-1 hover:bg-egp-beige"
                   href={`/services/${item.slug}`}
                 >
-                  <span className="flex justify-between gap-4 text-[17px] font-medium leading-snug md:text-[19px]">
-                    {item.fullName}
+                  <span className="flex flex-wrap justify-between gap-x-4 text-[17px] font-medium leading-snug md:text-[19px]">
+                    <span className="min-w-0">{item.fullName}</span>
                     <span className="whitespace-nowrap">
                       {formatPrice(item.price, item.priceFrom)}
                     </span>
